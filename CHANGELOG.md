@@ -1,10 +1,11 @@
 # Changelog
 
-## 2.0.0 - 2026-12-07
+## 1.9.5 - 2026-12-07
 
 First release that runs on current Android (tested on Android 14 and 16, with a real Zowi on Android 16).
 
 ### Fixed
+- A failed project quiz stayed blocked for ever (the app took the stored timestamp as the time left) and the button could show as free by a race between two loads. The countdown is now the real remaining time of the 10 minutes.
 - Startup crash: RxJava 2 does not accept `null` and the code emitted it in many places. Now it uses `Unit` and empty `Maybe`.
 - Crashes caused by duplicate classes (28 Java copies of `zowi-core` classes and a hand-kept `R.java`) and by missing resources (12 strings, `Widget.GifView`, `ProgressBarStyle` size).
 - Pairing froze the app (ANR) because the blocking connection ran on the main thread.
@@ -21,17 +22,21 @@ First release that runs on current Android (tested on Android 14 and 16, with a 
 - Automatic pairing: the app answers the PIN request itself (`1234`, then `0000`, `1111`, `4321`) and remembers the one that worked. No PIN dialog.
 - Several Zowis nearby: a list with name and MAC to choose from. The MAC is also shown while pairing.
 - Forgetting the Zowi (in Android Bluetooth settings or in the app Settings) returns to the Welcome screen ("Empezar").
-- Screen title (`Zowi App - 2.0.0 - Home`) shown on screen and in the recents list, like ZowiDesktop.
+- Screen title (`Zowi App - 1.9.5 - Home`) shown on screen and in the recents list, like ZowiDesktop.
 - Help windows, including the letter to parents, appear above everything (also above the achievement window), have a close button and close when tapping outside. Achievement windows appear above the rest.
 - "Language" option in Settings, like ZowiDesktop: it opens the splash to pick another language and Continue goes back to Home (registered Zowi and connection untouched).
-- New splash screen like ZowiDesktop's: Zowi picture with a click animation, Continue / Exit, and a language selector with flags (changes the app language). The classic one is kept in `docs/backup/splash_classic`.
+- New splash screen like ZowiDesktop's: Zowi picture with a click animation, Continue / Exit, and round language flags (change the app language) and the registered Zowi's name as title. The classic one is kept in `docs/backup/splash_classic`.
 - New project "La boca" (the mouth, from ZowiDesktop) in five languages, with its quiz. Passing it unlocks the Mouths Editor. The Discover projects follow the same order as ZowiDesktop.
+- The "Descubre" box of the Home screen is now called "Proyectos" ("Projects", "Projets"... like ZowiDesktop), also in Catalan and Bulgarian, which had no text of their own.
+- Project texts follow ZowiDesktop in Spanish, Catalan, English, French and Bulgarian: titles, descriptions and quiz questions of the 11 projects, the labels of the Projects grid (different from the window titles, as in Desktop) and the texts of the project window ("Saber más", "Preguntas", "Instalar programa", installing, installed, low battery, quiz passed, "Incorrecto."). Catalan and Bulgarian used to show English for ten of the projects. Other languages keep their old texts, except for the new grid labels.
+- Project screen: the picture and the description share one scrollable screen (before: four swipeable pages), with two buttons under them, the same size as the dialogs' Continue button: "Saber más" (left, the link, no longer a text link) and "Preguntas" (right), which opens the quiz in its own window, one question after another. The tablet layouts, which referenced a class that no longer exists, are gone.
+- Quiz: every answer says whether it is right or wrong: the tapped row turns green or red and a dialog follows ("The answer is… Correct." with Continue, or "Incorrect." when it fails). The failure dialog shows a live countdown until the next try is allowed (10 minutes).
 - Wizard texts are as large as in the rest of the app.
 - Connect/disconnect button in the status bar. After disconnecting by hand the app does not reconnect on its own until you press connect.
 - Core logs in logcat (tag `Zowi`) in debug builds.
 
 ### Changed
-- Version 2.0.0 (`versionCode` 584).
+- Version 1.9.5 (`versionCode` stays at 584: it can never go down).
 
 ## 1.9.2.1 - 2026-07-12
 

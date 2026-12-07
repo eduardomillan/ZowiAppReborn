@@ -31,8 +31,8 @@
   - [MouthsMinigameActivity](#mouthsminigameactivity)
   - [ZowiSaysMinigameActivity](#zowisaysminigameactivity)
   - [ZowiRunnerMinigameActivity](#zowirunnerminigameactivity)
-  - [ProjectViewActivity (Discover detail)](#projectviewactivity-discover-detail)
-  - [ProjectQuizViewActivity (Run Test)](#projectquizviewactivity-run-test)
+  - [ProjectViewActivity (Project detail)](#projectviewactivity-project-detail)
+  - [ProjectQuizViewActivity (Questions)](#projectquizviewactivity-questions)
   - [AchievementsViewActivity](#achievementsviewactivity)
 
 ## Overview
@@ -327,7 +327,7 @@ SplashViewActivity
                         ├── [Project x10] ──► ProjectViewActivity                                   │
                         │      (with project_id_extra) │                                             │
                         │                               ├── [Home] ──────────────────────────────────┤
-                        │                               ├── [Run Test] ──► ProjectQuizViewActivity   │
+                        │                               ├── [Questions] ──► ProjectQuizViewActivity   │
                         │                               │                        │                   │
                         │                               │                        ├── [Home] ─────────┤
                         │                               │                        └── [Back] ─────────┘
@@ -371,7 +371,7 @@ SplashViewActivity
 | 20 | `MouthsMinigameActivity` | `HomeViewActivity` | Home button | Yes |
 | 21 | `ZowiSaysMinigameActivity` | `HomeViewActivity` | Home button | Yes |
 | 22 | `ProjectViewActivity` | `HomeViewActivity` | Home button | Yes |
-| 23 | `ProjectViewActivity` | `ProjectQuizViewActivity` | "Run Test" button | No |
+| 23 | `ProjectViewActivity` | `ProjectQuizViewActivity` | "Questions" button | No |
 | 24 | `ProjectViewActivity` | External Browser | Link button | No |
 | 25 | `ProjectQuizViewActivity` | `HomeViewActivity` | Home button | Yes |
 | 26 | `ProjectQuizViewActivity` | `ProjectViewActivity` | Back button (on failure) | No |
@@ -422,12 +422,13 @@ where `factoryFirmwarePath = ZOWI_BASE_v2.hex`.
 | Control | Enable | Action |
 |---|---|---|
 | Continue (`splash_continue_button`) / Enter key | always | `presenter.onContinueClicked()` |
-| Exit (`splash_exit_button`) | always | `finish()` (closes app) |
-| Language chips (`splash_lang_es/ca/en/fr/bg`) | always | `AppCompatDelegate.setApplicationLocales(...)`: the activity is recreated in that language; on Android < 13 it is stored through `AppLocalesMetadataHolderService` (Manifest) |
+| Exit (`splash_exit_button`) | always | `finish()` (closes app); a quiet text link under Continue, underlined while pressed |
+| Round flags (`splash_lang_es/ca/en/fr/bg`) | always | `AppCompatDelegate.setApplicationLocales(...)`: the activity is recreated in that language; on Android < 13 it is stored through `AppLocalesMetadataHolderService` (Manifest). No names (the name is the content description); the current one has an accent ring and is slightly larger, the others are dimmed |
 | Zowi picture (`splash_logo`) | always | plays a short random animation (also once, 1 s after opening); clicks are ignored for 3 s |
 
+- **Title:** the registered Zowi's name (`SplashPresenter.getRegisteredRobotName()`: saved address and a non-factory name) or "ZOWI".
 - **Reached from Settings:** the "Language" row (`activity_settings_language_option`) calls `SettingsPresenter.changeLanguage()` → `SettingsWireframe.presentLanguage()`, which starts this activity with `CLEAR_TOP|NEW_TASK|CLEAR_TASK`; Continue then goes to Home as usual.
-- **Design:** like ZowiDesktop's `SplashScreen.qml` (colours `splash_*` from its `config.json`, flags as vectors `flag_*`). A notice shows if the device has no Bluetooth adapter. No auto-advance. The classic splash is in `docs/backup/splash_classic`. `SplashPresenterImpl.initialize()` is a no-op.
+- **Design:** like ZowiDesktop's redesigned `SplashScreen.qml` (colours `splash_*` from its `config.json`, flags as vectors `flag_*`, size `splash_flag_*` dimens): the group (picture at 40% of the screen height, title, Continue, Exit; the other pieces scale with the screen height, the picture shrinks first if it does not fit) on top and, at the bottom, the notice (shown if the device has no Bluetooth adapter) and the flags. No auto-advance. The classic splash is in `docs/backup/splash_classic`. `SplashPresenterImpl.initialize()` is a no-op.
 - **Navigation decision** (`onContinueClicked`): `isActiveSession = sessionController.loadActiveZowiDeviceAddress() != null || sessionController.hasDismissedWizard()`. `SplashWireframeImpl.dismissSplash(isActiveSession)` → `presentHome()` (`HomeViewActivity`) when active, else `presentWelcome()` (`WelcomeViewActivity`). Both `finish()` (no return to Splash).
 - **No EduBar**; `BaseActivity` shows the screen title (`Zowi App - <versionName> - <Screen>`) in a dark pill at the top-left and sets the same text as window/recents title.
 - **Errors:** none surfaced.
@@ -586,29 +587,35 @@ A `NonSwipeableViewPager` of 4 pages: **START → SEARCH → PAIR → CONNECTED*
 - **No `GAME_ID`, no ranking, no achievement.** Commands via `CommandSingleSubscriber` (errors swallowed).
 - **Navigation:** **no Home button wired** — returns via system Back only (possible UX gap).
 
-### ProjectViewActivity (Discover detail)
+### ProjectViewActivity (Project detail)
+
+One scrollable box: the picture (left) with the title and the description (right), a row with two buttons of the same size as the dialogs' Continue button — **Learn more** (left, opens the link) and **Questions** (right, opens the quiz in another window) — and the reprogram block (only for projects with a program). Texts come from ZowiDesktop (`projects/<id>/strings`) in es, ca, en, fr and bg.
 
 | Control | Enable | Action |
 |---|---|---|
-| Run Test (`activity_project_run_test_button`) | **only if `!isQuizBlocked`**; when blocked shows `mm:ss` countdown (10 min) | `presentQuiz(projectId)` → `ProjectQuizViewActivity` |
+| Questions (`activity_project_run_test_button`) | **only if `!isQuizBlocked`**; when blocked, a notice below shows "Cuestionario bloqueado. Inténtalo de nuevo en mm:ss" (10 min) | `presentQuiz(projectId)` → `ProjectQuizViewActivity` |
 | Home | always | `presentHome()` (+`finish`) |
 | Install HEX | only if `projectHex != null` (conn-gated) | `manageLowBatteryForInstallingProjectFirmware` → 50% battery check → `SendAppToZowiInteractor(projectHex)` (progress dialog) |
-| Link | always | open `project.projectUrlResourceId` in browser |
+| Learn more (`activity_project_link_textview`) | always | open `project.projectUrlResourceId` in browser |
 | Completed icon | display | `project_done_icon` / `project_not_done_icon` |
 
+- **Blocked state:** `onResume` asks `ProjectController.isProjectQuizBlocked`, which answers the **remaining** milliseconds (`ProjectController.remainingBlockadeMillis`, unit-tested) or `-1`; the countdown re-enables the button when it ends. (It used to answer the stored timestamp, so a failed quiz stayed blocked for ever.)
 - **Firmware per project** (`project_hex`): only **06 reprogram → `ZOWI_Alarm_v2.hex`** and **09 adivinawi → `ZOWI_Adivinawi_v2.hex`** flash a distinct firmware; the other 8 have `""` (note: `projectHex` is non-null even when empty → potential no-op/error path rather than re-flashing `ZOWI_BASE_v2`).
 - **Errors:** project load error (EduBar); HEX flash error has two variants (still-connected vs not-connected) with Retry; low-battery dialog → OK flashes, Cancel dismisses.
 
-### ProjectQuizViewActivity (Run Test)
+### ProjectQuizViewActivity (Questions)
+
+The questions come one after another in this window (`QuizView`, one page per question).
 
 | Control | Enable | Action |
 |---|---|---|
 | Home / achievement-continue / success-continue | always | `presentHome()` |
-| Quiz answer rows | auto-run | correct → advance; last → `onQuizComplete`; wrong → `quizFailure` |
-| Failure "Continue" | always | `onBackPressed()` → back to `ProjectViewActivity` |
+| Quiz answer rows | auto-run | correct → next question; last → `onQuizComplete`; wrong → `quizFailure` |
+| Failure "Continue" | always | `onBackPressed()` → back to `ProjectViewActivity` (button blocked with the countdown) |
 
+- **Feedback:** the tapped row turns green (correct) or red (wrong) for 0.6 s, then a dialog tells the result: "The answer is… Correct." (Continue → next question / completion) or "Incorrect." (blocks the quiz); on failure the dialog shows a live `mm:ss` countdown to the next try.
 - **Complete:** `setProjectCompleted` + `checkAchievementAndUnlockIt(Achievement.Id.valueOf(achievementId))` → success/achievement dialog.
-- **Failure:** `blockProjectQuiz` (blockade `600000 ms` = 10 min) → failure feedback; on return the Run Test button is blocked with `mm:ss` countdown.
+- **Failure:** `blockProjectQuiz` (blockade `600000 ms` = 10 min) → failure dialog ("Incorrecto." + 10 minutes).
 - **Errors:** quiz load error (EduBar); wrong-answer `true`/`false` string leaks fixed in 1.9.1.4 (now resolved by resource name at runtime).
 
 ### AchievementsViewActivity

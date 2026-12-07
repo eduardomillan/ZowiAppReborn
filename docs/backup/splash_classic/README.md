@@ -1,6 +1,6 @@
 # Backup of the classic splash screen
 
-Copy of the splash screen used up to version 2.0.0 (purple background, BQ and Zowi logos,
+Copy of the splash screen used up to version 1.9.2.5 (purple background, BQ and Zowi logos,
 diagram on the right, Continue / Exit buttons, auto-continue after 1.5 s), kept when the
 splash was redesigned after ZowiDesktop's.
 

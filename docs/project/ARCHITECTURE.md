@@ -1,6 +1,6 @@
 # ZowiAppReborn — Architecture
 
-> Scope: source as of `HEAD` (`2.0.0`, `versionCode` 584) plus logic recovered from the
+> Scope: source as of `HEAD` (`1.9.5`, `versionCode` 584) plus logic recovered from the
 > initial decompiled commit `97ea8b8` (see `IMPLEMENTATION.md` §Recovered Logic and `docs/project/NO_ANALYTICS.md`).
 > Companion documents: `IMPLEMENTATION.md` (behavioral logic + manual verification checklist),
 > `DESIGN.md` (visual identity & graphic resources).

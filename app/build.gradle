@@ -20,7 +20,7 @@ android {
         minSdkVersion 21
         targetSdkVersion 34
         versionCode 584
-        versionName "2.0.0"
+        versionName "1.9.5"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
