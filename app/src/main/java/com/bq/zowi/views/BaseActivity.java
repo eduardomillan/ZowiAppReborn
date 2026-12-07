@@ -12,11 +12,13 @@ import android.widget.FrameLayout;
 import android.widget.TextView;
 import com.bq.zowi.BuildConfig;
 import com.bq.zowi.presenters.BasePresenter;
+import com.bq.zowi.utils.BluetoothPermissions;
 
 /* JADX INFO: loaded from: classes.dex */
 public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCompatActivity {
     private static final String VERSION_BADGE_TAG = "app_version_badge";
     private T presenter;
+    private boolean permissionsRequested = false;
 
     protected abstract T resolvePresenter();
 
@@ -37,6 +39,21 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
+        // Una sola petición por instancia, para no entrar en bucle si el usuario deniega.
+        if (!permissionsRequested) {
+            permissionsRequested = true;
+            if (!BluetoothPermissions.request(this)) {
+                BluetoothPermissions.requestEnableIfNeeded(this);
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode == BluetoothPermissions.REQUEST_PERMISSIONS && BluetoothPermissions.hasAll(this)) {
+            BluetoothPermissions.requestEnableIfNeeded(this);
+        }
     }
 
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity

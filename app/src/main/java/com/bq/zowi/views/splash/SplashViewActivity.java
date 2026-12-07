@@ -43,6 +43,10 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
             }
         });
 
+        if (!com.bq.zowi.utils.BluetoothPermissions.hasAll(this)) {
+            // BaseActivity.onResume pide los permisos; continuamos al responder.
+            return;
+        }
         handler.postDelayed(runnable, 1500L);
     }
 
@@ -50,6 +54,12 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
     public void onDestroy() {
         handler.removeCallbacks(runnable);
         super.onDestroy();
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        handler.postDelayed(runnable, 500L);
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
