@@ -43,3 +43,7 @@ JDK is pinned in `gradle.properties` to `org.gradle.java.home` (JDK 17). AVDs an
 ## Docs
 
 Detailed design lives in `docs/project/` (start with `ARCHITECTURE.md`, `IMPLEMENTATION.md`, `DESIGN.md`). Copilot-specific guidance is in `.github/copilot-instructions.md`. CLI usage: `docs/project/ZOWI_CLI_ANDROID_HOWTO.md`.
+
+## Changelog
+
+`CHANGELOG.md` entries are **summarized**: one short line per change, grouped under Fixed / Added / Changed. State what the user notices, not the internal detail (no file names, line numbers or step-by-step causes; those belong in `docs/project/` or the commit message). Bump `versionName`/`versionCode` in `app/build.gradle` and keep `AndroidManifest.xml` in step.

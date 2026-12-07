@@ -2,30 +2,28 @@
 
 ## 2.0.0 - 2026-12-07
 
-First release that runs on current Android (tested on Android 14 and 16).
+First release that runs on current Android (tested on Android 14 and 16, with a real Zowi on Android 16).
 
 ### Fixed
-- App crashed at startup on every device: RxJava 2 rejects `null`, but the code (migrated from RxJava 1) emitted `null` in `BasePresenterImpl`, every `Single<Void>` adapter and several `Single.just(null)`. `Void` is now `Unit`; "no achievement" is an empty `Maybe`; "connected but the robot did not answer in 3 s" is an empty `Maybe` too.
-- Removed 28 Java copies of classes that `zowi-core` already defines in Kotlin (they shadowed the core at compile time and crashed at runtime with `IllegalAccessError`) and the hand-kept decompiled `R.java` that shadowed the generated `R` (wrong view ids). Models expose fields with `@JvmField`/`@JvmStatic`/`@JvmOverloads`.
-- Restored 12 strings lost in an earlier refactor and the `Widget.GifView` style.
-- `ProgressBarStyle` had no size: the Repeat with Zowi, Paint Mouths and project quiz screens failed to inflate.
-- Pairing froze the app (ANR): Bluetooth enable/disable no longer subscribes on the main thread, so the blocking RFCOMM connect no longer runs there.
-- Android 13+: `BluetoothAdapter.enable()` is a no-op; the system "turn on Bluetooth" dialog is used instead. `getName()` and `cancelDiscovery()` no longer crash without permission; discovery is cancelled before `connect()`.
-- "Forget Zowi" failed when the robot was off (the factory-name command errored). It now always forgets.
-- Layouts: images no longer push buttons off screen (images take the leftover space; buttons are always visible). The "letter to parents" link was white on white.
+- Startup crash: RxJava 2 does not accept `null` and the code emitted it in many places. Now it uses `Unit` and empty `Maybe`.
+- Crashes caused by duplicate classes (28 Java copies of `zowi-core` classes and a hand-kept `R.java`) and by missing resources (12 strings, `Widget.GifView`, `ProgressBarStyle` size).
+- Pairing froze the app (ANR) because the blocking connection ran on the main thread.
+- Android 13+: Bluetooth is turned on through the system dialog; no crashes when a permission is missing.
+- "Forget Zowi" now works even if the robot is off.
+- A factory Zowi was reported as "Modified": the app asked for its program with the wrong protocol letters. It now follows the original protocol.
+- Layouts: images no longer push buttons off screen; the "letter to parents" link is readable.
 
 ### Added
-- Bluetooth runtime permissions: `BLUETOOTH_CONNECT`/`BLUETOOTH_SCAN` (Android 12+) or location (Android 6-11), asked once per screen; the splash waits for the answer.
-- Automatic pairing: the app starts the bonding and answers the system PIN request itself with `1234` (default of the HC-05 module in the Zowi), then `0000`, `1111`, `4321`; the PIN that worked is remembered. No PIN dialog for the user.
-- Several Zowis nearby: discovery gathers all bonded and nearby Zowis (4 s after the first one) and shows a list (name and MAC) to choose from. A single Zowi keeps the old flow. The MAC is shown on the pairing screen.
-- If the saved Zowi is forgotten in the Android Bluetooth settings, the app resets the session and opens the first screen of the wizard. "Forget Zowi" in Settings also goes to the wizard.
-- Screen title (`Zowi App - 2.0.0 - Home`) visible on screen and in the recents list, like ZowiDesktop.
-- Help/explanation windows (`MakerBoxDialog`, `MakerBoxDialogScrollable`, including the letter to parents) are drawn above every other control, have a close button and close when tapping outside.
-- Core logging goes to logcat (tag `Zowi`) in debug builds.
+- Bluetooth runtime permissions (Android 6+), requested once per screen.
+- Automatic pairing: the app answers the PIN request itself (`1234`, then `0000`, `1111`, `4321`) and remembers the one that worked. No PIN dialog.
+- Several Zowis nearby: a list with name and MAC to choose from. The MAC is also shown while pairing.
+- Forgetting the Zowi (in Android Bluetooth settings or in the app Settings) returns to the Welcome screen ("Empezar").
+- Screen title (`Zowi App - 2.0.0 - Home`) shown on screen and in the recents list, like ZowiDesktop.
+- Help windows, including the letter to parents, appear above everything, have a close button and close when tapping outside.
+- Core logs in logcat (tag `Zowi`) in debug builds.
 
 ### Changed
-- Version is now 2.0.0 (`versionCode` 584).
-- `zowi-cli` is unaffected except for the `Void` → `Unit` change in its adapters.
+- Version 2.0.0 (`versionCode` 584).
 
 ## 1.9.2.1 - 2026-07-12
 

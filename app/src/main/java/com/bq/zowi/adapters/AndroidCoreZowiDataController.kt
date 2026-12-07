@@ -19,40 +19,41 @@ class AndroidCoreZowiDataController(
 
     private var disposable: Disposable? = null
 
+    private companion object {
+        val FRAME = Regex("&&([^%&]+)%%")
+    }
+
     init {
         disposable = connectionController.getReceivedMessageObservable()
             .subscribe { message -> parseMessage(message) }
     }
 
+    /**
+     * Protocolo original del Zowi: cada respuesta es "&&<letra> <valor>%%" (el marco puede
+     * faltar). Letras: B batería, D distancia, E nombre, I id del programa instalado, N ruido.
+     */
     private fun parseMessage(message: String) {
-        try {
-            val parts = message.split(" ")
-            if (parts.size < 2) return
-
-            when (parts[0]) {
-                "N" -> {
-                    val name = parts.drop(1).joinToString(" ").trim()
-                    if (name.isNotEmpty()) nameSubject.onNext(name)
-                }
-                "U" -> {
-                    val appId = parts[1].trim()
-                    if (appId.isNotEmpty()) appIdSubject.onNext(appId)
-                }
-                "B" -> {
-                    val battery = parts[1].trim().toFloatOrNull()
-                    if (battery != null) batterySubject.onNext(battery)
-                }
-                "D" -> {
-                    val distance = parts[1].trim().toIntOrNull()
-                    if (distance != null) distanceSubject.onNext(distance)
-                }
-                "I" -> {
-                    val noise = parts[1].trim().toIntOrNull()
-                    if (noise != null) noiseSubject.onNext(noise)
-                }
+        Grove.d("Received from Zowi: $message")
+        val framed = FRAME.findAll(message).map { it.groupValues[1] }.toList()
+        for (body in if (framed.isEmpty()) listOf(message.trim()) else framed) {
+            try {
+                parseBody(body)
+            } catch (e: Exception) {
+                Grove.d(e, "Failed to parse message: $body")
             }
-        } catch (e: Exception) {
-            Grove.d(e, "Failed to parse message: $message")
+        }
+    }
+
+    private fun parseBody(body: String) {
+        if (body.length < 2) return
+        val value = body.substring(1).trim()
+        if (value.isEmpty()) return
+        when (body[0]) {
+            'E' -> nameSubject.onNext(value)
+            'I' -> appIdSubject.onNext(value)
+            'B' -> value.toFloatOrNull()?.let { batterySubject.onNext(it) }
+            'D' -> value.toIntOrNull()?.let { distanceSubject.onNext(it) }
+            'N' -> value.toIntOrNull()?.let { noiseSubject.onNext(it) }
         }
     }
 
@@ -67,17 +68,17 @@ class AndroidCoreZowiDataController(
     }
 
     override fun getNoiseLevel(): Single<Int> {
-        connectionController.sendMessage("I\r\n")
+        connectionController.sendMessage("N\r\n")
         return noiseSubject.firstOrError()
     }
 
     override fun getZowiAppId(): Single<String> {
-        connectionController.sendMessage("U\r\n")
+        connectionController.sendMessage("I\r\n")
         return appIdSubject.firstOrError()
     }
 
     override fun getZowiName(): Single<String> {
-        connectionController.sendMessage("N\r\n")
+        connectionController.sendMessage("E\r\n")
         return nameSubject.firstOrError()
     }
 
