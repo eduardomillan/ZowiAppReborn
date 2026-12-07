@@ -12,5 +12,12 @@ interface ZowiDataController {
     fun waitForDistanceLevelReception(): Single<Int>
     fun waitForNoiseLevelReception(): Single<Int>
     fun waitForZowiAppIdReception(): Single<String>
+
+    /**
+     * Como [waitForZowiAppIdReception], pero ignora el id que ya estuviera en memoria: espera
+     * uno NUEVO. Hay que llamarlo antes de empezar a leer del robot. Sirve para comprobar que
+     * tras instalar un programa el robot ha arrancado y se identifica.
+     */
+    fun waitForNewZowiAppId(): Single<String>
     fun waitForZowiNameReception(): Single<String>
 }

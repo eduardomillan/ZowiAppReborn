@@ -57,35 +57,33 @@ class AndroidCoreZowiDataController(
         }
     }
 
-    override fun getBatteryLevel(): Single<Float> {
-        connectionController.sendMessage("B\r\n")
-        return batterySubject.firstOrError()
+    /**
+     * Los subjects guardan el último valor (para quien se suscribe tarde, p. ej. tras conectar).
+     * Pero una petición explícita debe devolver la RESPUESTA a esa petición, no el valor viejo:
+     * si ya hay valor se salta ese y se espera el siguiente (decidido antes de enviar la petición).
+     */
+    private fun <T : Any> request(subject: BehaviorSubject<T>, message: String): Single<T> {
+        val alreadyHasValue = subject.hasValue()
+        connectionController.sendMessage(message)
+        return subject.skip(if (alreadyHasValue) 1 else 0).firstOrError()
     }
 
-    override fun getDistanceLevel(): Single<Int> {
-        connectionController.sendMessage("D\r\n")
-        return distanceSubject.firstOrError()
-    }
+    override fun getBatteryLevel(): Single<Float> = request(batterySubject, "B\r\n")
 
-    override fun getNoiseLevel(): Single<Int> {
-        connectionController.sendMessage("N\r\n")
-        return noiseSubject.firstOrError()
-    }
+    override fun getDistanceLevel(): Single<Int> = request(distanceSubject, "D\r\n")
 
-    override fun getZowiAppId(): Single<String> {
-        connectionController.sendMessage("I\r\n")
-        return appIdSubject.firstOrError()
-    }
+    override fun getNoiseLevel(): Single<Int> = request(noiseSubject, "N\r\n")
 
-    override fun getZowiName(): Single<String> {
-        connectionController.sendMessage("E\r\n")
-        return nameSubject.firstOrError()
-    }
+    override fun getZowiAppId(): Single<String> = request(appIdSubject, "I\r\n")
+
+    override fun getZowiName(): Single<String> = request(nameSubject, "E\r\n")
 
     override fun waitForBatteryLevelReception(): Single<Float> = batterySubject.firstOrError()
     override fun waitForDistanceLevelReception(): Single<Int> = distanceSubject.firstOrError()
     override fun waitForNoiseLevelReception(): Single<Int> = noiseSubject.firstOrError()
     override fun waitForZowiAppIdReception(): Single<String> = appIdSubject.firstOrError()
+    override fun waitForNewZowiAppId(): Single<String> =
+        appIdSubject.skip(if (appIdSubject.hasValue()) 1 else 0).firstOrError()
     override fun waitForZowiNameReception(): Single<String> = nameSubject.firstOrError()
 
     fun dispose() {

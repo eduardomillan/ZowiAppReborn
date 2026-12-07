@@ -94,6 +94,8 @@ class CliZowiDataController(
         return noiseSubject.firstOrError()
     }
 
+    override fun waitForNewZowiAppId(): Single<String> = waitForZowiAppIdReception()
+
     override fun waitForZowiAppIdReception(): Single<String> {
         return appIdSubject.firstOrError()
     }

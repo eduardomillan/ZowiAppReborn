@@ -73,6 +73,10 @@ class CliBtConnectionController : BTConnectionController {
 
     override fun isSendingHexToZowi(): Boolean = sendingHex.get()
 
+    override fun setFirmwareInstallInProgress(inProgress: Boolean) {
+        sendingHex.set(inProgress)
+    }
+
     override fun sendHexToZowi(inputStream: InputStream): Observable<Int> {
         return Observable.create { emitter ->
             try {

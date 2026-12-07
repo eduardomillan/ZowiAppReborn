@@ -6,6 +6,7 @@ import android.content.Context
 import com.bq.zowi.api.BTConnectionController
 import com.bq.zowi.api.DeviceHandle
 import com.bq.zowi.protocol.MessageParser
+import com.bq.zowi.protocol.Stk500Uploader
 import com.bq.zowi.utils.Grove
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -27,7 +28,7 @@ class AndroidBtConnectionController(
 
     private var socket: BluetoothSocket? = null
     private var connected = false
-    private var sendingHex = false
+    @Volatile private var sendingHex = false
     private val connectionSubject = BehaviorSubject.createDefault(0)
     private val messageSubject = PublishSubject.create<String>()
     private var readerThread: Thread? = null
@@ -38,6 +39,12 @@ class AndroidBtConnectionController(
             val btDevice = btAdapter.getRemoteDevice(device.address)
             // Con el discovery activo connect() es lento o falla.
             btAdapter.cancelDiscovery()
+            // El módulo del robot solo admite una conexión: cerrar la anterior si seguía abierta.
+            try {
+                socket?.close()
+            } catch (e: IOException) {
+                Grove.d(e, "Error closing previous socket")
+            }
             val sppSocket = btDevice.createRfcommSocketToServiceRecord(SPP_UUID)
             sppSocket.connect()
 
@@ -74,30 +81,31 @@ class AndroidBtConnectionController(
 
     override fun isSendingHexToZowi(): Boolean = sendingHex
 
+    /**
+     * Programa el robot por STK500v1 / Optiboot (igual que ZowiDesktop). El robot debe estar ya
+     * en su bootloader: lo deja así la conexión nueva sin lector (`duplex = false`), porque el
+     * pin STATE del módulo Bluetooth lo resetea al abrirse la conexión. La marca de "instalando"
+     * la gestiona quien llama ([setFirmwareInstallInProgress]).
+     */
     override fun sendHexToZowi(inputStream: InputStream): Observable<Int> {
         return Observable.create { emitter ->
             try {
-                sendingHex = true
-                val output = getBTOutputStream()
-                val buffer = ByteArray(1024)
-                var bytesRead: Int
-                var totalSent = 0L
-
-                while (inputStream.read(buffer).also { bytesRead = it } != -1) {
-                    output.write(buffer, 0, bytesRead)
-                    output.flush()
-                    totalSent += bytesRead
-                    emitter.onNext((totalSent / 100).toInt().coerceAtMost(99))
+                val hex = inputStream.readBytes()
+                val uploader = Stk500Uploader(getBTInputStream(), getBTOutputStream())
+                uploader.upload(hex) { percent ->
+                    if (!emitter.isDisposed) emitter.onNext(percent.coerceAtMost(99))
                 }
-
-                sendingHex = false
                 emitter.onNext(100)
                 emitter.onComplete()
             } catch (e: Exception) {
-                sendingHex = false
-                emitter.onError(e)
+                Grove.d(e, "Firmware upload failed")
+                if (!emitter.isDisposed) emitter.onError(e)
             }
         }
+    }
+
+    override fun setFirmwareInstallInProgress(inProgress: Boolean) {
+        sendingHex = inProgress
     }
 
     override fun sendMessage(message: String) {
