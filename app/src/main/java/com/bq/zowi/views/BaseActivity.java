@@ -32,7 +32,10 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
     protected void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
         this.presenter.onCreateView();
-        setTitle(getString(com.bq.zowi.R.string.app_name) + " v" + BuildConfig.VERSION_NAME);
+        String windowTitle = getString(com.bq.zowi.R.string.app_name) + " - " + BuildConfig.VERSION_NAME + " - " + screenName();
+        setTitle(windowTitle);
+        // Título también en la lista de apps recientes y en ventanas de escritorio.
+        setTaskDescription(new android.app.ActivityManager.TaskDescription(windowTitle));
         ensureVersionBadgeIsVisible();
     }
 
@@ -93,6 +96,12 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
     @Override // androidx.appcompat.app.AppCompatActivity
     public void supportNavigateUpTo(Intent upIntent) {
         onBackPressed();
+    }
+
+    /** Nombre de la pantalla actual: SettingsViewActivity -> "Settings", ZowiSaysMinigameActivity -> "Zowi Says Minigame". */
+    private String screenName() {
+        String name = getClass().getSimpleName().replaceAll("(View)?Activity$", "");
+        return name.replaceAll("([a-z])([A-Z])", "$1 $2");
     }
 
     private void ensureVersionBadgeIsVisible() {

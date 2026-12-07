@@ -8,11 +8,13 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent">
         <ImageView
-            android:layout_width="@dimen/welcome_animation_size"
-            android:layout_height="@dimen/welcome_animation_size"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="@dimen/vertical_margin"
             android:layout_marginBottom="@dimen/vertical_margin"
             android:src="@drawable/hello_image"
-            android:adjustViewBounds="true"/>
+            android:scaleType="fitCenter"/>
         <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
             android:enabled="true"
             android:textSize="@dimen/maker_box_dialog_button_text_size"
@@ -27,10 +29,11 @@
             android:textAllCaps="true"/>
         <TextView
             android:textSize="@dimen/maker_box_dialog_button_text_size"
-            android:textColor="@color/white"
+            android:textColor="@color/link_text_selector"
             android:id="@+id/welcome_letter_to_parents_button"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/vertical_margin"
             android:text="@string/welcome_letter_to_parents_button_text"
             android:textAllCaps="true"/>
     </LinearLayout>

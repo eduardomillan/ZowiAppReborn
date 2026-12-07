@@ -7,7 +7,6 @@ import com.bq.zowi.api.BTAdapterController
 import com.bq.zowi.api.DeviceHandle
 import io.reactivex.Observable
 import io.reactivex.Single
-import io.reactivex.android.schedulers.AndroidSchedulers
 
 class AndroidBtAdapterController(
     private val context: Context,
@@ -20,7 +19,7 @@ class AndroidBtAdapterController(
             @Suppress("DEPRECATION")
             btAdapter.disable()
             Unit
-        }.subscribeOn(AndroidSchedulers.mainThread())
+        }
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -41,7 +40,7 @@ class AndroidBtAdapterController(
                 }
             }
             Unit
-        }.subscribeOn(AndroidSchedulers.mainThread())
+        }
     }
 
     override fun getRemoteDevice(address: String): DeviceHandle {

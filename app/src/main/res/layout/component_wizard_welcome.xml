@@ -33,16 +33,16 @@
             android:text="@string/wizard_description_text"/>
         <ImageView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="0dp"
+            android:layout_weight="1"
             android:layout_marginBottom="@dimen/wizard_margin_bottom"
             android:src="@drawable/welcome_image"
-            android:adjustViewBounds="true"/>
+            android:scaleType="fitCenter"/>
         <LinearLayout
             android:gravity="center"
             android:orientation="vertical"
             android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1">
+            android:layout_height="wrap_content">
             <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
                 android:enabled="true"
                 android:textSize="@dimen/maker_box_dialog_button_text_size"

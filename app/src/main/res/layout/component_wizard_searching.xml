@@ -17,10 +17,10 @@
             android:orientation="vertical"
             android:descendantFocusability="blocksDescendants"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="match_parent">
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="match_parent">
                 <LinearLayout
                     android:orientation="vertical"
                     android:id="@+id/searching_wizard_layout"
@@ -78,16 +78,16 @@
                         android:text="@string/wizard_no_zowis_found_description_text"/>
                     <ImageView
                         android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
+                        android:layout_height="0dp"
+            android:layout_weight="1"
                         android:layout_marginBottom="@dimen/wizard_margin_bottom"
                         android:src="@drawable/zowi_not_found_image"
-                        android:adjustViewBounds="true"/>
+            android:scaleType="fitCenter"/>
                     <LinearLayout
                         android:gravity="center"
                         android:orientation="vertical"
                         android:layout_width="match_parent"
-                        android:layout_height="0dp"
-                        android:layout_weight="1">
+                        android:layout_height="wrap_content">
                         <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
                             android:enabled="true"
                             android:textSize="@dimen/maker_box_dialog_button_text_size"
