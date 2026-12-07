@@ -135,4 +135,13 @@
     <color name="primary">#21a69b</color>
     <color name="primary_dark">#17736c</color>
     <color name="accent">#f6a000</color>
+    <!-- Splash (colores de ZowiDesktop: config.json) -->
+    <color name="splash_bg">#f4f9f4</color>
+    <color name="splash_primary">#2d5a2d</color>
+    <color name="splash_accent">#21a69b</color>
+    <color name="splash_accent_pressed">#17736c</color>
+    <color name="splash_hover">#e0f0e0</color>
+    <color name="splash_notice_bg">#fff3e0</color>
+    <color name="splash_notice_border">#e67e22</color>
+    <color name="splash_notice_text">#a0522d</color>
 </resources>

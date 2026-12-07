@@ -379,7 +379,7 @@ SplashViewActivity
 
 ### Project Variants
 
-`ProjectViewActivity` is reused for 10 different projects, differentiated by the `project_id_extra` string extra:
+`ProjectViewActivity` is reused for 11 different projects, differentiated by the `project_id_extra` string extra:
 
 | Extra Value | Project |
 |---|---|
@@ -393,6 +393,7 @@ SplashViewActivity
 | `08_project_bitbloq2` | BitBloq 2 |
 | `09_project_adivinawi` | Guess |
 | `10_project_gravity` | Gravity |
+| `11_project_mouth` | The mouth (imported from ZowiDesktop) |
 
 ---
 
@@ -420,10 +421,12 @@ where `factoryFirmwarePath = ZOWI_BASE_v2.hex`.
 
 | Control | Enable | Action |
 |---|---|---|
-| Continue (`splash_continue_button`) | always | cancels the 1.5 s timer `Runnable`, then `presenter.onContinueClicked()` |
-| Exit (`splash_exit_button`) | always | cancels the timer, then `finish()` (closes app) |
+| Continue (`splash_continue_button`) / Enter key | always | `presenter.onContinueClicked()` |
+| Exit (`splash_exit_button`) | always | `finish()` (closes app) |
+| Language chips (`splash_lang_es/ca/en/fr/bg`) | always | `AppCompatDelegate.setApplicationLocales(...)`: the activity is recreated in that language; on Android < 13 it is stored through `AppLocalesMetadataHolderService` (Manifest) |
+| Zowi picture (`splash_logo`) | always | plays a short random animation (also once, 1 s after opening); clicks are ignored for 3 s |
 
-- **Timer:** `Handler.postDelayed(runnable, 1500)` auto-navigates if the user does nothing; `onDestroy` removes callbacks (leak guard). `SplashPresenterImpl.initialize()` is a no-op.
+- **Design:** like ZowiDesktop's `SplashScreen.qml` (colours `splash_*` from its `config.json`, flags as vectors `flag_*`). A notice shows if the device has no Bluetooth adapter. No auto-advance. The classic splash is in `docs/backup/splash_classic`. `SplashPresenterImpl.initialize()` is a no-op.
 - **Navigation decision** (`onContinueClicked`): `isActiveSession = sessionController.loadActiveZowiDeviceAddress() != null || sessionController.hasDismissedWizard()`. `SplashWireframeImpl.dismissSplash(isActiveSession)` → `presentHome()` (`HomeViewActivity`) when active, else `presentWelcome()` (`WelcomeViewActivity`). Both `finish()` (no return to Splash).
 - **No EduBar**; `BaseActivity` shows the screen title (`Zowi App - <versionName> - <Screen>`) in a dark pill at the top-left and sets the same text as window/recents title.
 - **Errors:** none surfaced.

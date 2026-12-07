@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bandera simplificada, como FlagIcon.qml de ZowiDesktop -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="16dp"
+    android:viewportWidth="24"
+    android:viewportHeight="16">
+    <clip-path android:pathData="M3,0 H21 Q24,0 24,3 V13 Q24,16 21,16 H3 Q0,16 0,13 V3 Q0,0 3,0 Z"/>
+    <path android:fillColor="#0055a4" android:pathData="M0,0 h8 v16 h-8 z"/>
+    <path android:fillColor="#ffffff" android:pathData="M8,0 h8 v16 h-8 z"/>
+    <path android:fillColor="#ef4135" android:pathData="M16,0 h8 v16 h-8 z"/>
+    <path
+        android:pathData="M3.5,0.5 H20.5 Q23.5,0.5 23.5,3.5 V12.5 Q23.5,15.5 20.5,15.5 H3.5 Q0.5,15.5 0.5,12.5 V3.5 Q0.5,0.5 3.5,0.5 Z"
+        android:strokeColor="#33000000"
+        android:strokeWidth="1"/>
+</vector>
