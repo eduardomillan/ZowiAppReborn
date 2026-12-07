@@ -19,8 +19,8 @@ android {
         applicationId 'com.bq.zowi'
         minSdkVersion 21
         targetSdkVersion 34
-        versionCode 584
-        versionName "1.9.5"
+        versionCode 585
+        versionName "1.9.6"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
