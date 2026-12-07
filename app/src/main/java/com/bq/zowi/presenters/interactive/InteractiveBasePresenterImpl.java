@@ -178,6 +178,13 @@ public abstract class InteractiveBasePresenterImpl<V extends InteractiveBaseView
 
     private void connectToZowi() {
         String activeZowiAddress = this.sessionController.loadActiveZowiDeviceAddress();
+        if (activeZowiAddress != null && !this.connectToZowiInteractor.isZowiStillPaired(activeZowiAddress)) {
+            // El usuario olvidó el Zowi en los ajustes Bluetooth: volver al inicio del asistente.
+            Grove.d("Zowi " + activeZowiAddress + " is no longer paired. Back to the wizard.", new Object[0]);
+            this.sessionController.resetActiveZowi();
+            launchWizard();
+            return;
+        }
         if (activeZowiAddress != null) {
             this.disposables.add(this.connectToZowiInteractor.connectToZowiAndRetrieveData(activeZowiAddress).subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).subscribe(
                 connectionSuccessData -> {

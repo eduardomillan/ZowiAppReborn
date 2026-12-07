@@ -109,6 +109,16 @@ class AndroidBtAdapterController(
         }
     }
 
+    override fun isBonded(address: String): Boolean {
+        return try {
+            btAdapter.getRemoteDevice(address).bondState == BluetoothDevice.BOND_BONDED
+        } catch (e: SecurityException) {
+            true // sin permiso no podemos saberlo: no echamos al usuario del asistente
+        } catch (e: IllegalArgumentException) {
+            false
+        }
+    }
+
     override fun getBondedDevices(): List<DeviceHandle> {
         return try {
             btAdapter.bondedDevices.map { DeviceHandle(name = safeName(it), address = it.address) }

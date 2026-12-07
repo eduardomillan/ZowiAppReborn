@@ -111,17 +111,22 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
         }
         TextView versionBadge = new TextView(this);
         versionBadge.setTag(VERSION_BADGE_TAG);
-        String versionText = "Build " + BuildConfig.VERSION_CODE;
+        // Título visible de la pantalla (igual que el de la ventana, como en ZowiDesktop).
+        String versionText = getString(com.bq.zowi.R.string.app_name) + " - " + BuildConfig.VERSION_NAME + " - " + screenName();
         versionBadge.setText(versionText);
         versionBadge.setContentDescription(versionText);
         versionBadge.setTextColor(-1);
-        versionBadge.setTextSize(2, 12.0f);
-        versionBadge.setShadowLayer(4.0f, 0.0f, 0.0f, -16777216);
-        versionBadge.setPadding(dpToPx(8), dpToPx(4), dpToPx(8), dpToPx(4));
+        versionBadge.setTextSize(2, 11.0f);
+        // Pastilla oscura semitransparente: legible sobre fondos claros y oscuros.
+        android.graphics.drawable.GradientDrawable pill = new android.graphics.drawable.GradientDrawable();
+        pill.setColor(0x99000000);
+        pill.setCornerRadius(dpToPx(10));
+        versionBadge.setBackground(pill);
+        versionBadge.setPadding(dpToPx(8), dpToPx(1), dpToPx(8), dpToPx(1));
         versionBadge.setClickable(false);
         versionBadge.setFocusable(false);
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.END);
-        params.setMargins(dpToPx(8), dpToPx(24), dpToPx(8), dpToPx(8));
+        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(-2, -2, Gravity.TOP | Gravity.START);
+        params.setMargins(dpToPx(8), dpToPx(1), dpToPx(8), dpToPx(8));
         addContentView(versionBadge, params);
     }
 

@@ -82,6 +82,9 @@ class ConnectToZowiInteractorImpl(
             .ignoreElements()
     }
 
+    override fun isZowiStillPaired(deviceAddress: String): Boolean =
+        btAdapterController.isBonded(deviceAddress)
+
     override fun disconnectFromZowi(deviceAddress: String): Completable {
         return Completable.fromAction {
             btConnectionController.stopConnection()

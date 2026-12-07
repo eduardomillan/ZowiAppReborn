@@ -20,5 +20,8 @@ interface BTAdapterController {
      * Asegura que el dispositivo esté emparejado con el sistema. Devuelve el PIN que funcionó
      * (vacío si ya lo estaba o la plataforma no necesita emparejar). Falla si ningún PIN sirve.
      */
+    /** false si el sistema ya no tiene emparejado ese dispositivo (p. ej. se "olvidó" en Ajustes). */
+    fun isBonded(address: String): Boolean = true
+
     fun ensurePaired(address: String): Single<String> = Single.just("")
 }

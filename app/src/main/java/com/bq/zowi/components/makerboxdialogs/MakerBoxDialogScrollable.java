@@ -54,6 +54,7 @@ public class MakerBoxDialogScrollable extends RelativeLayout {
         switch (visibility) {
             case 0:
                 super.setVisibility(0);
+                bringToFront();
                 setAlpha(0.0f);
                 this.container.setTranslationY(-SCREEN_HEIGHT_PIXELS);
                 this.closeButton.setTranslationY(-SCREEN_HEIGHT_PIXELS);
@@ -93,9 +94,11 @@ public class MakerBoxDialogScrollable extends RelativeLayout {
     }
 
     private void init(Context context, AttributeSet attrs, int defStyle) {
+        // Por encima de botones y barras con elevación.
+        androidx.core.view.ViewCompat.setElevation(this, 100f * context.getResources().getDisplayMetrics().density);
         TypedArray a = context.getTheme().obtainStyledAttributes(attrs, R.styleable.MakerBoxDialog, 0, 0);
         try {
-            this.showCloseButton = a.getBoolean(0, false);
+            this.showCloseButton = a.getBoolean(0, true);
             if (!isInEditMode()) {
                 LayoutInflater.from(context).inflate(resolveLayoutId("component_makerbox_scrollable", R.layout.component_makerbox_scrollable), this);
                 this.container = (MakerBox) findViewById(resolveViewId("makerbox_dialog_container", R.id.makerbox_dialog_container));
@@ -126,6 +129,17 @@ public class MakerBoxDialogScrollable extends RelativeLayout {
         setOnTouchListener(new View.OnTouchListener() { // from class: com.bq.zowi.components.makerboxdialogs.MakerBoxDialogScrollable.2
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
+                if (motionEvent.getAction() == MotionEvent.ACTION_UP && MakerBoxDialogScrollable.this.closeButton.getVisibility() == View.VISIBLE) {
+                    int[] location = new int[2];
+                    MakerBoxDialogScrollable.this.container.getLocationOnScreen(location);
+                    float x = motionEvent.getRawX();
+                    float y = motionEvent.getRawY();
+                    boolean inside = x >= location[0] && x <= location[0] + MakerBoxDialogScrollable.this.container.getWidth()
+                            && y >= location[1] && y <= location[1] + MakerBoxDialogScrollable.this.container.getHeight();
+                    if (!inside) {
+                        MakerBoxDialogScrollable.this.setVisibility(8);
+                    }
+                }
                 return true;
             }
         });
