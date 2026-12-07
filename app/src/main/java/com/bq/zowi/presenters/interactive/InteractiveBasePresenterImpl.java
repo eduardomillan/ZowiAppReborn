@@ -195,12 +195,13 @@ public abstract class InteractiveBasePresenterImpl<V extends InteractiveBaseView
                         }
                         return;
                     }
-                    ((InteractiveBaseView) InteractiveBasePresenterImpl.this.getView()).showCorruptedZowiDialog(InteractiveBasePresenterImpl.this.sessionController.loadActiveZowiName());
                 },
                 error -> {
                     ((InteractiveBaseView) InteractiveBasePresenterImpl.this.getView()).showZowiDisconnected();
                     Grove.d(error, "Error connecting to Zowi", new Object[0]);
-                }
+                },
+                // Conectado pero sin respuesta del robot: programa corrupto.
+                () -> ((InteractiveBaseView) InteractiveBasePresenterImpl.this.getView()).showCorruptedZowiDialog(InteractiveBasePresenterImpl.this.sessionController.loadActiveZowiName())
             ));
         } else {
             getView().showDemoMode();

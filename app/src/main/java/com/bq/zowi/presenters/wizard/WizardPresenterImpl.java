@@ -51,6 +51,10 @@ public class WizardPresenterImpl extends BasePresenterImpl<WizardView, WizardWir
                 WizardPresenterImpl.this.getView().hideSpinner();
                 WizardPresenterImpl.this.getView().showConnectionError();
                 Grove.d("CONNECT to Zowi ERROR! " + error.toString(), new Object[0]);
+            },
+            () -> {
+                WizardPresenterImpl.this.getView().hideSpinner();
+                WizardPresenterImpl.this.wizardComplete(deviceAddress);
             }
         ));
     }

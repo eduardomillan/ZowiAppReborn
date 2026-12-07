@@ -31,6 +31,15 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/wizard_margin_bottom"
             android:text="@string/wizard_connecting_description_text"/>
+        <TextView
+            android:id="@+id/wizard_found_mac_text"
+            android:textSize="@dimen/wizard_text_size"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_gravity="center_horizontal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/wizard_margin_bottom"/>
         <ImageView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

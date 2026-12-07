@@ -403,4 +403,5 @@
     <string name="reprogram_fw_error_not_connected_description">Has the battery ran out? Maybe an error occurred and it switched itself off? Has it wandered off and not come back yet? No worries, all you need to do is reprogram it again.\nThis time, there’s no way it will escape!</string>
     <string name="low_battery_when_installing_fw_reprogram_dialog_description">If you continue, %1$s could switch off during the reprogramming process. The best thing to do is to charge your robot (you can do this at the same time, simply connect it to a PC).</string>
     <string name="bugsnag_api_key">8e61084ecae238f3bba048f24ff11634</string>
+    <string name="wizard_found_mac_text">Zowi found: %1$s</string>
 </resources>

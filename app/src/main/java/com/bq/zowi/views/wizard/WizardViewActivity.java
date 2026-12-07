@@ -10,6 +10,7 @@ import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ProgressBar;
+import android.widget.TextView;
 import com.bq.zowi.R;
 import com.bq.zowi.components.EduBar;
 import com.bq.zowi.components.NonSwipeableViewPager;
@@ -188,6 +189,10 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
     @Override // com.bq.zowi.views.wizard.WizardView
     public void showZowiFound(String foundZowiDeviceAddress) {
         this.connectedZowiDeviceAddress = foundZowiDeviceAddress;
+        TextView macText = (TextView) findViewById(R.id.wizard_found_mac_text);
+        if (macText != null) {
+            macText.setText(getString(R.string.wizard_found_mac_text, foundZowiDeviceAddress));
+        }
         if (this.viewPager != null) {
             this.viewPager.setCurrentItem(2);
         }

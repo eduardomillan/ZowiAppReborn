@@ -446,4 +446,5 @@
     <string name="title_not_connected">No conectado</string>
     <string name="title_other_devices">Otros Dispositivos Disponibles</string>
     <string name="title_paired_devices">Dispositivos Emparejados</string>
+    <string name="wizard_found_mac_text">Zowi encontrado: %1$s</string>
 </resources>

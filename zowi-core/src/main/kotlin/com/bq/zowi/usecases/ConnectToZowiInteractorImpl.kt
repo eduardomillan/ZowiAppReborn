@@ -8,6 +8,7 @@ import com.bq.zowi.models.ConnectionSuccessData
 import com.bq.zowi.rx.RetryWithDelay
 import com.bq.zowi.utils.Grove
 import io.reactivex.Completable
+import io.reactivex.Maybe
 import io.reactivex.Observable
 import io.reactivex.Single
 import io.reactivex.schedulers.Schedulers
@@ -20,7 +21,7 @@ class ConnectToZowiInteractorImpl(
     private val kitonNetworkController: KitonNetworkController
 ) : ConnectToZowiInteractor {
 
-    override fun connectToZowiAndRetrieveData(deviceAddress: String): Single<ConnectionSuccessData> {
+    override fun connectToZowiAndRetrieveData(deviceAddress: String): Maybe<ConnectionSuccessData> {
         return connectToZowi(deviceAddress, true)
             .andThen(
                 Single.zip(
@@ -29,9 +30,11 @@ class ConnectToZowiInteractorImpl(
                     zowiDataController.waitForBatteryLevelReception()
                 ) { name, appId, battery ->
                     ConnectionSuccessData(name, appId, battery)
-                }.timeout(3000L, TimeUnit.MILLISECONDS, Single.just(null as ConnectionSuccessData?))
+                }
+                // Conectado pero el robot no ha contestado a tiempo: Maybe vacío.
+                .toMaybe()
+                .timeout(3000L, TimeUnit.MILLISECONDS, Maybe.empty<ConnectionSuccessData>())
             )
-            .map { it!! }
             .doOnSuccess { data ->
                 kitonNetworkController.sendIsAliveToKiton(deviceAddress, data.zowiAppId)
                     .subscribeOn(Schedulers.io())
