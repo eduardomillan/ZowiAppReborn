@@ -305,7 +305,7 @@
     <string name="project_reprogram_title">Zowi - сторожевой робот</string>
     <string name="project_reprogram_url">http://zowi.bq.com/en/projects/zowi-alarm-robot/</string>
     <string name="projects_blocked_quiz_run_test_button">ПОДОЖДИ %1$s</string>
-    <string name="projects_box_title">Узнай</string>
+    <string name="projects_box_title">Проекты</string>
     <string name="projects_dialog_failure_description">Ответ...</string>
     <string name="projects_dialog_failure_wrong_answer">НЕПРАВИЛЬНЫЙ</string>
     <string name="projects_dialog_success_congratulations_description">Ты правильно ответил на все вопросы.</string>
@@ -426,4 +426,14 @@
     <string name="zowi_runner_label">Беги, Zowi, беги!</string>
     <string name="zowi_says_label">Повторение с Zowi</string>
     <string name="zowi_says_look_at_zowi_text">Запомни движения Zowi...</string>
+    <string name="projects_box_label_move">Перемещение предметов</string>
+    <string name="projects_box_label_choreography">Хореография роботов</string>
+    <string name="projects_box_label_reprogram">Zowi - сторожевой робот</string>
+    <string name="projects_box_label_bio3">Ноги Zowi</string>
+    <string name="projects_box_label_form">Форма робота</string>
+    <string name="projects_box_label_bio1">Глаза Zowi</string>
+    <string name="projects_box_label_gravity">Сила тяжести</string>
+    <string name="projects_box_label_adivinawi">Предсказатель</string>
+    <string name="projects_box_label_helloworld">Bitbloq I. Hello world</string>
+    <string name="projects_box_label_bitbloq2">Bitbloq II. Датчики.</string>
 </resources>

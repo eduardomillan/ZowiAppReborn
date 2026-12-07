@@ -305,7 +305,7 @@
     <string name="project_reprogram_title">Zowi, o robot alarme.</string>
     <string name="project_reprogram_url">http://zowi.bq.com/pt-pt/projects/zowi-o-robot-alarme</string>
     <string name="projects_blocked_quiz_run_test_button">ESPERA %1$s</string>
-    <string name="projects_box_title">Descobre</string>
+    <string name="projects_box_title">Projetos</string>
     <string name="projects_dialog_failure_description">A resposta está...</string>
     <string name="projects_dialog_failure_wrong_answer">INCORRETA</string>
     <string name="projects_dialog_success_congratulations_description">Respondeste corretamente a todas as perguntas.</string>
@@ -426,4 +426,14 @@
     <string name="zowi_runner_label">Corre, Zowi, corre!</string>
     <string name="zowi_says_label">Repete com o Zowi</string>
     <string name="zowi_says_look_at_zowi_text">Memoriza os movimentos do Zowi...</string>
+    <string name="projects_box_label_move">Move objetos</string>
+    <string name="projects_box_label_choreography">Coreografia de robots</string>
+    <string name="projects_box_label_reprogram">Zowi, o robot alarme.</string>
+    <string name="projects_box_label_bio3">As patas do Zowi</string>
+    <string name="projects_box_label_form">A forma de um robot</string>
+    <string name="projects_box_label_bio1">Os olhos do Zowi</string>
+    <string name="projects_box_label_gravity">A gravidade</string>
+    <string name="projects_box_label_adivinawi">Adivinhawi</string>
+    <string name="projects_box_label_helloworld">Bitbloq I: Hello World</string>
+    <string name="projects_box_label_bitbloq2">Bitbloq II: Sensores</string>
 </resources>
