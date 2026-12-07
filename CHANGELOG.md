@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.9.6 - 2026-12-07
 
 ### Fixed
 - The timeline ("3, 2, 1... Action!") closed the app as soon as a command was touched or dragged: the vendored `advrecyclerview` sources were decompiled with empty methods (`Method not decompiled`). They are replaced by the original library `com.h6ah4i.android.widget.advrecyclerview:advrecyclerview:1.0.0`.
@@ -10,7 +10,7 @@
 ### Added
 - Smart TV (remote or pointer): in the timeline every command has move left / move right buttons instead of long-press and drag, and the mouth editor dots take the D-pad focus (orange ring) and toggle with OK. Phones and tablets keep touch-and-drag unchanged.
 - Smart TV: no more swiping between pages. Left/right arrow buttons switch between Play and Projects on Home and between the achievement categories. Pickers (mouth and action grids) get the D-pad focus when they open, keep it inside the dialog, and OK selects. Achievements and Settings scroll with the D-pad. Touch swiping is unchanged on phones and tablets.
-- `scripts/release.sh` and `docs/project/SCRIPTS.md`.
+- `scripts/release.sh` and `docs/project/SCRIPTS.md`; `docs/project/SMART_TV.md`.
 
 ## 1.9.5 - 2026-12-07
 

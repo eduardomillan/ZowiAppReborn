@@ -23,5 +23,6 @@ All project documentation lives under [`docs/project/`](docs/project/).
 - [ADVRECYCLERVIEW.md](docs/project/ADVRECYCLERVIEW.md) — advanced RecyclerView background (timeline drag-and-drop).
 - [ANDROID_VERSIONS.md](docs/project/ANDROID_VERSIONS.md) — supported Android versions table.
 - [SCRIPTS.md](docs/project/SCRIPTS.md) — helper scripts: `run_emulator.sh`, `run_app.sh`, `scripts/release.sh` (publish a version to GitHub) and `scripts/pair_zowi.sh`.
+- [SMART_TV.md](docs/project/SMART_TV.md) — Android TV support: launcher/banner, remote (D-pad) navigation instead of dragging, focus handling in dialogs, how to test without a TV.
 
 Build/validation guidance also in [`.github/copilot-instructions.md`](.github/copilot-instructions.md).

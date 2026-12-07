@@ -18,6 +18,7 @@ Android app that revives the original 2016 BQ Zowi robot experience. A Gradle mu
 - Lint: `./gradlew :app:lintDebug` (note: `lintOptions.abortOnError = false`, lint does not fail the build)
 - Install/launch on device/emulator: `./run_app.sh [AVD]` (starts emulator if needed); `./run_emulator.sh [AVD]` boots an emulator in Spanish, landscape, density 350.
 - Publish a version: `scripts/release.sh <version> [--dry-run]` (tag `v<version>`, GitHub release with the debug APK). Details of every script: [`docs/project/SCRIPTS.md`](docs/project/SCRIPTS.md).
+- Smart TV (remote/D-pad, no dragging; only active when `DeviceUtils.isTelevision()`): [`docs/project/SMART_TV.md`](docs/project/SMART_TV.md).
 
 JDK is pinned in `gradle.properties` to `org.gradle.java.home` (JDK 17). AVDs and the Android SDK are auto-discovered by the shell scripts (`ANDROID_SDK_ROOT`/`ANDROID_HOME`/`local.properties`).
 
