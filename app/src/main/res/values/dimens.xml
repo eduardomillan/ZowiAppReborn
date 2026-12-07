@@ -115,9 +115,9 @@
     <dimen name="wizard_makerbox_title_margin_vertical_bottom">4dp</dimen>
     <dimen name="wizard_makerbox_title_margin_vertical_top">8dp</dimen>
     <dimen name="wizard_margin_bottom">10dp</dimen>
-    <dimen name="wizard_text_size">12dp</dimen>
+    <dimen name="wizard_text_size">16dp</dimen>
     <dimen name="wizard_textbutton_height">90dp</dimen>
-    <dimen name="wizard_title_size">15dp</dimen>
+    <dimen name="wizard_title_size">22dp</dimen>
     <dimen name="zowi_says_action_button_height">90dp</dimen>
     <dimen name="zowi_says_action_button_width">140dp</dimen>
     <dimen name="zowi_says_buttons_makerbox_padding">5dp</dimen>
