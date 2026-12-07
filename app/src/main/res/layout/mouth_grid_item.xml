@@ -7,4 +7,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:src="@drawable/mouths_led_off"/>
+    <!-- Anillo de foco (solo se ve con el mando a distancia en Smart TV) -->
+    <View
+        android:id="@+id/mouth_grid_item_focus_ring"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/tv_focus_ring"/>
 </FrameLayout>

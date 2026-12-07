@@ -482,4 +482,6 @@
     <string name="wizard_found_mac_text">Zowi trouvé : %1$s</string>
     <string name="wizard_choose_zowi_title">Plusieurs Zowi à proximité</string>
     <string name="wizard_choose_zowi_description">Choisis le tien. Si tu n\'es pas sûr, éteins les autres et relance la recherche.</string>
+    <string name="timeline_move_left">Déplacer à gauche</string>
+    <string name="timeline_move_right">Déplacer à droite</string>
 </resources>

@@ -437,4 +437,6 @@
     <string name="projects_box_label_helloworld">Bitbloq I - Hello</string>
     <string name="projects_box_label_bitbloq2">Bitbloq II - Sensors</string>
     <string name="projects_quiz_blocked">Quiz blocked. Try again in %1$s.</string>
+    <string name="timeline_move_left">Move left</string>
+    <string name="timeline_move_right">Move right</string>
 </resources>

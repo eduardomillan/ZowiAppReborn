@@ -8,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.ImageButton;
 import android.widget.RelativeLayout;
 import com.bq.zowi.R;
 import com.bq.zowi.components.timeline.SelectedCommandRowView;
@@ -15,6 +16,7 @@ import com.bq.zowi.models.commands.AnimationCommand;
 import com.bq.zowi.models.commands.Command;
 import com.bq.zowi.models.commands.MouthCommand;
 import com.bq.zowi.models.commands.TimelineCommand;
+import com.bq.zowi.utils.DeviceUtils;
 import com.bq.zowi.utils.Grove;
 import com.bq.zowi.views.interactive.timeline.TimelineDataProvider;
 import com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter;
@@ -29,6 +31,7 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
     private ItemViewHolder.ItemChangeListener itemChangeListener;
     private ItemViewHolder.ItemClickListener itemClickListener;
     private ItemViewHolder.ItemDeleteClickListener itemDeleteClickListener;
+    private ItemViewHolder.ItemMoveClickListener itemMoveClickListener;
     private OnMoveItemListener onMoveItemListener;
     private TimelineDataProvider provider;
 
@@ -40,6 +43,8 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
         public boolean clickable;
         public RelativeLayout container;
         public Button deleteButton;
+        public ImageButton moveLeftButton;
+        public ImageButton moveRightButton;
         private ItemChangeListener itemChangeListener;
         public SelectedCommandRowView selectedCommandRowView;
         public View selectedCommandRowViewContent;
@@ -60,11 +65,18 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
             void onItemDeleteClicked(int i);
         }
 
+        /** Smart TV: mover un comando sin arrastrarlo (offset -1 = a la izquierda, +1 = a la derecha). */
+        public interface ItemMoveClickListener {
+            void onItemMoveClicked(int position, int offset);
+        }
+
         public ItemViewHolder(View v, ItemChangeListener itemChangeListener, final ItemClickListener itemClickListener, final ItemDeleteClickListener itemDeleteClickListener) {
             super(v);
             this.itemChangeListener = null;
             this.container = (RelativeLayout) v.findViewById(resolveViewId(v, "container", R.id.container));
             this.deleteButton = (Button) v.findViewById(resolveViewId(v, "delete_button", R.id.delete_button));
+            this.moveLeftButton = (ImageButton) v.findViewById(R.id.move_left_button);
+            this.moveRightButton = (ImageButton) v.findViewById(R.id.move_right_button);
             this.selectedCommandRowView = (SelectedCommandRowView) v.findViewById(resolveViewId(v, "selected_command_row_view_item", R.id.selected_command_row_view_item));
             this.selectedCommandRowViewContent = this.selectedCommandRowView != null ? this.selectedCommandRowView.findViewById(resolveViewId(this.selectedCommandRowView, "selected_command_row_view_content", R.id.selected_command_row_view_content)) : null;
             this.itemChangeListener = itemChangeListener;
@@ -97,6 +109,27 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
             this.clickable = clickable;
         }
 
+        void bindMoveButtons(boolean tvMode, final ItemMoveClickListener moveListener) {
+            bindMoveButton(this.moveLeftButton, tvMode, -1, moveListener);
+            bindMoveButton(this.moveRightButton, tvMode, 1, moveListener);
+        }
+
+        private void bindMoveButton(ImageButton button, boolean tvMode, final int offset, final ItemMoveClickListener moveListener) {
+            if (button == null) {
+                return;
+            }
+            button.setVisibility(tvMode ? View.VISIBLE : View.GONE);
+            button.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    int position = ItemViewHolder.this.getAdapterPosition();
+                    if (moveListener != null && ItemViewHolder.this.clickable && position != -1) {
+                        moveListener.onItemMoveClicked(position, offset);
+                    }
+                }
+            });
+        }
+
         @Override // com.bq.zowi.components.timeline.SelectedCommandRowView.ChangeListener
         public void onRepetitionsChanged(int repetitions) {
             if (this.itemChangeListener != null) {
@@ -117,6 +150,10 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
                 this.itemChangeListener.onDirectionChanged(getItemId(), direction);
             }
         }
+    }
+
+    public void setItemMoveClickListener(ItemViewHolder.ItemMoveClickListener listener) {
+        this.itemMoveClickListener = listener;
     }
 
     public TimelineDraggableItemAdapter(TimelineDataProvider dataProvider, ItemViewHolder.ItemChangeListener itemChangeListener, ItemViewHolder.ItemClickListener itemClickListener, ItemViewHolder.ItemDeleteClickListener itemDeleteClickListener, OnMoveItemListener onMoveItemListener) {
@@ -178,13 +215,16 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
         } else {
             holder.selectedCommandRowViewContent.animate().scaleX(1.0f).scaleY(1.0f).setDuration(100L);
         }
+        boolean tvMode = DeviceUtils.isTelevision(this.context);
         if (timelineCommand.isTimelineBeingPlayed()) {
+            holder.bindMoveButtons(false, null);
             holder.selectedCommandRowView.disableMultipleStateButtons();
             holder.deleteButton.setVisibility(4);
             holder.setClickable(false);
             return;
         }
         holder.selectedCommandRowView.enableMultipleStateButtons();
+        holder.bindMoveButtons(tvMode, this.itemMoveClickListener);
         holder.deleteButton.setVisibility(0);
         holder.setClickable(true);
         int dragState = holder.getDragStateFlags();
@@ -223,6 +263,21 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
     @Override // com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
     public ItemDraggableRange onGetItemDraggableRange(ItemViewHolder holder, int position) {
         return null;
+    }
+
+    @Override // com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
+    public boolean onCheckCanDrop(int draggingPosition, int dropPosition) {
+        return true;
+    }
+
+    @Override // com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
+    public void onItemDragStarted(int position) {
+        notifyDataSetChanged();
+    }
+
+    @Override // com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
+    public void onItemDragFinished(int fromPosition, int toPosition, boolean result) {
+        notifyDataSetChanged();
     }
 
     public void markAllItemsAsTimelinePlaying(boolean isTimelineBeingPlayed) {

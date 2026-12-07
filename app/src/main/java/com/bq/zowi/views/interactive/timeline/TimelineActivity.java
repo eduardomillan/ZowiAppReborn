@@ -18,6 +18,7 @@ import com.bq.zowi.models.commands.Command;
 import com.bq.zowi.models.commands.GridCommand;
 import com.bq.zowi.models.commands.TimelineCommand;
 import com.bq.zowi.presenters.interactive.timeline.TimelinePresenter;
+import com.bq.zowi.utils.DeviceUtils;
 import com.bq.zowi.utils.ResourceResolver;
 import com.bq.zowi.views.interactive.InteractiveBaseActivity;
 import com.bq.zowi.views.interactive.timeline.CommandsTileViewHolder;
@@ -29,7 +30,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes.dex */
-public class TimelineActivity extends InteractiveBaseActivity<TimelinePresenter> implements TimelineView, CommandsTileViewHolder.CommandItemListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemChangeListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemClickListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemDeleteClickListener, TimelineDraggableItemAdapter.OnMoveItemListener, RecyclerViewDragDropManager.OnItemDragEventListener {
+public class TimelineActivity extends InteractiveBaseActivity<TimelinePresenter> implements TimelineView, CommandsTileViewHolder.CommandItemListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemChangeListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemClickListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemDeleteClickListener, TimelineDraggableItemAdapter.ItemViewHolder.ItemMoveClickListener, TimelineDraggableItemAdapter.OnMoveItemListener, RecyclerViewDragDropManager.OnItemDragEventListener {
     private Button addAnimationButton;
     private Button addMouthButton;
     private Button addMovementButton;
@@ -135,9 +136,11 @@ public class TimelineActivity extends InteractiveBaseActivity<TimelinePresenter>
         this.timelineRecyclerView = (RecyclerView) findResolvedView("activity_timeline_recycler_view", R.id.activity_timeline_recycler_view);
         this.timelineLayoutManager = new LinearLayoutManager(this, 0, false);
         this.timelineRecyclerViewDragDropManager = new RecyclerViewDragDropManager();
-        this.timelineRecyclerViewDragDropManager.setInitiateOnLongPress(true);
+        // Móviles y tablets: mantener pulsado y arrastrar. Smart TV: flechas en cada comando.
+        this.timelineRecyclerViewDragDropManager.setInitiateOnLongPress(!DeviceUtils.isTelevision(this));
         this.timelineRecyclerViewDragDropManager.setInitiateOnMove(false);
         this.timelineAdapter = new TimelineDraggableItemAdapter(new TimelineDataProvider(), this, this, this, this);
+        this.timelineAdapter.setItemMoveClickListener(this);
         this.timelineWrappedAdapter = this.timelineRecyclerViewDragDropManager.createWrappedAdapter(this.timelineAdapter);
         if (this.timelineRecyclerView != null) {
             this.timelineRecyclerView.setLayoutManager(this.timelineLayoutManager);
@@ -366,11 +369,28 @@ public class TimelineActivity extends InteractiveBaseActivity<TimelinePresenter>
     }
 
     @Override // com.h6ah4i.android.widget.advrecyclerview.draggable.RecyclerViewDragDropManager.OnItemDragEventListener
+    public void onItemDragMoveDistanceUpdated(int offsetX, int offsetY) {
+    }
+
+    @Override // com.h6ah4i.android.widget.advrecyclerview.draggable.RecyclerViewDragDropManager.OnItemDragEventListener
     public void onItemDragFinished(int fromPosition, int toPosition, boolean result) {
     }
 
     @Override // com.bq.zowi.views.interactive.timeline.TimelineDraggableItemAdapter.OnMoveItemListener
     public void onMoveItem(int fromPosition, int toPosition) {
+    }
+
+    @Override // com.bq.zowi.views.interactive.timeline.TimelineDraggableItemAdapter.ItemViewHolder.ItemMoveClickListener
+    public void onItemMoveClicked(int position, int offset) {
+        int target = position + offset;
+        if (this.isTimelinePlaying || target < 0 || target >= this.timelineAdapter.getItemCount()) {
+            return;
+        }
+        this.timelineAdapter.getDataProvider().moveItem(position, target);
+        this.timelineAdapter.notifyItemMoved(position, target);
+        if (this.timelineRecyclerView != null) {
+            this.timelineRecyclerView.smoothScrollToPosition(target);
+        }
     }
 
     @Override // com.bq.zowi.views.interactive.timeline.TimelineDraggableItemAdapter.ItemViewHolder.ItemDeleteClickListener

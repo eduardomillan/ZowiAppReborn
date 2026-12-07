@@ -23,5 +23,27 @@
             android:layout_height="@dimen/selected_command_delete_button_size"
             android:layout_alignParentTop="true"
             android:layout_alignParentRight="true"/>
+        <!-- Solo en Smart TV: mover el comando sin tener que arrastrarlo -->
+        <ImageButton
+            android:id="@+id/move_left_button"
+            android:visibility="gone"
+            android:contentDescription="@string/timeline_move_left"
+            android:src="@drawable/ic_move_left"
+            android:background="@drawable/tv_move_button_background"
+            android:layout_width="@dimen/selected_command_delete_button_size"
+            android:layout_height="@dimen/selected_command_delete_button_size"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentLeft="true"/>
+        <ImageButton
+            android:id="@+id/move_right_button"
+            android:visibility="gone"
+            android:contentDescription="@string/timeline_move_right"
+            android:src="@drawable/ic_move_right"
+            android:background="@drawable/tv_move_button_background"
+            android:layout_width="@dimen/selected_command_delete_button_size"
+            android:layout_height="@dimen/selected_command_delete_button_size"
+            android:layout_alignParentTop="true"
+            android:layout_toRightOf="@id/move_left_button"
+            android:layout_marginLeft="8dp"/>
     </RelativeLayout>
 </FrameLayout>

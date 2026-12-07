@@ -1,5 +1,11 @@
 # ADVANCED RECYCLERVIEW DOCUMENTATION
 
+> **Note (Unreleased):** the app no longer carries these sources. They were a decompiled copy with
+> empty methods (`Method not decompiled`) that crashed the timeline on touch. It now uses the
+> original library, `com.h6ah4i.android.widget.advrecyclerview:advrecyclerview:1.0.0`
+> (Maven Central). Only `RecyclerViewDragDropManager`, `DraggableItemAdapter`,
+> `ItemDraggableRange`, `AbstractDraggableItemViewHolder` and `WrapperAdapterUtils` are used.
+
 ## What is an Android RecyclerView?
 
 An Android RecyclerView is a fundamental UI component introduced in Android 5.0 (Lollipop) as a more advanced and efficient replacement for the older ListView and GridView widgets. It serves as a versatile layout manager that efficiently displays large sets of data by recycling (reusing) view holders as they scroll off the screen.

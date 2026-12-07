@@ -5,6 +5,8 @@ import androidx.annotation.NonNull;
 import androidx.gridlayout.widget.GridLayout;
 import android.util.AttributeSet;
 import android.view.MotionEvent;
+import android.view.View;
+import com.bq.zowi.utils.DeviceUtils;
 
 /* JADX INFO: loaded from: classes.dex */
 public class MouthGridLayout extends GridLayout {
@@ -29,6 +31,30 @@ public class MouthGridLayout extends GridLayout {
     public MouthGridLayout(Context context) {
         super(context);
         this.isTouchable = true;
+    }
+
+    /**
+     * Smart TV: cada punto recibe el foco de la cruceta y OK lo enciende o apaga, sin tener
+     * que tocar y arrastrar. En móviles y tablets no cambia nada.
+     */
+    @Override // android.view.ViewGroup
+    public void onViewAdded(View child) {
+        super.onViewAdded(child);
+        if (!(child instanceof MouthGridItemView) || !DeviceUtils.isTelevision(getContext())) {
+            return;
+        }
+        final MouthGridItemView item = (MouthGridItemView) child;
+        item.setFocusable(true);
+        item.setClickable(true);
+        item.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                if (MouthGridLayout.this.isTouchable && MouthGridLayout.this.listener != null) {
+                    item.handleTouch(false, false);
+                    MouthGridLayout.this.listener.sendCurrentMouth();
+                }
+            }
+        });
     }
 
     @Override // android.view.ViewGroup

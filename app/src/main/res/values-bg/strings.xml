@@ -459,4 +459,6 @@
     <string name="project_paint_question_3_answer_1">Даваме му команди за движение: резултатът е различен според командите, които му дадем.</string>
     <string name="project_paint_question_3_answer_2">Казваме му какво искаме да нарисува и то винаги рисува точно същото.</string>
     <string name="project_paint_question_3_answer_3">Рисува нули и единици през цялото време.</string>
+    <string name="timeline_move_left">Премести наляво</string>
+    <string name="timeline_move_right">Премести надясно</string>
 </resources>
