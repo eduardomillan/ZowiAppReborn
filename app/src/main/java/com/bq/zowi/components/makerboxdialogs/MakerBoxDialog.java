@@ -99,13 +99,27 @@ public class MakerBoxDialog extends RelativeLayout {
         }
     }
 
+    private boolean isHelpDialog() {
+        if (getId() == View.NO_ID) {
+            return false;
+        }
+        try {
+            return getResources().getResourceEntryName(getId()).endsWith("how_to_play_layout");
+        } catch (Resources.NotFoundException e) {
+            return false;
+        }
+    }
+
     public void showCloseButton(boolean showCloseButton) {
         this.closeButton.setVisibility(showCloseButton ? 0 : 8);
     }
 
     private void init(Context context, AttributeSet attrs, int defStyle) {
-        // Por encima de botones y barras con elevación (botones de inicio, logros, ayuda...).
-        androidx.core.view.ViewCompat.setElevation(this, 100f * context.getResources().getDisplayMetrics().density);
+        // Niveles de apilado: contenido 0, diálogos 100dp, bloque de notificaciones (barra de
+        // estado y ventana de logro, ver component_notification) 200dp y diálogos de ayuda
+        // ("*_how_to_play_layout") 300dp, que quedan por encima de todo.
+        androidx.core.view.ViewCompat.setElevation(this,
+                (isHelpDialog() ? 300f : 100f) * context.getResources().getDisplayMetrics().density);
         TypedArray a = context.getTheme().obtainStyledAttributes(attrs, R.styleable.MakerBoxDialog, 0, 0);
         try {
             this.showCloseButton = a.getBoolean(0, getClass() == MakerBoxDialog.class);
