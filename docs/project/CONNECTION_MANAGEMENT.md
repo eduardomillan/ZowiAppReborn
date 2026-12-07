@@ -13,9 +13,12 @@ ordered chronologically:
 
 The low-level connection itself is the same in every case: a Bluetooth Classic **SPP**
 socket (`AndroidBtConnectionController`, UUID `00001101-0000-1000-8000-00805f9b34fb`,
-`app/src/main/java/com/bq/zowi/adapters/AndroidBtConnectionController.kt:24`). There is no
-explicit `createBond()` call; if the OS has no prior bond, Android negotiates the pairing
-automatically during the RFCOMM `connect()`.
+`app/src/main/java/com/bq/zowi/adapters/AndroidBtConnectionController.kt:24`). Before the
+connection the app makes sure the robot is **bonded** with the system
+(`BTAdapterController.ensurePaired()`, see §2.2): it calls `createBond()` itself and answers
+the PIN request automatically, so the user never types a PIN. Runtime permissions
+(`BLUETOOTH_CONNECT`/`BLUETOOTH_SCAN` on Android 12+, location on 6-11) are requested by
+`BaseActivity` (`utils/BluetoothPermissions.java`).
 
 ---
 
@@ -53,11 +56,18 @@ when no robot is registered yet.
 (`zowi-core/src/main/kotlin/com/bq/zowi/usecases/FindZowisInteractorImpl.kt:12`), which:
 
 1. Enables Bluetooth (`BTAdapterController.enableBluetooth()`).
-2. Starts discovery (`BTAdapterController.startBTDiscovery()`).
-3. Filters discovered devices: a device is considered a Zowi if its **name starts with
-   `"Zowi"`** or its **MAC address starts with `"B4:9D:0B:3"`**
-   (`FindZowisInteractorImpl.kt:20-22`).
-4. Emits the **first** match via `.firstOrError()`.
+2. Starts discovery (`BTAdapterController.startBTDiscovery()`) and adds the already bonded
+   devices (`getBondedDevices()`).
+3. Filters devices: a device is considered a Zowi if its **name starts with `"Zowi"`**
+   (case-insensitive) or its **MAC address starts with `"B4:9D:0B:3"`**.
+4. `findAllZowis()` collects **all** matches (distinct by address). After the first one it
+   keeps listening for 4 s (`GRACE_SECONDS`) and then stops. The CLI still uses the
+   single-result `findZowis()` (`firstOrError()`).
+
+If exactly one Zowi is found the wizard goes straight to the pairing page; if there are
+several, `WizardView.showSeveralZowisFound()` shows a list (one pink button per robot with
+name and MAC) in the same page and the user picks one. The MAC is always shown on the
+pairing page.
 
 The discovery itself is implemented in `AndroidBtAdapterController.startBTDiscovery()`
 (`app/src/main/java/com/bq/zowi/adapters/AndroidBtAdapterController.kt:38`) using a
@@ -78,6 +88,14 @@ Once a device is found, `WizardPresenterImpl.connectToZowi(address)` (`:46`) cal
 `ConnectToZowiInteractorImpl.connectToZowiAndRetrieveData(address)`
 (`zowi-core/src/main/kotlin/com/bq/zowi/usecases/ConnectToZowiInteractorImpl.kt:23`):
 
+- It first runs `ensurePaired(address)` once (outside the retries): if the robot is already
+  bonded it returns immediately; otherwise `AndroidBtAdapterController.tryPair()` registers
+  a receiver for `ACTION_PAIRING_REQUEST` and `ACTION_BOND_STATE_CHANGED`, calls
+  `createBond()` and answers the PIN request with `setPin()`. Candidates, in order: the last
+  PIN that worked (`SharedPreferences` `zowi_bluetooth`/`pairing_pin`), then `1234` (default
+  of the HC-05 module, confirmed on a real Zowi on Android 16), `0000`, `1111`, `4321`. A
+  wrong PIN ends in `HCI_ERR_AUTH_FAILURE` and the next candidate is tried (25 s timeout
+  each). If all fail the connection fails and the wizard shows the connection error.
 - It connects through `BTConnectionController.connect()`, which opens the RFCOMM SPP
   socket (`AndroidBtConnectionController.connect()`,
   `app/src/main/java/com/bq/zowi/adapters/AndroidBtConnectionController.kt:35`).
@@ -85,12 +103,14 @@ Once a device is found, `WizardPresenterImpl.connectToZowi(address)` (`:46`) cal
   disable/re-enable cycle of Bluetooth
   (`ConnectToZowiInteractorImpl.kt:56-68`).
 - It then waits (via `Single.zip`) for the robot name, app id and battery level, applying
-  a **3-second timeout**: `.timeout(3000L, TimeUnit.MILLISECONDS, Single.just(null))`
-  (`ConnectToZowiInteractorImpl.kt:32`). On timeout it proceeds with `null` data.
+  a **3-second timeout** that falls back to an empty `Maybe` (RxJava 2 does not allow
+  `null`). `connectToZowiAndRetrieveData` therefore returns `Maybe<ConnectionSuccessData>`:
+  empty means "connected but the robot did not answer". The wizard treats it as paired; the
+  interactive screens show the "corrupted Zowi" dialog.
 
-Because the connection goes through `createRfcommSocketToServiceRecord(...).connect()`,
-the OS performs the Bluetooth Classic pairing automatically if the devices are not already
-bonded (no manual PIN handling in the app).
+`pairing` and `connect` never run on the main thread (the wizard subscribes on
+`Schedulers.io()`); the blocking RFCOMM connect and the system PIN dialog used to freeze the
+app (ANR) when `enableBluetooth()` forced the main thread.
 
 ### 2.3 Naming & completing the wizard
 
@@ -126,10 +146,11 @@ sequenceDiagram
         Find->>Adapter: enableBluetooth() + startBTDiscovery()
         Note over Adapter: OS BT discovery (~12s), no app timeout
         Adapter-->>Find: ACTION_FOUND filtered (name "Zowi" / MAC "B4:9D:0B:3")
-        Find-->>Wizard: firstOrError -> showZowiFound(address)
+        Find-->>Wizard: findAllZowis -> showZowiFound(address) or showSeveralZowisFound(list)
         User->>Wizard: connectToZowi(address)
         Wizard->>Connect: connectToZowiAndRetrieveData(address)
-        Connect->>Conn: connect() RFCOMM SPP socket (auto-pair if needed)
+        Connect->>Adapter: ensurePaired(address) (createBond + PIN 1234...)
+        Connect->>Conn: connect() RFCOMM SPP socket
         Conn-->>Connect: status 2 (connecting) / 3 (connected)
         Connect-->>Wizard: ConnectionSuccessData (3s data timeout)
         alt factory name
@@ -234,6 +255,15 @@ which waits 1 s after closing the socket.
 
 ### 4.2 "Forget Zowi" (unregister the robot)
 
+Two ways lead to the same result (session reset + first screen of the wizard):
+
+- **From the app** (Settings, below).
+- **From Android**: if the robot is removed in the system Bluetooth settings,
+  `InteractiveBasePresenterImpl.connectToZowi()` checks
+  `ConnectToZowiInteractor.isZowiStillPaired()` on resume; when the stored address is no
+  longer bonded it calls `sessionController.resetActiveZowi()` and `launchWizard()`
+  instead of silently re-pairing.
+
 Triggered from `SettingsViewActivity`, which shows a confirmation dialog
 (`forgetZowiDialog`); on confirm it calls `SettingsPresenterImpl.forgetZowi()`
 (`app/src/main/java/com/bq/zowi/presenters/interactive/settings/SettingsPresenterImpl.java:81`)
@@ -247,8 +277,10 @@ Triggered from `SettingsViewActivity`, which shows a confirmation dialog
    (`app/src/main/java/com/bq/zowi/adapters/AndroidCoreSessionController.kt:36`).
 3. `connectionController.stopConnection()` — closes the socket (see §4.1).
 
-On completion the view shows `showForgetZowiSuccess()` (a toast); the next `onResume` finds
-no stored address and falls back to demo mode / the Wizard.
+The name reset is best-effort (`onErrorComplete()`): with the robot off or disconnected the
+robot is forgotten anyway. On completion the view shows `showForgetZowiSuccess()` (a toast)
+and `SettingsPresenterImpl.forgetZowi()` calls `launchWizard()`, which opens the wizard's
+first screen (clearing the back stack).
 
 ### 4.3 Sequence diagram
 

@@ -425,7 +425,7 @@ where `factoryFirmwarePath = ZOWI_BASE_v2.hex`.
 
 - **Timer:** `Handler.postDelayed(runnable, 1500)` auto-navigates if the user does nothing; `onDestroy` removes callbacks (leak guard). `SplashPresenterImpl.initialize()` is a no-op.
 - **Navigation decision** (`onContinueClicked`): `isActiveSession = sessionController.loadActiveZowiDeviceAddress() != null || sessionController.hasDismissedWizard()`. `SplashWireframeImpl.dismissSplash(isActiveSession)` → `presentHome()` (`HomeViewActivity`) when active, else `presentWelcome()` (`WelcomeViewActivity`). Both `finish()` (no return to Splash).
-- **No EduBar**; version badge comes from `BaseActivity` (`Build <versionCode>`, title `… v<versionName>`).
+- **No EduBar**; `BaseActivity` shows the screen title (`Zowi App - <versionName> - <Screen>`) in a dark pill at the top-left and sets the same text as window/recents title.
 - **Errors:** none surfaced.
 
 ### WelcomeViewActivity

@@ -14,6 +14,11 @@ Use this checklist before shipping Bluetooth-related changes or validating on a 
 - Grant `BLUETOOTH_ADVERTISE` when requested by flow.
 - Deny once and retry to verify user-facing recovery messaging.
 
+## 2b. Pairing without PIN
+- Forget the Zowi in Android Bluetooth settings, open the app: it must open the first wizard screen.
+- Run the wizard: no system PIN dialog should appear; `adb logcat -s Zowi` shows `Paired with Zowi using PIN 1234`.
+- With several Zowis switched on, a list with name and MAC must appear.
+
 ## 3. Discovery and filtering
 - Start discovery and verify at least one scan cycle reaches `DISCOVERY_FINISHED`.
 - Verify target robot appears either by expected name prefix (`Zowi`) or accepted MAC prefix.

@@ -80,7 +80,11 @@ public class SettingsPresenterImpl extends InteractiveBasePresenterImpl<Settings
     @Override
     public void forgetZowi() {
         this.disposables.add(this.forgetZowiInteractor.forgetZowi().subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).subscribe(
-            () -> ((SettingsView) SettingsPresenterImpl.this.getView()).showForgetZowiSuccess(),
+            () -> {
+                ((SettingsView) SettingsPresenterImpl.this.getView()).showForgetZowiSuccess();
+                // Sin Zowi registrado: volver a la primera pantalla del asistente.
+                SettingsPresenterImpl.this.launchWizard();
+            },
             error -> ((SettingsView) SettingsPresenterImpl.this.getView()).showForgetZowiError()
         ));
     }

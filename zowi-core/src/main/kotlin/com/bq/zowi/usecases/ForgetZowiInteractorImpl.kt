@@ -12,6 +12,8 @@ class ForgetZowiInteractorImpl(
 
     override fun forgetZowi(): Completable {
         return changeZowiNameInteractor.resetZowiNameToFactory()
+            // Si el robot está apagado o desconectado, olvidarlo debe funcionar igualmente.
+            .onErrorComplete()
             .andThen(Completable.fromAction {
                 sessionController.resetActiveZowi()
                 connectionController.stopConnection()
