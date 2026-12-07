@@ -70,6 +70,6 @@ public class ProjectViewModel {
         for (Project.TestQuestion testQuestion : project.testQuestions) {
             testQuestionViewModels.add(TestQuestionViewModel.testQuestionViewModelFromTestQuestion(testQuestion));
         }
-        return new ProjectViewModel(project.titleResourceId, project.learningDescriptionResourceId, project.imageResourceId, project.projectUrlResourceId, testQuestionViewModels, project.achievementId, project.isCompleted, project.isQuizBlocked, project.blockadePendingMillis, project.projectHex);
+        return new ProjectViewModel(project.titleResourceId, project.learningDescriptionResourceId, project.imageResourceId, project.projectUrlResourceId, testQuestionViewModels, project.achievementId, project.isCompleted, project.isQuizBlocked, project.blockadePendingMillis, project.projectHex == null || project.projectHex.isEmpty() ? null : project.projectHex);
     }
 }
