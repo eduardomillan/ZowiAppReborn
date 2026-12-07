@@ -3,6 +3,7 @@ package com.bq.zowi.components;
 import android.content.Context;
 import androidx.viewpager.widget.PagerAdapter;
 import androidx.viewpager.widget.ViewPager;
+import android.os.Handler;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -22,6 +23,13 @@ public class QuizView extends FrameLayout {
     private Context context;
     private QuizEventListener quizEventListener;
     private NonSwipeableViewPager viewpager;
+    private final Handler handler = new Handler();
+    private boolean answering = false;
+
+    /** Pausa para que se vea si la respuesta es correcta o no antes de seguir. */
+    private static final long FEEDBACK_MILLIS = 600L;
+    private static final int ANSWER_RIGHT_COLOR = 0xFFC8E6C9;
+    private static final int ANSWER_WRONG_COLOR = 0xFFFFCDD2;
 
     public interface QuizEventListener {
         void onError(int i, int i2);
@@ -29,6 +37,9 @@ public class QuizView extends FrameLayout {
         void onQuizComplete();
 
         void onSuccess(int i, int i2);
+
+        /** Respuesta correcta: quien escucha avisa al usuario y llama a proceed para seguir. */
+        void onCorrectAnswer(Runnable proceed);
     }
 
     public QuizView(Context context) {
@@ -65,7 +76,7 @@ public class QuizView extends FrameLayout {
                 TextView answerTextView = (TextView) answerView.findViewById(R.id.quiz_answer_row_textview);
                 answerTextView.setText(ResourceResolver.getStringByResourceId(testAnswer.answerResourceId, getResources(), this.context.getPackageName()));
                 ImageButton answerButton = (ImageButton) answerView.findViewById(R.id.quiz_answer_row_button);
-                AnswerRowViewClickListener answerRowViewClickListener = new AnswerRowViewClickListener(testQuestion, testQuestions, testAnswer);
+                AnswerRowViewClickListener answerRowViewClickListener = new AnswerRowViewClickListener(testQuestion, testQuestions, testAnswer, answerView);
                 answerRowView.setOnClickListener(answerRowViewClickListener);
                 if (answerButton != null) {
                     answerButton.setOnClickListener(answerRowViewClickListener);
@@ -113,30 +124,55 @@ public class QuizView extends FrameLayout {
         private final ProjectViewModel.TestAnswerViewModel testAnswer;
         private final ProjectViewModel.TestQuestionViewModel testQuestion;
         private final ArrayList<ProjectViewModel.TestQuestionViewModel> testQuestions;
+        private final View rowView;
 
-        public AnswerRowViewClickListener(ProjectViewModel.TestQuestionViewModel testQuestion, ArrayList<ProjectViewModel.TestQuestionViewModel> testQuestions, ProjectViewModel.TestAnswerViewModel testAnswer) {
+        public AnswerRowViewClickListener(ProjectViewModel.TestQuestionViewModel testQuestion, ArrayList<ProjectViewModel.TestQuestionViewModel> testQuestions, ProjectViewModel.TestAnswerViewModel testAnswer, View rowView) {
             this.testQuestion = testQuestion;
             this.testQuestions = testQuestions;
             this.testAnswer = testAnswer;
+            this.rowView = rowView;
         }
 
         @Override // android.view.View.OnClickListener
         public void onClick(View view) {
-            if (this.testAnswer.isCorrect) {
-                QuizView.this.viewpager.setCurrentItem(QuizView.this.viewpager.getCurrentItem() + 1);
-                if (QuizView.this.quizEventListener != null) {
-                    QuizView.this.quizEventListener.onSuccess(this.testQuestions.indexOf(this.testQuestion) + 1, this.testQuestions.size());
-                    if (this.testQuestions.indexOf(this.testQuestion) == this.testQuestions.size() - 1) {
-                        QuizView.this.quizEventListener.onQuizComplete();
-                        return;
-                    }
-                    return;
-                }
+            if (QuizView.this.answering) {
                 return;
             }
-            if (QuizView.this.quizEventListener != null) {
-                QuizView.this.quizEventListener.onError(this.testQuestions.indexOf(this.testQuestion) + 1, this.testQuestions.size());
-            }
+            QuizView.this.answering = true;
+            final int index = this.testQuestions.indexOf(this.testQuestion);
+            final int total = this.testQuestions.size();
+            final boolean correct = this.testAnswer.isCorrect;
+            this.rowView.setBackgroundColor(correct ? ANSWER_RIGHT_COLOR : ANSWER_WRONG_COLOR);
+            QuizView.this.handler.postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    QuizView.this.answering = false;
+                    if (QuizView.this.quizEventListener == null) {
+                        return;
+                    }
+                    if (!correct) {
+                        QuizView.this.quizEventListener.onError(index + 1, total);
+                        return;
+                    }
+                    Runnable proceed = new Runnable() {
+                        @Override
+                        public void run() {
+                            QuizView.this.viewpager.setCurrentItem(QuizView.this.viewpager.getCurrentItem() + 1);
+                            QuizView.this.quizEventListener.onSuccess(index + 1, total);
+                            if (index == total - 1) {
+                                QuizView.this.quizEventListener.onQuizComplete();
+                            }
+                        }
+                    };
+                    QuizView.this.quizEventListener.onCorrectAnswer(proceed);
+                }
+            }, FEEDBACK_MILLIS);
         }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        this.handler.removeCallbacksAndMessages(null);
+        super.onDetachedFromWindow();
     }
 }

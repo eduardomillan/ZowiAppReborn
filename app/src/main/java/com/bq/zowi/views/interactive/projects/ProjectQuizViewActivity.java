@@ -1,6 +1,7 @@
 package com.bq.zowi.views.interactive.projects;
 
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import androidx.core.content.ContextCompat;
 import android.view.View;
 import android.widget.Button;
@@ -29,6 +30,7 @@ import java.util.Date;
 public class ProjectQuizViewActivity extends InteractiveBaseActivity<ProjectQuizPresenter> implements ProjectQuizView, QuizView.QuizEventListener {
     private MakerBoxDialogAchievement achievementLayout;
     private MakerBoxDialogFailure failureLayout;
+    private CountDownTimer failureCountdown;
     private ProgressBar progressBar;
     private TextView progressTextView;
     private ImageView projectCompletedImageView;
@@ -111,10 +113,7 @@ public class ProjectQuizViewActivity extends InteractiveBaseActivity<ProjectQuiz
     public void showFailureFeedback() {
         this.failureLayout.setFailureDescriptionText(getString(R.string.projects_dialog_failure_description));
         this.failureLayout.setFailureMainText(getString(R.string.projects_dialog_failure_wrong_answer));
-        Date date = new Date(ProjectController.PROJECT_QUIZ_BLOCKADE_MILLIS_ON_FAILURE);
-        DateFormat formatter = new SimpleDateFormat("mm");
-        String dateFormatted = formatter.format(date);
-        this.failureLayout.setFailureContentText(getString(R.string.projects_dialog_failure_wrong_answer_penalty, new Object[]{dateFormatted}));
+        startFailureCountdown(ProjectController.PROJECT_QUIZ_BLOCKADE_MILLIS_ON_FAILURE);
         this.failureLayout.setOnContinueButtonClickedListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.projects.ProjectQuizViewActivity.3
             @Override // android.view.View.OnClickListener
             public void onClick(View view) {
@@ -122,6 +121,33 @@ public class ProjectQuizViewActivity extends InteractiveBaseActivity<ProjectQuiz
             }
         });
         this.failureLayout.setVisibility(0);
+    }
+
+    /** Cuenta atrás visible hasta poder reintentar el quiz. */
+    private void startFailureCountdown(long millis) {
+        if (this.failureCountdown != null) {
+            this.failureCountdown.cancel();
+        }
+        this.failureCountdown = new CountDownTimer(millis, 1000L) {
+            @Override
+            public void onTick(long left) {
+                String time = new SimpleDateFormat("mm:ss").format(new Date(left));
+                ProjectQuizViewActivity.this.failureLayout.setFailureContentText(ProjectQuizViewActivity.this.getString(R.string.projects_quiz_blocked, new Object[]{time}));
+            }
+
+            @Override
+            public void onFinish() {
+                ProjectQuizViewActivity.this.failureLayout.setFailureContentText("");
+            }
+        }.start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (this.failureCountdown != null) {
+            this.failureCountdown.cancel();
+        }
+        super.onDestroy();
     }
 
     @Override // com.bq.zowi.views.interactive.projects.ProjectQuizView
@@ -141,6 +167,20 @@ public class ProjectQuizViewActivity extends InteractiveBaseActivity<ProjectQuiz
     public void onSuccess(int successQuestionIndex, int totalQuestions) {
         AnimationUtils.animateProgressBarToProgress(this.progressBar, (successQuestionIndex * 100) / totalQuestions);
         this.progressTextView.setText(successQuestionIndex + " / " + totalQuestions);
+    }
+
+    @Override // com.bq.zowi.components.QuizView.QuizEventListener
+    public void onCorrectAnswer(final Runnable proceed) {
+        this.successWithoutAchievementLayout.setSuccessDescriptionText(getString(R.string.projects_dialog_failure_description));
+        this.successWithoutAchievementLayout.setSuccessMainText(getString(R.string.projects_dialog_correct_answer));
+        this.successWithoutAchievementLayout.setOnContinueButtonClickedListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ProjectQuizViewActivity.this.successWithoutAchievementLayout.setVisibility(View.GONE);
+                proceed.run();
+            }
+        });
+        this.successWithoutAchievementLayout.setVisibility(View.VISIBLE);
     }
 
     @Override // com.bq.zowi.components.QuizView.QuizEventListener

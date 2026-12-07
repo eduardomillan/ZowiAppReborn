@@ -4,11 +4,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.CountDownTimer;
-import androidx.viewpager.widget.PagerAdapter;
-import androidx.viewpager.widget.ViewPager;
 import android.view.View;
-import android.view.ViewGroup;
-import android.view.ViewParent;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
@@ -23,11 +19,8 @@ import com.bq.zowi.utils.AnimationUtils;
 import com.bq.zowi.utils.ResourceResolver;
 import com.bq.zowi.views.interactive.InteractiveBaseActivity;
 import com.bq.zowi.wireframes.projects.ProjectWireframe;
-import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
-import java.util.List;
 
 /* JADX INFO: loaded from: classes.dex */
 public class ProjectViewActivity extends InteractiveBaseActivity<ProjectPresenter> implements ProjectView {
@@ -44,56 +37,42 @@ public class ProjectViewActivity extends InteractiveBaseActivity<ProjectPresente
     private ImageView projectCompletedImageView;
     private String projectId;
     private ImageView projectImageView;
-    private View projectDescriptionLayout;
-    private View projectImageLayout;
     private View projectReprogramLayout;
-    private View projectRunTestLayout;
+    private TextView quizBlockedTextView;
     private MakerBoxButton runTestButton;
     private TextView titleTextView;
-    private ViewPager viewPager;
 
     @Override // com.bq.zowi.views.interactive.InteractiveBaseActivity, com.bq.zowi.views.BaseActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setResolvedContentView("activity_project_view", R.layout.activity_project_view);
         this.projectId = getIntent().getStringExtra(PROJECT_ID_EXTRA);
-        this.viewPager = (ViewPager) findResolvedView("activity_project_view_pager", R.id.activity_project_view_pager);
-        int margin = (int) (ResourceResolver.getDimensionByResourceId("sections_pager_horizontal_margin", this) * 2.0f);
-        if (this.viewPager != null) {
-            this.viewPager.setPageMargin(-margin);
-        }
-        this.projectCompletedImageView = (ImageView) findResolvedView("activity_project_completed_imageview", R.id.activity_project_completed_imageview);
-        this.installHexMakerbox = (MakerBoxDialog) findResolvedView("activity_project_install_hex_layout", R.id.activity_project_install_hex_layout);
-        this.hexInstallationProgressBar = (ProgressBar) findResolvedView("activity_project_install_hex_progressbar", R.id.activity_project_install_hex_progressbar);
-        this.titleTextView = (TextView) findResolvedView("activity_project_title_textview", R.id.activity_project_title_textview);
-        this.descriptionTextView = (TextView) findResolvedView("activity_project_description_textview", R.id.activity_project_description_textview);
-        this.linkTextView = (TextView) findResolvedView("activity_project_link_textview", R.id.activity_project_link_textview);
-        this.projectImageView = (ImageView) findResolvedView("activity_project_image", R.id.activity_project_image);
-        this.projectDescriptionLayout = findResolvedView("activity_project_description_layout", R.id.activity_project_description_layout);
-        this.projectImageLayout = findResolvedView("activity_project_image_layout", R.id.activity_project_image_layout);
-        this.projectReprogramLayout = findResolvedView("activity_project_reprogram_layout", R.id.activity_project_reprogram_layout);
-        this.projectRunTestLayout = findResolvedView("activity_project_run_test_layout", R.id.activity_project_run_test_layout);
-        this.installHexDescriptionTextView = (TextView) findResolvedView("activity_project_install_hex_description", R.id.activity_project_install_hex_description);
-        this.installHexButtonTextView = (TextView) findResolvedView("activity_project_install_hex_button_textview", R.id.activity_project_install_hex_button_textview);
-        this.installingHexDescriptionTextView = (TextView) findResolvedView("activity_project_installing_hex_description_textview", R.id.activity_project_installing_hex_description_textview);
-        this.runTestButton = (MakerBoxButton) findResolvedView("activity_project_run_test_button", R.id.activity_project_run_test_button);
-        if (this.runTestButton != null) {
-            this.runTestButton.setOnClickListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.projects.ProjectViewActivity.1
-                @Override // android.view.View.OnClickListener
-                public void onClick(View view) {
-                    ((ProjectPresenter) ProjectViewActivity.this.getPresenter()).loadProjectQuiz(ProjectViewActivity.this.projectId);
-                }
-            });
-        }
-        ImageButton homeButton = (ImageButton) findResolvedView("activity_project_home_button", R.id.activity_project_home_button);
-        if (homeButton != null) {
-            homeButton.setOnClickListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.projects.ProjectViewActivity.2
-                @Override // android.view.View.OnClickListener
-                public void onClick(View view) {
-                    ((ProjectPresenter) ProjectViewActivity.this.getPresenter()).homeButtonPressed();
-                }
-            });
-        }
+        this.projectCompletedImageView = (ImageView) findViewById(R.id.activity_project_completed_imageview);
+        this.installHexMakerbox = (MakerBoxDialog) findViewById(R.id.activity_project_install_hex_layout);
+        this.hexInstallationProgressBar = (ProgressBar) findViewById(R.id.activity_project_install_hex_progressbar);
+        this.titleTextView = (TextView) findViewById(R.id.activity_project_title_textview);
+        this.descriptionTextView = (TextView) findViewById(R.id.activity_project_description_textview);
+        this.linkTextView = (TextView) findViewById(R.id.activity_project_link_textview);
+        this.projectImageView = (ImageView) findViewById(R.id.activity_project_image);
+        this.projectReprogramLayout = findViewById(R.id.activity_project_reprogram_layout);
+        this.installHexDescriptionTextView = (TextView) findViewById(R.id.activity_project_install_hex_description);
+        this.installHexButtonTextView = (TextView) findViewById(R.id.activity_project_install_hex_button_textview);
+        this.installingHexDescriptionTextView = (TextView) findViewById(R.id.activity_project_installing_hex_description_textview);
+        this.runTestButton = (MakerBoxButton) findViewById(R.id.activity_project_run_test_button);
+        this.runTestButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((ProjectPresenter) ProjectViewActivity.this.getPresenter()).loadProjectQuiz(ProjectViewActivity.this.projectId);
+            }
+        });
+        this.quizBlockedTextView = (TextView) findViewById(R.id.activity_project_quiz_blocked_textview);
+        ImageButton homeButton = (ImageButton) findViewById(R.id.activity_project_home_button);
+        homeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((ProjectPresenter) ProjectViewActivity.this.getPresenter()).homeButtonPressed();
+            }
+        });
         this.zowiDependantViews = new View[]{this.installHexButtonTextView};
     }
 
@@ -130,36 +109,32 @@ public class ProjectViewActivity extends InteractiveBaseActivity<ProjectPresente
 
     @Override // com.bq.zowi.views.interactive.projects.ProjectView
     public void paintProject(final ProjectViewModel project, String zowiName) {
-        ProjectPagerAdapter projectPagerAdapter;
         String resolvedTitle = ResourceResolver.getStringByResourceId(project.titleResourceId, getResources(), getPackageName());
         String resolvedDescription = ResourceResolver.getStringByResourceId(project.learningDescriptionResourceId, getResources(), getPackageName());
         paintProjectCompleteness(project.isComplete);
         this.installHexDescriptionTextView.setText(getString(R.string.projects_reprogram_description, new Object[]{zowiName}));
         this.titleTextView.setText(resolvedTitle);
         this.descriptionTextView.setText(resolvedDescription);
-        this.linkTextView.setOnClickListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.projects.ProjectViewActivity.3
-            @Override // android.view.View.OnClickListener
+        this.linkTextView.setOnClickListener(new View.OnClickListener() {
+            @Override
             public void onClick(View view) {
                 Intent i = new Intent("android.intent.action.VIEW");
                 i.setData(Uri.parse(ResourceResolver.getStringByResourceId(project.projectUrlResourceId, ProjectViewActivity.this.getResources(), ProjectViewActivity.this.getPackageName())));
                 ProjectViewActivity.this.startActivity(i);
             }
         });
-        paintProjectQuizBlocked(project.isQuizBlocked, project.blockadePendingMillis);
         this.projectImageView.setImageDrawable(ResourceResolver.getDrawableByResourceId(project.imageResourceId, getApplicationContext()));
         if (project.projectHex != null) {
-            this.installHexButtonTextView.setOnClickListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.projects.ProjectViewActivity.4
-                @Override // android.view.View.OnClickListener
+            this.projectReprogramLayout.setVisibility(View.VISIBLE);
+            this.installHexButtonTextView.setOnClickListener(new View.OnClickListener() {
+                @Override
                 public void onClick(View view) {
                     ((ProjectPresenter) ProjectViewActivity.this.getPresenter()).manageLowBatteryForInstallingProjectFirmware(project.projectHex);
                 }
             });
-            projectPagerAdapter = new ProjectPagerAdapter(true);
         } else {
-            projectPagerAdapter = new ProjectPagerAdapter(false);
+            this.projectReprogramLayout.setVisibility(View.GONE);
         }
-        this.viewPager.setOffscreenPageLimit(this.viewPager.getChildCount());
-        this.viewPager.setAdapter(projectPagerAdapter);
         this.installingHexDescriptionTextView.setText(getString(R.string.projects_reprogramming_progress_dialog_description, new Object[]{zowiName}));
     }
 
@@ -177,29 +152,35 @@ public class ProjectViewActivity extends InteractiveBaseActivity<ProjectPresente
         }
     }
 
-    /* JADX WARN: Type inference failed for: r0v1, types: [com.bq.zowi.views.interactive.projects.ProjectViewActivity$5] */
     @Override // com.bq.zowi.views.interactive.projects.ProjectView
     public void paintProjectQuizBlocked(boolean isProjectQuizBlocked, long blockadePendingMillis) {
-        if (isProjectQuizBlocked) {
-            this.isQuizBlocked = true;
-            this.blockedQuizCountdownTimer = new CountDownTimer(blockadePendingMillis, 1000L) { // from class: com.bq.zowi.views.interactive.projects.ProjectViewActivity.5
-                @Override // android.os.CountDownTimer
-                public void onTick(long millisUntilFinished) {
-                    Date date = new Date(millisUntilFinished);
-                    DateFormat formatter = new SimpleDateFormat("mm:ss");
-                    String dateFormatted = formatter.format(date);
-                    ProjectViewActivity.this.runTestButton.setText(ProjectViewActivity.this.getString(R.string.projects_blocked_quiz_run_test_button, new Object[]{dateFormatted}));
-                }
-
-                @Override // android.os.CountDownTimer
-                public void onFinish() {
-                    ProjectViewActivity.this.isQuizBlocked = false;
-                    ProjectViewActivity.this.runTestButton.setText(ProjectViewActivity.this.getString(R.string.projects_run_test_button));
-                    ProjectViewActivity.this.manageRuntestButtonEnabled();
-                }
-            }.start();
+        if (this.blockedQuizCountdownTimer != null) {
+            this.blockedQuizCountdownTimer.cancel();
+            this.blockedQuizCountdownTimer = null;
         }
-        manageRuntestButtonEnabled();
+        if (!isProjectQuizBlocked) {
+            this.isQuizBlocked = false;
+            this.quizBlockedTextView.setVisibility(View.GONE);
+            this.runTestButton.setEnabled(true);
+            return;
+        }
+        this.isQuizBlocked = true;
+        this.runTestButton.setEnabled(false);
+        this.quizBlockedTextView.setVisibility(View.VISIBLE);
+        this.blockedQuizCountdownTimer = new CountDownTimer(blockadePendingMillis, 1000L) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                String formatted = new SimpleDateFormat("mm:ss").format(new Date(millisUntilFinished));
+                ProjectViewActivity.this.quizBlockedTextView.setText(ProjectViewActivity.this.getString(R.string.projects_quiz_blocked, new Object[]{formatted}));
+            }
+
+            @Override
+            public void onFinish() {
+                ProjectViewActivity.this.isQuizBlocked = false;
+                ProjectViewActivity.this.quizBlockedTextView.setVisibility(View.GONE);
+                ProjectViewActivity.this.runTestButton.setEnabled(true);
+            }
+        }.start();
     }
 
     @Override // com.bq.zowi.views.interactive.projects.ProjectView
@@ -273,59 +254,5 @@ public class ProjectViewActivity extends InteractiveBaseActivity<ProjectPresente
             }
         });
         this.lowBatteryForInstallingFwDialog.setVisibility(0);
-    }
-
-    /* JADX INFO: Access modifiers changed from: private */
-    public void manageRuntestButtonEnabled() {
-        if (!this.isQuizBlocked) {
-            this.runTestButton.setEnabled(true);
-        } else {
-            this.runTestButton.setEnabled(false);
-        }
-    }
-
-    private class ProjectPagerAdapter extends PagerAdapter {
-        private final List<View> pages = new ArrayList<>();
-
-        public ProjectPagerAdapter(boolean showReprogramPage) {
-            addPage(ProjectViewActivity.this.projectDescriptionLayout);
-            addPage(ProjectViewActivity.this.projectImageLayout);
-            if (showReprogramPage) {
-                addPage(ProjectViewActivity.this.projectReprogramLayout);
-            }
-            addPage(ProjectViewActivity.this.projectRunTestLayout);
-        }
-
-        private void addPage(View page) {
-            if (page != null) {
-                this.pages.add(page);
-            }
-        }
-
-        @Override // androidx.viewpager.widget.PagerAdapter
-        public Object instantiateItem(ViewGroup collection, int position) {
-            View page = this.pages.get(position);
-            ViewParent parent = page.getParent();
-            if (parent instanceof ViewGroup) {
-                ((ViewGroup) parent).removeView(page);
-            }
-            collection.addView(page);
-            return page;
-        }
-
-        @Override // androidx.viewpager.widget.PagerAdapter
-        public int getCount() {
-            return this.pages.size();
-        }
-
-        @Override // androidx.viewpager.widget.PagerAdapter
-        public boolean isViewFromObject(View view, Object object) {
-            return view == object;
-        }
-
-        @Override // androidx.viewpager.widget.PagerAdapter
-        public void destroyItem(ViewGroup container, int position, Object object) {
-            container.removeView((View) object);
-        }
     }
 }
