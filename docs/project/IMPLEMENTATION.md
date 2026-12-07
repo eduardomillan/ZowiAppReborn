@@ -219,8 +219,8 @@ The app's `Action` set mirrors the Zowi Arduino firmware (see local doc
   get/unlock/list; unlocks triggered by `CheckAchievementAndUnlockItInteractor` (e.g. performing a
   movement, finishing a game). Three categories: movements, animations, games.
 - **Ranking:** `RankingController` get/save per `GAME_ID`; `isScoreInTop10`; persisted in `KeyValueStore`.
-- **Projects (Discover):** 10 lessons `01_project_mueve` … `10_project_gravity`
-  (`assets/projects/*.json`) with description, links, quiz content, and an optional firmware `.hex`.
+- **Projects (Discover):** 11 lessons `01_project_mueve` … `11_project_mouth`
+  (JSON files in `assets/projects`, mapped to `Project` with `@SerializedName`) with description, links, quiz content, and an optional firmware `.hex`.
   `ProjectController` marks completed; quiz can be blocked/unblocked; `SendAppToZowiInteractor`
   streams the `.hex` (progress `Observable<Integer>`) flashed via STK500v1.
 - **Minigames (`GameController.GAME_ID`):** `ZOWI_SAYS_GAME_ID` (Simon), `MOUTHS_GAME_ID`

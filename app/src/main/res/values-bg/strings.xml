@@ -45,4 +45,17 @@
     <string name="common_open_on_phone">Отваряне в телефона</string>
     <string name="splash_continue_button">Продължи</string>
     <string name="splash_exit_button">Изход</string>
+    <string name="project_mouth_title">Устата</string>
+    <string name="project_mouth_learning_description">Сигурно сте забелязали, че Zowi може да се изразява: усмихва се, става тъжен или дори ви показва език. Но знаете ли как го прави? Всичко се случва в устата му — малък панел от светлини под очите. Решавате ли да откриете как работи?\n\nУстата на Zowi е матрица от 5×6 светодиода (30 общо). Всеки светодиод се включва или изключва, за да създава изрази: усмивка, сърце, тъжно лице... Моделът на устата всъщност е 32-битово двоично число: всеки бит представлява един светодиод и му казва дали да е включен или изключен. Zowi има 31 предварително дефинирани устни (ID от 0 до 30) и можете да създадете свои, като рисувате върху мрежата в Редактора на устните.</string>
+    <string name="project_mouth_url">https://eduardomillan.github.io/ZowiDesktop/docs/projects/mouth/bg/</string>
+    <string name="project_mouth_question_1">Колко LED елемента има матрицата на устата на Zowi?</string>
+    <string name="project_mouth_question_1_answer_1">25, подредени в мрежа 5×5.</string>
+    <string name="project_mouth_question_1_answer_2">30, подредени в 5 реда и 6 колони.</string>
+    <string name="project_mouth_question_1_answer_3">36, подредени в мрежа 6×6.</string>
+    <string name="project_mouth_question_2">Как се представя моделът на устата в програмата?</string>
+    <string name="project_mouth_question_2_answer_1">Като изображение, изтеглено от интернет.</string>
+    <string name="project_mouth_question_2_answer_2">Като текст, който описва устата с думи.</string>
+    <string name="project_mouth_question_2_answer_3">Като 32-битово двоично число: всеки бит включва или изключва един LED от матрицата.</string>
+    <string name="splash_select_language">Избор на език</string>
+    <string name="splash_no_bluetooth">Не е открито Bluetooth устройство. Приложението ще работи само в демо режим.</string>
 </resources>

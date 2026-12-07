@@ -1,0 +1,45 @@
+{
+  "id": "mouth",
+  "title": "project_mouth_title",
+  "learning_description": "project_mouth_learning_description",
+  "image": "project_mouth_image",
+  "project_url": "project_mouth_url",
+  "project_hex": "",
+  "test": [
+    {
+      "question": "project_mouth_question_1",
+      "answers": [
+        {
+          "answer": "project_mouth_question_1_answer_1",
+          "is_correct": "false"
+        },
+        {
+          "answer": "project_mouth_question_1_answer_2",
+          "is_correct": "true"
+        },
+        {
+          "answer": "project_mouth_question_1_answer_3",
+          "is_correct": "false"
+        }
+      ]
+    },
+    {
+      "question": "project_mouth_question_2",
+      "answers": [
+        {
+          "answer": "project_mouth_question_2_answer_1",
+          "is_correct": "false"
+        },
+        {
+          "answer": "project_mouth_question_2_answer_2",
+          "is_correct": "false"
+        },
+        {
+          "answer": "project_mouth_question_2_answer_3",
+          "is_correct": "true"
+        }
+      ]
+    }
+  ],
+  "achievement": "mouths_editor"
+}

@@ -45,4 +45,17 @@
     <string name="common_open_on_phone">Obre al telèfon</string>
     <string name="splash_continue_button">Continua</string>
     <string name="splash_exit_button">Surt</string>
+    <string name="project_mouth_title">La boca</string>
+    <string name="project_mouth_learning_description">T\'hauràs adonat que el Zowi pot expressar-se: somriu, posa cara trista o fins i tot et treu la llengua. Però saps com ho fa? Tot passa a la seva boca, un petit tauler de llums situat sota els ulls. T\'atreveixes a descobrir com funciona?\n\nLa boca del Zowi és una matriu de 5×6 LEDs (30 en total). Cada LED s\'engega o s\'apaga per formar expressions: somriure, cor, cara trista... Un patró de boca no és més que un nombre binari de 32 bits: cada bit representa un LED i li diu si ha d\'estar encès o apagat. El Zowi porta 31 boces predefinides (IDs del 0 al 30) i pots crear-ne de pròpies dibuixant sobre la graella a l\'Editor de boces.</string>
+    <string name="project_mouth_url">https://eduardomillan.github.io/ZowiDesktop/docs/projects/mouth/ca/</string>
+    <string name="project_mouth_question_1">Quants LEDs té la matriu de la boca del Zowi?</string>
+    <string name="project_mouth_question_1_answer_1">25, organitzats en una graella de 5×5.</string>
+    <string name="project_mouth_question_1_answer_2">30, organitzats en 5 files i 6 columnes.</string>
+    <string name="project_mouth_question_1_answer_3">36, organitzats en una graella de 6×6.</string>
+    <string name="project_mouth_question_2">Com es representa un patró de boca en el programa?</string>
+    <string name="project_mouth_question_2_answer_1">Com una imatge que es baixa d\'internet.</string>
+    <string name="project_mouth_question_2_answer_2">Com un text que descriu la boca amb paraules.</string>
+    <string name="project_mouth_question_2_answer_3">Com un número binari de 32 bits: cada bit engega o apaga un LED de la matriu.</string>
+    <string name="splash_select_language">Tria una llengua</string>
+    <string name="splash_no_bluetooth">No s\'ha detectat cap dispositiu Bluetooth. L\'aplicació funcionarà només en mode demo.</string>
 </resources>

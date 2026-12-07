@@ -54,6 +54,22 @@
                         app:buttonBackground="@drawable/project_choreography_button_selector"
                         app:label="@string/project_choreography_title"/>
                     <com.bq.zowi.components.home.ZowiAppView
+                        android:id="@+id/zowiapps_load_project_reprogram_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_columnWeight="1"
+                        app:layout_gravity="fill"
+                        app:buttonBackground="@drawable/project_reprogram_button_selector"
+                        app:label="@string/project_reprogram_title"/>
+                    <com.bq.zowi.components.home.ZowiAppView
+                        android:id="@+id/zowiapps_load_project_bio3_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_columnWeight="1"
+                        app:layout_gravity="fill"
+                        app:buttonBackground="@drawable/project_bio3_button_selector"
+                        app:label="@string/project_bio3_title"/>
+                    <com.bq.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_form_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -70,21 +86,29 @@
                         app:buttonBackground="@drawable/project_bio1_button_selector"
                         app:label="@string/project_bio1_title"/>
                     <com.bq.zowi.components.home.ZowiAppView
-                        android:id="@+id/zowiapps_load_project_bio3_button"
+                        android:id="@+id/zowiapps_load_project_mouth_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:layout_columnWeight="1"
                         app:layout_gravity="fill"
-                        app:buttonBackground="@drawable/project_bio3_button_selector"
-                        app:label="@string/project_bio3_title"/>
+                        app:buttonBackground="@drawable/project_mouth_button_selector"
+                        app:label="@string/project_mouth_title"/>
                     <com.bq.zowi.components.home.ZowiAppView
-                        android:id="@+id/zowiapps_load_project_reprogram_button"
+                        android:id="@+id/zowiapps_load_project_gravity_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         app:layout_columnWeight="1"
                         app:layout_gravity="fill"
-                        app:buttonBackground="@drawable/project_reprogram_button_selector"
-                        app:label="@string/project_reprogram_title"/>
+                        app:buttonBackground="@drawable/project_gravity_button_selector"
+                        app:label="@string/project_gravity_title"/>
+                    <com.bq.zowi.components.home.ZowiAppView
+                        android:id="@+id/zowiapps_load_project_adivinawi_button"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:layout_columnWeight="1"
+                        app:layout_gravity="fill"
+                        app:buttonBackground="@drawable/project_adivinawi_button_selector"
+                        app:label="@string/project_adivinawi_title"/>
                     <com.bq.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_helloworld_button"
                         android:layout_width="wrap_content"
@@ -101,22 +125,6 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_bitbloq2_button_selector"
                         app:label="@string/project_bitbloq2_title"/>
-                    <com.bq.zowi.components.home.ZowiAppView
-                        android:id="@+id/zowiapps_load_project_adivinawi_button"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_columnWeight="1"
-                        app:layout_gravity="fill"
-                        app:buttonBackground="@drawable/project_adivinawi_button_selector"
-                        app:label="@string/project_adivinawi_title"/>
-                    <com.bq.zowi.components.home.ZowiAppView
-                        android:id="@+id/zowiapps_load_project_gravity_button"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        app:layout_columnWeight="1"
-                        app:layout_gravity="fill"
-                        app:buttonBackground="@drawable/project_gravity_button_selector"
-                        app:label="@string/project_gravity_title"/>
                 </androidx.gridlayout.widget.GridLayout>
             </RelativeLayout>
         </LinearLayout>

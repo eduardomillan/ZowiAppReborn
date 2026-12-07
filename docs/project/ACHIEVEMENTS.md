@@ -383,7 +383,7 @@ The following table summarizes how each achievement is unlocked, based on the cu
 
 | ID | Initially unlocked | Unlock condition | Source |
 |---|---|---|---|
-| `mouths_editor` | No | Score **8 or more** in the **Mouths** minigame. Also gates the Mouths Editor button on the home screen | `MouthsMinigamePresenterImpl.gameOver()` (condition: `score >= 8`) |
+| `mouths_editor` | No | Score **8 or more** in the **Mouths** minigame, or complete the **quiz of project 11** ("The mouth", `11_project_mouth.json` → `"achievement": "mouths_editor"`). Also gates the Mouths Editor button on the home screen | `MouthsMinigamePresenterImpl.gameOver()` (condition: `score >= 8`) |
 
 ### Summary by trigger type
 

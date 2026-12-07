@@ -183,6 +183,15 @@ public class HomeViewActivity extends InteractiveBaseActivity<HomePresenter> imp
                 }
             });
         }
+        View projectMouthButton = findResolvedView("zowiapps_load_project_mouth_button", R.id.zowiapps_load_project_mouth_button);
+        if (projectMouthButton != null) {
+            projectMouthButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ((HomePresenter) HomeViewActivity.this.getPresenter()).loadProject("11_project_mouth");
+                }
+            });
+        }
     }
 
     @Override // com.bq.zowi.views.interactive.InteractiveBaseActivity, com.bq.zowi.views.BaseActivity, androidx.appcompat.app.AppCompatActivity, android.app.Activity

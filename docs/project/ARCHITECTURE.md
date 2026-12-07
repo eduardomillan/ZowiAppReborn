@@ -145,7 +145,7 @@ not manifest-registered).
 | Activity | Package | Purpose |
 |---|---|---|
 | `ZowiApplication` | `com.bq.zowi` | `Application`; initializes `AndroidDependencyInjector` singleton. |
-| `SplashViewActivity` | `views.splash` | Launcher; ~1.5 s timer → routes to Home (active session) or Welcome. |
+| `SplashViewActivity` | `views.splash` | Launcher; ZowiDesktop-style screen (picture with click animation, Continue / Exit, language chips). Continue → Home (active session) or Welcome. No auto-advance. Classic version: `docs/backup/splash_classic`. |
 | `WelcomeViewActivity` | `views.welcome` | Onboarding / "Start Wizard" entry. |
 | `WizardViewActivity` | `views.wizard` | Bluetooth pairing wizard (search → found → connect → name). |
 | `HomeViewActivity` | `views.interactive.home` | Hub: apps / games / projects grid; Mouths-Editor unlock state. |
@@ -158,7 +158,7 @@ not manifest-registered).
 | `MouthsMinigameActivity` | `views.interactive.zowiapps.minigames` | Mouths matching minigame. |
 | `ZowiSaysMinigameActivity` | `views.interactive.zowiapps.minigames` | "Simon says" minigame. |
 | `ZowiRunnerMinigameActivity` | `views.interactive.zowiapps.minigames` | Runner / dodge minigame. |
-| `ProjectViewActivity` | `views.interactive.projects` | Project detail + firmware/hex flash (reused for 10 projects via `project_id_extra`). |
+| `ProjectViewActivity` | `views.interactive.projects` | Project detail + firmware/hex flash (reused for 11 projects via `project_id_extra`). |
 | `ProjectQuizViewActivity` | `views.interactive.projects` | Project quiz / "Run Test". |
 
 ### 4.3 Custom UI Components (`components/`)
@@ -268,7 +268,7 @@ flowchart LR
 
 ## 9. Data & Assets (app module)
 
-- `assets/projects/01_project_mueve.json` … `10_project_gravity.json` — 10 Discover lessons.
+- `assets/projects/01_project_mueve.json` … `10_project_gravity.json`, `11_project_mouth.json` — 11 Discover lessons (the on-screen order is the one of `ZowiDesktop/projects/index.json`, set in `component_home_projects.xml`; the file names keep their numbers because the project id is also the key of the saved progress).
 - `assets/achievements/initial_list.json` — achievement catalog.
 - `assets/ZOWI_BASE_v2.hex`, `ZOWI_Alarm_v2.hex`, `ZOWI_Adivinawi_v2.hex` — firmware images flashed via STK500v1.
 - `assets/app_config.properties` — externalized URLs (Hospital, Play Store, backend) loaded at runtime.

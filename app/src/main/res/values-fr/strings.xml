@@ -92,7 +92,7 @@
     <string name="achievement_unlock_condition_in_love">Tu dois arriver à retenir 12 mouvements dans « Répète avec Zowi ».</string>
     <string name="achievement_unlock_condition_jitter">Découvre le projet « Les pattes de Zowi ».</string>
     <string name="achievement_unlock_condition_magic">Découvre le projet « Devinowi ».</string>
-    <string name="achievement_unlock_condition_mouths_editor">Appuie sur les huit bouches dans \"Dessiner bouches\".</string>
+    <string name="achievement_unlock_condition_mouths_editor">Appuie sur les huit bouches dans \"Dessiner bouches\" ou découvre le projet \"La bouche\".</string>
     <string name="achievement_unlock_condition_shake_leg">Teste une fois le tableau de bord et 1, 2, 3... Action !</string>
     <string name="achievement_unlock_condition_sleepy">Découvre le projet « Zowinewton ».</string>
     <string name="achievement_unlock_condition_super_happy">Découvre le projet « Bitbloq I : Hello World ».</string>
@@ -426,4 +426,17 @@
     <string name="zowi_runner_label">Cours, Zowi, cours !</string>
     <string name="zowi_says_label">Répète avec Zowi</string>
     <string name="zowi_says_look_at_zowi_text">Regarde bien ce que fait ton robot...</string>
+    <string name="project_mouth_title">La bouche</string>
+    <string name="project_mouth_learning_description">Tu as sûrement remarqué que Zowi peut s\'exprimer : il sourit, fait la tête ou te tire même la langue. Mais sais-tu comment il fait ? Tout se passe dans sa bouche, un petit panneau de lumières situé sous ses yeux. Tu oses découvrir comment ça marche ?\n\nLa bouche de Zowi est une matrice de 5×6 LED (30 au total). Chaque LED s\'allume ou s\'éteint pour former des expressions : sourire, cœur, visage triste... Un motif de bouche n\'est en réalité qu\'un nombre binaire de 32 bits : chaque bit représente une LED et lui indique si elle doit être allumée ou éteinte. Zowi inclut 31 bouches prédéfinies (IDs de 0 à 30) et tu peux en créer de nouvelles en dessinant sur la grille dans l\'Éditeur de bouches.</string>
+    <string name="project_mouth_url">https://eduardomillan.github.io/ZowiDesktop/docs/projects/mouth/fr/</string>
+    <string name="project_mouth_question_1">Combien de LED compte la matrice de la bouche de Zowi ?</string>
+    <string name="project_mouth_question_1_answer_1">25, organisées dans une grille de 5×5.</string>
+    <string name="project_mouth_question_1_answer_2">30, organisées en 5 rangées et 6 colonnes.</string>
+    <string name="project_mouth_question_1_answer_3">36, organisées dans une grille de 6×6.</string>
+    <string name="project_mouth_question_2">Comment un motif de bouche est-il représenté dans le programme ?</string>
+    <string name="project_mouth_question_2_answer_1">Comme une image téléchargée depuis internet.</string>
+    <string name="project_mouth_question_2_answer_2">Comme un texte qui décrit la bouche avec des mots.</string>
+    <string name="project_mouth_question_2_answer_3">Comme un nombre binaire de 32 bits : chaque bit allume ou éteint une LED de la matrice.</string>
+    <string name="splash_select_language">Choisir la langue</string>
+    <string name="splash_no_bluetooth">Aucun périphérique Bluetooth détecté. L\'application fonctionnera uniquement en mode démo.</string>
 </resources>

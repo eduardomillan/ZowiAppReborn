@@ -380,7 +380,7 @@
     <string name="achievement_unlock_condition_in_love">Use the pad</string>
     <string name="achievement_unlock_condition_jitter">Use the pad</string>
     <string name="achievement_unlock_condition_magic">Use the pad</string>
-    <string name="achievement_unlock_condition_mouths_editor">Play mouths game</string>
+    <string name="achievement_unlock_condition_mouths_editor">Play mouths game or discover the project \"The mouth\"</string>
     <string name="achievement_unlock_condition_shake_leg">Use the pad</string>
     <string name="achievement_unlock_condition_sleepy">Use the pad</string>
     <string name="achievement_unlock_condition_super_happy">Use the pad</string>
@@ -408,4 +408,19 @@
     <string name="wizard_found_mac_text">Zowi found: %1$s</string>
     <string name="wizard_choose_zowi_title">Several Zowis nearby</string>
     <string name="wizard_choose_zowi_description">Choose yours. If you are not sure, switch the others off and search again.</string>
+    <string name="project_mouth_title">The mouth</string>
+    <string name="project_mouth_learning_description">You may have noticed that Zowi can show expressions: it smiles, frowns or even sticks its tongue out. But do you know how it does it? It all happens in its mouth, a small panel of lights under its eyes. Do you dare to find out how it works?\n\nZowi\'s mouth is a 5×6 LED matrix (30 LEDs in total). Each LED turns on or off to form expressions: smile, heart, sad face... A mouth pattern is really a 32-bit binary number: each bit stands for one LED and tells it whether to be on or off. Zowi includes 31 predefined mouths (IDs 0 to 30), and you can create your own by drawing on the grid in the Mouth Editor.</string>
+    <string name="project_mouth_url">https://eduardomillan.github.io/ZowiDesktop/docs/projects/mouth/en/</string>
+    <string name="project_mouth_question_1">How many LEDs are there in Zowi\'s mouth matrix?</string>
+    <string name="project_mouth_question_1_answer_1">25, arranged in a 5×5 grid.</string>
+    <string name="project_mouth_question_1_answer_2">30, arranged in 5 rows and 6 columns.</string>
+    <string name="project_mouth_question_1_answer_3">36, arranged in a 6×6 grid.</string>
+    <string name="project_mouth_question_2">How is a mouth pattern represented in the program?</string>
+    <string name="project_mouth_question_2_answer_1">As an image downloaded from the internet.</string>
+    <string name="project_mouth_question_2_answer_2">As a text that describes the mouth with words.</string>
+    <string name="project_mouth_question_2_answer_3">As a 32-bit binary number: each bit turns one LED of the matrix on or off.</string>
+    <string name="splash_title">ZOWI</string>
+    <string name="splash_tagline">App</string>
+    <string name="splash_select_language">Select language</string>
+    <string name="splash_no_bluetooth">No Bluetooth device detected. The app will run in demo mode only.</string>
 </resources>
