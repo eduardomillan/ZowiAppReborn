@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.7 - 2026-12-07
+
+### Added
+- Smart TV: the games and projects icons on Home take the D-pad focus and show an orange border with a faint orange tint (same look as the mouth and gesture pickers).
+- Smart TV: the default grey focus highlight on buttons and rows (Settings, round corner buttons, language flags...) is replaced by a translucent orange tint (`TvFocusHighlight`). Components that already draw their own orange border are left as they are. Phones and tablets are unchanged.
+
 ## 1.9.6 - 2026-12-07
 
 ### Fixed

@@ -37,6 +37,8 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
         // Título también en la lista de apps recientes y en ventanas de escritorio.
         setTaskDescription(new android.app.ActivityManager.TaskDescription(windowTitle));
         ensureVersionBadgeIsVisible();
+        // Smart TV: resalte de foco naranja translúcido en lugar del gris por defecto.
+        com.bq.zowi.utils.TvFocusHighlight.install(this);
     }
 
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity

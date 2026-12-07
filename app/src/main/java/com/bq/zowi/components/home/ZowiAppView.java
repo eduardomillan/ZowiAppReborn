@@ -2,6 +2,7 @@ package com.bq.zowi.components.home;
 
 import android.content.Context;
 import android.content.res.TypedArray;
+import android.graphics.Rect;
 import android.graphics.drawable.Drawable;
 import android.os.Build;
 import androidx.core.content.ContextCompat;
@@ -12,6 +13,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import com.bq.zowi.R;
+import com.bq.zowi.utils.DeviceUtils;
 import com.bq.zowi.utils.ResourceResolver;
 
 /* JADX INFO: loaded from: classes.dex */
@@ -73,9 +75,23 @@ public class ZowiAppView extends LinearLayout {
                 this.label.setFocusable(false);
                 setEnabled(enabled);
                 setClickable(enabled);
+                if (DeviceUtils.isTelevision(context)) {
+                    // Smart TV: la cruceta recorre juegos y proyectos; el foco se ve con un borde naranja.
+                    setFocusable(true);
+                    int padding = (int) (8 * context.getResources().getDisplayMetrics().density);
+                    setPadding(padding, padding, padding, padding);
+                }
             }
         } catch (Throwable th) {
             throw th;
+        }
+    }
+
+    @Override
+    protected void onFocusChanged(boolean gainFocus, int direction, Rect previouslyFocusedRect) {
+        super.onFocusChanged(gainFocus, direction, previouslyFocusedRect);
+        if (DeviceUtils.isTelevision(getContext())) {
+            setBackgroundResource(gainFocus ? R.drawable.tv_focus_ring_card : 0);
         }
     }
 

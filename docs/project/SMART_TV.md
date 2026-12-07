@@ -16,7 +16,7 @@ y tablets no cambia nada: el modo TV solo se activa cuando `DeviceUtils.isTelevi
 
 | Pantalla | Móvil / tablet | Smart TV |
 |---|---|---|
-| Inicio (Juega ↔ Proyectos) | Deslizar | Flechas a los lados (`TvPagerNavigation`) |
+| Inicio (Juega ↔ Proyectos) | Deslizar | Flechas a los lados (`TvPagerNavigation`); los iconos de juegos y proyectos toman el foco con borde naranja |
 | Logros (categorías) | Deslizar | Flechas a los lados; la cruceta desplaza la lista |
 | Ajustes | Desplazar | La cruceta desplaza la lista |
 | Línea de tiempo: reordenar | Mantener pulsado y arrastrar | Botones «mover izquierda / derecha» en cada comando |
@@ -35,9 +35,22 @@ y tablets no cambia nada: el modo TV solo se activa cuando `DeviceUtils.isTelevi
   (`setInitiateOnLongPress(false)` en TV).
 - Los puntos encendidos de las bocas son amarillos (`#FFEC00`) para que se vean en pantallas grandes.
 
+## Resalte de foco
+
+Todo lo que recibe el foco de la cruceta se ve en naranja:
+
+- Borde naranja de 4 dp: tiles de bocas y gestos (`CommandTileView`), puntos del editor de bocas
+  (`MouthGridItemView`), iconos de juegos y proyectos (`ZowiAppView`, con un tinte naranja muy suave).
+- Tinte naranja translúcido (~18 %, `TvFocusHighlight.TINT`): el resto de botones y filas
+  (ajustes, botones redondos de las esquinas, banderas de idioma...). Sustituye al resalte gris que
+  Android pone por defecto. Se instala desde `BaseActivity` y solo actúa en TV.
+- Para cambiar la intensidad del tinte, ajusta el canal alfa de `TINT` (`0x2E` ≈ 18 %).
+
 ## Cómo probarlo
 
-Sin tele, en el emulador con la cruceta por `adb`:
+Sin tele, en el emulador. El AVD debe tener `hw.keyboard = yes` y `hw.dPad = yes` en
+`~/.android/avd/<nombre>.avd/config.ini`; así las flechas del PC, Enter y Esc hacen de cruceta, OK y
+Atrás. También se puede con `adb`:
 
 ```
 adb shell input keyevent KEYCODE_DPAD_RIGHT   # también DOWN, LEFT, UP, CENTER

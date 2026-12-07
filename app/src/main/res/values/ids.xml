@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Guarda el foreground original de una vista mientras tiene el resalte de foco en Smart TV -->
+    <item name="tv_focus_previous_foreground" type="id"/>
+</resources>
