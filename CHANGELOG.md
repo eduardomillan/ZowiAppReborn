@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- The timeline ("3, 2, 1... Action!") closed the app as soon as a command was touched or dragged: the vendored `advrecyclerview` sources were decompiled with empty methods (`Method not decompiled`). They are replaced by the original library `com.h6ah4i.android.widget.advrecyclerview:advrecyclerview:1.0.0`.
+- Mouth tiles (gamepad, timeline): the lit dots were white on a light grey panel and were barely visible on a Smart TV. They are now yellow; the panel and the unlit dots are as before (200 PNGs, 5 densities).
+- The app icon did not show in the Smart TV / Android TV app menu: the manifest only declared `LAUNCHER`. Added `LEANBACK_LAUNCHER`, a TV banner, and made touchscreen, location and leanback non-required features.
+
+### Added
+- Smart TV (remote or pointer): in the timeline every command has move left / move right buttons instead of long-press and drag, and the mouth editor dots take the D-pad focus (orange ring) and toggle with OK. Phones and tablets keep touch-and-drag unchanged.
+- `scripts/release.sh` and `docs/project/SCRIPTS.md`.
+
 ## 1.9.5 - 2026-12-07
 
 First release that runs on current Android (tested on Android 14 and 16, with a real Zowi on Android 16).
