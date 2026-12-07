@@ -423,4 +423,6 @@
     <string name="splash_tagline">App</string>
     <string name="splash_select_language">Select language</string>
     <string name="splash_no_bluetooth">No Bluetooth device detected. The app will run in demo mode only.</string>
+    <string name="settings_language_title">LANGUAGE</string>
+    <string name="settings_language_description">Change the language of the app. You will go back to the start screen.</string>
 </resources>

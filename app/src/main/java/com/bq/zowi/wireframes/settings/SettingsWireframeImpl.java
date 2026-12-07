@@ -30,6 +30,13 @@ public class SettingsWireframeImpl extends InteractiveWireframeImpl implements S
     }
 
     @Override // com.bq.zowi.wireframes.settings.SettingsWireframe
+    public void presentLanguage() {
+        Intent i = new Intent(this.activity, (Class<?>) com.bq.zowi.views.splash.SplashViewActivity.class);
+        i.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        this.activity.startActivity(i);
+    }
+
+    @Override // com.bq.zowi.wireframes.settings.SettingsWireframe
     public void openGooglePlayToCheckUpdates() {
         String appPackageName = this.activity.getPackageName();
         try {

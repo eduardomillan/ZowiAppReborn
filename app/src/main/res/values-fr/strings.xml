@@ -439,4 +439,6 @@
     <string name="project_mouth_question_2_answer_3">Comme un nombre binaire de 32 bits : chaque bit allume ou éteint une LED de la matrice.</string>
     <string name="splash_select_language">Choisir la langue</string>
     <string name="splash_no_bluetooth">Aucun périphérique Bluetooth détecté. L\'application fonctionnera uniquement en mode démo.</string>
+    <string name="settings_language_title">LANGUE</string>
+    <string name="settings_language_description">Changer la langue de l\'application. Vous reviendrez à l\'écran d\'accueil.</string>
 </resources>

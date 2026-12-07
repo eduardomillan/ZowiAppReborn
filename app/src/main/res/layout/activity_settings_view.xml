@@ -138,8 +138,45 @@
                 </RelativeLayout>
                 <RelativeLayout
                     android:gravity="center_vertical"
-                    android:id="@+id/activity_settings_forget_playing_history_option"
+                    android:id="@+id/activity_settings_language_option"
                     android:background="@color/maker_box_even_row_background"
+                    android:paddingLeft="@dimen/settings_option_padding_horizontal"
+                    android:paddingTop="@dimen/settings_option_padding_vertical"
+                    android:paddingRight="@dimen/settings_option_padding_horizontal"
+                    android:paddingBottom="@dimen/settings_option_padding_vertical"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginBottom="@dimen/makerbox_shadow_offset"
+                    android:layout_weight="1">
+                    <Button
+                        android:id="@+id/activity_settings_language_button"
+                        android:background="@drawable/settings_language_button_selector"
+                        android:contentDescription="@string/settings_language_title"
+                        android:layout_width="@dimen/settings_option_button_size"
+                        android:layout_height="@dimen/settings_option_button_size"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"/>
+                    <LinearLayout
+                        android:orientation="vertical"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginRight="@dimen/settings_option_button_size"
+                        android:layout_centerVertical="true">
+                        <TextView
+                            android:textStyle="bold"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_language_title"/>
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/settings_language_description"/>
+                    </LinearLayout>
+                </RelativeLayout>
+                <RelativeLayout
+                    android:gravity="center_vertical"
+                    android:id="@+id/activity_settings_forget_playing_history_option"
+                    android:background="@color/maker_box_odd_row_background"
                     android:paddingLeft="@dimen/settings_option_padding_horizontal"
                     android:paddingTop="@dimen/settings_option_padding_vertical"
                     android:paddingRight="@dimen/settings_option_padding_horizontal"
@@ -174,7 +211,7 @@
                 <RelativeLayout
                     android:gravity="center_vertical"
                     android:id="@+id/activity_settings_forget_zowi_option"
-                    android:background="@color/maker_box_odd_row_background"
+                    android:background="@color/maker_box_even_row_background"
                     android:paddingLeft="@dimen/settings_option_padding_horizontal"
                     android:paddingTop="@dimen/settings_option_padding_vertical"
                     android:paddingRight="@dimen/settings_option_padding_horizontal"
@@ -209,7 +246,7 @@
                 <RelativeLayout
                     android:gravity="center_vertical"
                     android:id="@+id/activity_settings_calibrate_zowi_option"
-                    android:background="@color/maker_box_even_row_background"
+                    android:background="@color/maker_box_odd_row_background"
                     android:paddingLeft="@dimen/settings_option_padding_horizontal"
                     android:paddingTop="@dimen/settings_option_padding_vertical"
                     android:paddingRight="@dimen/settings_option_padding_horizontal"
@@ -245,7 +282,7 @@
                 <RelativeLayout
                     android:gravity="center_vertical"
                     android:id="@+id/activity_settings_hospital_option"
-                    android:background="@color/maker_box_odd_row_background"
+                    android:background="@color/maker_box_even_row_background"
                     android:paddingLeft="@dimen/settings_option_padding_horizontal"
                     android:paddingTop="@dimen/settings_option_padding_vertical"
                     android:paddingRight="@dimen/settings_option_padding_horizontal"

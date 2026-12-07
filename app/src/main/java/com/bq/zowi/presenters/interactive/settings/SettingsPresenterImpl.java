@@ -95,6 +95,11 @@ public class SettingsPresenterImpl extends InteractiveBasePresenterImpl<Settings
     }
 
     @Override
+    public void changeLanguage() {
+        ((SettingsWireframe) getWireframe()).presentLanguage();
+    }
+
+    @Override
     public void visitHospital() {
         ((SettingsWireframe) getWireframe()).openHospitalWeb();
     }

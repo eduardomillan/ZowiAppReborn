@@ -58,4 +58,6 @@
     <string name="project_mouth_question_2_answer_3">Като 32-битово двоично число: всеки бит включва или изключва един LED от матрицата.</string>
     <string name="splash_select_language">Избор на език</string>
     <string name="splash_no_bluetooth">Не е открито Bluetooth устройство. Приложението ще работи само в демо режим.</string>
+    <string name="settings_language_title">ЕЗИК</string>
+    <string name="settings_language_description">Променете езика на приложението. Ще се върнете към началния екран.</string>
 </resources>

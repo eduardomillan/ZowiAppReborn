@@ -265,6 +265,20 @@ public class SettingsViewActivity extends InteractiveBaseActivity<SettingsPresen
                 }
             });
         }
+        View.OnClickListener languageClick = new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                ((SettingsPresenter) SettingsViewActivity.this.getPresenter()).changeLanguage();
+            }
+        };
+        View languageOption = findResolvedView("activity_settings_language_option", R.id.activity_settings_language_option);
+        if (languageOption != null) {
+            languageOption.setOnClickListener(languageClick);
+        }
+        View languageButton = findResolvedView("activity_settings_language_button", R.id.activity_settings_language_button);
+        if (languageButton != null) {
+            languageButton.setOnClickListener(languageClick);
+        }
         this.hospitalOption = (RelativeLayout) findResolvedView("activity_settings_hospital_option", R.id.activity_settings_hospital_option);
         if (this.hospitalOption != null) {
             this.hospitalOption.setOnClickListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.settings.SettingsViewActivity.20

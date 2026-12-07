@@ -21,4 +21,6 @@ public interface SettingsPresenter extends InteractiveBasePresenter<SettingsView
     void manageLowBatteryWhenCalibratingForInstallingFirmware();
 
     void visitHospital();
+
+    void changeLanguage();
 }

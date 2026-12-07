@@ -11,4 +11,7 @@ public interface SettingsWireframe extends InteractiveWireframe {
     void presentCalibrationView();
 
     void presentHome();
+
+    /** Vuelve a la pantalla inicial (splash) para elegir otro idioma, como en ZowiDesktop. */
+    void presentLanguage();
 }

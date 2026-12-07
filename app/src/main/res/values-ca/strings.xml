@@ -58,4 +58,6 @@
     <string name="project_mouth_question_2_answer_3">Com un número binari de 32 bits: cada bit engega o apaga un LED de la matriu.</string>
     <string name="splash_select_language">Tria una llengua</string>
     <string name="splash_no_bluetooth">No s\'ha detectat cap dispositiu Bluetooth. L\'aplicació funcionarà només en mode demo.</string>
+    <string name="settings_language_title">LLENGUA</string>
+    <string name="settings_language_description">Canvia la llengua de l\'aplicació. Tornaràs a la pantalla inicial.</string>
 </resources>
