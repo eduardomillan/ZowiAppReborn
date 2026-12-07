@@ -25,23 +25,23 @@ class CliAppController(private val store: KeyValueStore) : AppController {
         }
     }
 
-    override fun logAppStarted(): Single<Void> {
+    override fun logAppStarted(): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return Single.fromCallable {
             val logs = (store.getStringSet(KEY_APP_LOGS, emptySet()) ?: emptySet()).toMutableSet()
             logs.add(getDayNormalizedTimestamp())
             store.putStringSet(KEY_APP_LOGS, logs)
             store.commit()
-            null as Void
+            Unit
         }
     }
 
-    override fun resetAppLogs(): Single<Void> {
+    override fun resetAppLogs(): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return Single.fromCallable {
             store.remove(KEY_APP_LOGS)
             store.commit()
-            null as Void
+            Unit
         }
     }
 

@@ -6,7 +6,7 @@ import java.io.InputStream
 import java.io.OutputStream
 
 interface BTConnectionController {
-    fun connect(device: DeviceHandle, duplex: Boolean): Single<Void>
+    fun connect(device: DeviceHandle, duplex: Boolean): Single<Unit>
     fun enabledReadingIncomingData()
     fun getBTInputStream(): InputStream
     fun getBTOutputStream(): OutputStream

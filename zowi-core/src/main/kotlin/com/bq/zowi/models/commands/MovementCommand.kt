@@ -60,7 +60,7 @@ abstract class MovementCommand : BaseCommand() {
     }
 
     companion object {
-        val ALLOWED_DURATIONS = arrayOf(700L, 1000L, 2000L)
+        @JvmField val ALLOWED_DURATIONS = arrayOf(700L, 1000L, 2000L)
 
         private const val WALK_FORWARD = "M 1"
         private const val WALK_BACKWARD = "M 2"

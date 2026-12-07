@@ -1,9 +1,9 @@
 package com.bq.zowi.models
 
-data class RankingEntry(
-    val points: Int,
-    val playerName: String,
-    val timestamp: Long = System.currentTimeMillis() / 1000
+data class RankingEntry @JvmOverloads constructor(
+    @JvmField val points: Int,
+    @JvmField val playerName: String,
+    @JvmField val timestamp: Long = System.currentTimeMillis() / 1000
 ) : Comparable<RankingEntry> {
 
     override fun compareTo(other: RankingEntry): Int {

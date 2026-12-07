@@ -32,9 +32,11 @@ class AndroidBtConnectionController(
     private var readerThread: Thread? = null
 
     @Suppress("UNCHECKED_CAST")
-    override fun connect(device: DeviceHandle, duplex: Boolean): Single<Void> {
+    override fun connect(device: DeviceHandle, duplex: Boolean): Single<Unit> {
         return Single.fromCallable {
             val btDevice = btAdapter.getRemoteDevice(device.address)
+            // Con el discovery activo connect() es lento o falla.
+            btAdapter.cancelDiscovery()
             val sppSocket = btDevice.createRfcommSocketToServiceRecord(SPP_UUID)
             sppSocket.connect()
 
@@ -47,7 +49,7 @@ class AndroidBtConnectionController(
             }
 
             Grove.d("Connected to ${device.address}")
-            null as Void
+            Unit
         }
     }
 

@@ -54,12 +54,12 @@ class AndroidCoreAchievementsController(
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun unlockAllAchievements(): Single<Void> {
+    override fun unlockAllAchievements(): Single<Unit> {
         return getAchievementsList().map { list ->
             list.forEach { it.unlocked = true }
             store.putString(KEY_ACHIEVEMENTS_LIST, gson.toJson(list))
             store.commit()
-            null as Void
+            Unit
         }
     }
 

@@ -26,6 +26,7 @@ import com.bq.zowi.utils.Grove;
 import com.bq.zowi.views.interactive.pad.PadView;
 import com.bq.zowi.wireframes.pad.PadWireframe;
 import io.reactivex.Scheduler;
+import io.reactivex.Maybe;
 import io.reactivex.Single;
 import io.reactivex.functions.BiFunction;
 import io.reactivex.functions.Function;
@@ -81,16 +82,16 @@ public class PadPresenterImpl extends InteractiveBasePresenterImpl<PadView, PadW
                 gamesStatus.put(GameController.GAME_ID.TIMELINE_GAME_ID, isTimelineFirstTimePlayed);
                 return gamesStatus;
             }
-        }).subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).flatMap(new Function<HashMap<GameController.GAME_ID, Boolean>, Single<Achievement>>() {
+        }).subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).flatMapMaybe(new Function<HashMap<GameController.GAME_ID, Boolean>, Maybe<Achievement>>() {
             @Override
-            public Single<Achievement> apply(HashMap<GameController.GAME_ID, Boolean> gamesStatus) {
+            public Maybe<Achievement> apply(HashMap<GameController.GAME_ID, Boolean> gamesStatus) {
                 if (gamesStatus.get(GameController.GAME_ID.GAMEPAD_GAME_ID).booleanValue()) {
                     ((PadView) PadPresenterImpl.this.getView()).showHelp();
                     if (!gamesStatus.get(GameController.GAME_ID.TIMELINE_GAME_ID).booleanValue()) {
                         return PadPresenterImpl.this.achievementsInteractor.checkAchievementAndUnlockIt(PadPresenterImpl.FIRST_TIME_ACHIEVEMENT);
                     }
                 }
-                return Single.just(null);
+                return Maybe.empty();
             }
         }).subscribe(
             achievement -> {

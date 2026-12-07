@@ -8,5 +8,5 @@ interface AchievementsController {
     fun getAchievementsList(): Single<ArrayList<Achievement>>
     fun resetAchievementsList()
     fun unlockAchievement(id: Achievement.Id): Single<Achievement>
-    fun unlockAllAchievements(): Single<Void>
+    fun unlockAllAchievements(): Single<Unit>
 }

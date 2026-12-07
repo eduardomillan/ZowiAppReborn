@@ -32,13 +32,13 @@ class AndroidCoreRankingController(
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun resetAllRankings(): Single<Void> {
+    override fun resetAllRankings(): Single<Unit> {
         return Single.fromCallable {
             GameController.GAME_ID.values().forEach { gameId ->
                 store.remove("${gameId}_ranking")
             }
             store.commit()
-            null as Void
+            Unit
         }
     }
 

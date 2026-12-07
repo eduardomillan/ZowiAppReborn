@@ -1,5 +1,6 @@
 package com.bq.zowi.presenters.interactive.projects;
 
+import kotlin.Unit;
 import com.bq.zowi.api.BTConnectionController;
 import com.bq.zowi.api.ProjectController;
 import com.bq.zowi.api.SessionController;
@@ -17,6 +18,7 @@ import com.bq.zowi.utils.Grove;
 import com.bq.zowi.views.interactive.projects.ProjectQuizView;
 import com.bq.zowi.wireframes.projects.ProjectQuizWireframe;
 import io.reactivex.Scheduler;
+import io.reactivex.Maybe;
 import io.reactivex.Single;
 import io.reactivex.functions.Function;
 import io.reactivex.schedulers.Schedulers;
@@ -48,25 +50,22 @@ public class ProjectQuizPresenterImpl extends InteractiveBasePresenterImpl<Proje
 
     @Override
     public void projectCompleted(final String projectId) {
-        this.disposables.add(this.projectController.setProjectCompleted(projectId).flatMap(new Function<Void, Single<Project>>() {
+        this.disposables.add(this.projectController.setProjectCompleted(projectId).flatMap(new Function<Unit, Single<Project>>() {
             @Override
-            public Single<Project> apply(Void aVoid) {
+            public Single<Project> apply(Unit aVoid) {
                 return ProjectQuizPresenterImpl.this.projectController.getProject(projectId);
             }
-        }).flatMap(new Function<Project, Single<Achievement>>() {
+        }).flatMapMaybe(new Function<Project, Maybe<Achievement>>() {
             @Override
-            public Single<Achievement> apply(Project project) {
+            public Maybe<Achievement> apply(Project project) {
                 return ProjectQuizPresenterImpl.this.achievementsInteractor.checkAchievementAndUnlockIt(Achievement.Id.valueOf(project.achievementId));
             }
         }).subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).subscribe(
             achievement -> {
-                if (achievement == null) {
-                    ((ProjectQuizView) ProjectQuizPresenterImpl.this.getView()).showQuizCompleteWithoutAchievement();
-                } else {
-                    ((ProjectQuizView) ProjectQuizPresenterImpl.this.getView()).showAchievementUnlock(new AchievementViewModel(achievement.id, achievement.unlocked));
-                }
+                ((ProjectQuizView) ProjectQuizPresenterImpl.this.getView()).showAchievementUnlock(new AchievementViewModel(achievement.id, achievement.unlocked));
             },
-            error -> Grove.e(error, "PROJECT COMPLETED ERROR", new Object[0])
+            error -> Grove.e(error, "PROJECT COMPLETED ERROR", new Object[0]),
+            () -> ((ProjectQuizView) ProjectQuizPresenterImpl.this.getView()).showQuizCompleteWithoutAchievement()
         ));
     }
 

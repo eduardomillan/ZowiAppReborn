@@ -8,10 +8,10 @@ interface ProjectController {
         const val PROJECT_QUIZ_BLOCKADE_MILLIS_ON_FAILURE = 600000L
     }
 
-    fun blockProjectQuiz(projectId: String): Single<Void>
+    fun blockProjectQuiz(projectId: String): Single<Unit>
     fun getProject(projectId: String): Single<Project>
     fun getProjectIsCompleted(projectId: String): Single<Boolean>
     fun isProjectQuizBlocked(projectId: String): Single<Long>
-    fun resetAllProjects(): Single<Void>
-    fun setProjectCompleted(projectId: String): Single<Void>
+    fun resetAllProjects(): Single<Unit>
+    fun setProjectCompleted(projectId: String): Single<Unit>
 }

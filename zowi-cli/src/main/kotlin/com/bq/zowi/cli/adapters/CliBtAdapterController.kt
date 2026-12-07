@@ -10,18 +10,18 @@ import io.reactivex.Single
 class CliBtAdapterController : BTAdapterController {
 
     @Suppress("UNCHECKED_CAST")
-    override fun disableBluetooth(): Single<Void> {
+    override fun disableBluetooth(): Single<Unit> {
         return Single.fromCallable {
             Grove.d("CLI: disableBluetooth (no-op on serial)")
-            null as Void
+            Unit
         }
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun enableBluetooth(): Single<Void> {
+    override fun enableBluetooth(): Single<Unit> {
         return Single.fromCallable {
             Grove.d("CLI: enableBluetooth (no-op on serial)")
-            null as Void
+            Unit
         }
     }
 

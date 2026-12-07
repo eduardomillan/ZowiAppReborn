@@ -29,6 +29,7 @@ import com.bq.zowi.wireframes.timeline.TimelineWireframe;
 import com.google.gson.reflect.TypeToken;
 import io.reactivex.Observable;
 import io.reactivex.Scheduler;
+import io.reactivex.Maybe;
 import io.reactivex.Single;
 import io.reactivex.disposables.Disposable;
 import io.reactivex.functions.BiFunction;
@@ -75,16 +76,16 @@ public class TimelinePresenterImpl extends InteractiveBasePresenterImpl<Timeline
                 gamesStatus.put(GameController.GAME_ID.TIMELINE_GAME_ID, isTimelineFirstTimePlayed);
                 return gamesStatus;
             }
-        }).subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).flatMap(new Function<HashMap<GameController.GAME_ID, Boolean>, Single<Achievement>>() {
+        }).subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).flatMapMaybe(new Function<HashMap<GameController.GAME_ID, Boolean>, Maybe<Achievement>>() {
             @Override
-            public Single<Achievement> apply(HashMap<GameController.GAME_ID, Boolean> gamesStatus) {
+            public Maybe<Achievement> apply(HashMap<GameController.GAME_ID, Boolean> gamesStatus) {
                 if (gamesStatus.get(GameController.GAME_ID.TIMELINE_GAME_ID).booleanValue()) {
                     ((TimelineView) TimelinePresenterImpl.this.getView()).showHelp();
                     if (!gamesStatus.get(GameController.GAME_ID.GAMEPAD_GAME_ID).booleanValue()) {
                         return TimelinePresenterImpl.this.achievementsInteractor.checkAchievementAndUnlockIt(TimelinePresenterImpl.FIRST_TIME_ACHIEVEMENT);
                     }
                 }
-                return Single.just(null);
+                return Maybe.empty();
             }
         }).subscribe(
             achievement -> {

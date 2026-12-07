@@ -5,6 +5,6 @@ import io.reactivex.Single
 interface AppController {
     fun getDaysOfUse(): Single<Int>
     fun isFirstUsage(): Single<Boolean>
-    fun logAppStarted(): Single<Void>
-    fun resetAppLogs(): Single<Void>
+    fun logAppStarted(): Single<Unit>
+    fun resetAppLogs(): Single<Unit>
 }

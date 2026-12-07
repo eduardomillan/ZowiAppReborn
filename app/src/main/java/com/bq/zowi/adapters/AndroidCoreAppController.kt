@@ -26,7 +26,7 @@ class AndroidCoreAppController(private val store: KeyValueStore) : AppController
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun logAppStarted(): Single<Void> {
+    override fun logAppStarted(): Single<Unit> {
         return Single.fromCallable {
             val logs = (store.getStringSet(KEY_APP_LOGS, emptySet()) ?: emptySet()).toMutableSet()
             val cal = Calendar.getInstance()
@@ -37,16 +37,16 @@ class AndroidCoreAppController(private val store: KeyValueStore) : AppController
             logs.add(cal.timeInMillis.toString())
             store.putStringSet(KEY_APP_LOGS, logs)
             store.commit()
-            null as Void
+            Unit
         }
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun resetAppLogs(): Single<Void> {
+    override fun resetAppLogs(): Single<Unit> {
         return Single.fromCallable {
             store.remove(KEY_APP_LOGS)
             store.commit()
-            null as Void
+            Unit
         }
     }
 }

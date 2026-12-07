@@ -7,10 +7,15 @@
     </style>
 
     <style name="Theme.IAPTheme" parent="Theme.AppCompat.Light"/>
-    <style name="ProgressBarStyle" parent="Widget.AppCompat.ProgressBar.Horizontal"/>
+    <style name="ProgressBarStyle" parent="Widget.AppCompat.ProgressBar.Horizontal">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+    </style>
     <style name="timelineRecyclerViewStyle" parent="Widget.AppCompat.ListView"/>
     <style name="commonListItemStyle" parent=""/>
     <style name="TextAppearance.Design.Snackbar.Action" parent="TextAppearance.AppCompat.Button">
         <item name="android:textColor">?attr/colorAccent</item>
+    </style>
+    <style name="Widget.GifView" parent="@android:style/Widget">
     </style>
 </resources>

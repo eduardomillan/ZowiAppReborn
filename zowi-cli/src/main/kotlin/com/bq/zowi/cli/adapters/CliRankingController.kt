@@ -31,14 +31,14 @@ class CliRankingController(
         }
     }
 
-    override fun resetAllRankings(): Single<Void> {
+    override fun resetAllRankings(): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return Single.fromCallable {
             GameController.GAME_ID.values().forEach { gameId ->
                 store.remove("${gameId}_ranking")
             }
             store.commit()
-            null as Void
+            Unit
         }
     }
 

@@ -11,8 +11,8 @@ class CheckInstalledZowiAppInteractorImpl(
 
     override fun checkAndManageInstalledZowiApp(): Single<CheckInstalledZowiAppInteractor.InstalledZowiAppStatus> {
         return zowiDataController.getZowiAppId()
-            .timeout(3000L, TimeUnit.MILLISECONDS, Single.just(null))
-            .map { manageInstalledZowiApp(it) }
+            .timeout(3000L, TimeUnit.MILLISECONDS, Single.just(""))
+            .map { manageInstalledZowiApp(it.ifEmpty { null }) }
     }
 
     override fun manageInstalledZowiApp(installedZowiAppId: String?): CheckInstalledZowiAppInteractor.InstalledZowiAppStatus {

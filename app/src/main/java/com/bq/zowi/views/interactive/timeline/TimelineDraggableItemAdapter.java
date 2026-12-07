@@ -160,7 +160,7 @@ public class TimelineDraggableItemAdapter extends RecyclerView.Adapter<TimelineD
         TimelineCommand timelineCommand = item.getTimelineCommand();
         Command command = timelineCommand.getCommand();
         holder.selectedCommandRowView.setIcon(TimelineSelectedCommandIconResolver.resolveIcon(this.context, timelineCommand));
-        holder.selectedCommandRowView.setIsRepeatable(command.isRepeatible());
+        holder.selectedCommandRowView.setIsRepeatable(command.isRepeatable());
         holder.selectedCommandRowView.setAllowedDirections(command.getAllowedDirections());
         holder.selectedCommandRowView.setAllowedDurations(command.getAllowedDurations());
         holder.selectedCommandRowView.setDuration(command.getDuration());

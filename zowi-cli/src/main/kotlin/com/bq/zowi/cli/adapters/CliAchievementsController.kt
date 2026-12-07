@@ -55,12 +55,12 @@ class CliAchievementsController(
         }
     }
 
-    override fun unlockAllAchievements(): Single<Void> {
+    override fun unlockAllAchievements(): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return getAchievementsList().map { list ->
             list.forEach { it.unlocked = true }
             persistList(list)
-            null as Void
+            Unit
         }
     }
 

@@ -1,26 +1,26 @@
 package com.bq.zowi.models
 
 data class Project(
-    val id: String,
-    val titleResourceId: String,
-    val learningDescriptionResourceId: String,
-    val imageResourceId: String,
-    val projectUrlResourceId: String,
-    val testQuestions: ArrayList<TestQuestion>,
-    val achievementId: String,
-    val projectHex: String? = null
+    @JvmField val id: String,
+    @JvmField val titleResourceId: String,
+    @JvmField val learningDescriptionResourceId: String,
+    @JvmField val imageResourceId: String,
+    @JvmField val projectUrlResourceId: String,
+    @JvmField val testQuestions: ArrayList<TestQuestion>,
+    @JvmField val achievementId: String,
+    @JvmField val projectHex: String? = null
 ) {
-    var blockadePendingMillis: Long = 0
-    var isCompleted: Boolean = false
-    var isQuizBlocked: Boolean = false
+    @JvmField var blockadePendingMillis: Long = 0
+    @JvmField var isCompleted: Boolean = false
+    @JvmField var isQuizBlocked: Boolean = false
 
     data class TestQuestion(
-        val questionResourceId: String,
-        val answers: ArrayList<TestAnswer>
+        @JvmField val questionResourceId: String,
+        @JvmField val answers: ArrayList<TestAnswer>
     )
 
     data class TestAnswer(
-        val answerResourceId: String,
-        val isCorrect: Boolean
+        @JvmField val answerResourceId: String,
+        @JvmField val isCorrect: Boolean
     )
 }

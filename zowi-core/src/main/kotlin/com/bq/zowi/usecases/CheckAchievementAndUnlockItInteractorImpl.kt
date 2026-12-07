@@ -4,18 +4,18 @@ import com.bq.zowi.api.AchievementsController
 import com.bq.zowi.models.Achievement
 import com.bq.zowi.models.commands.AnimationCommand
 import com.bq.zowi.models.commands.Command
-import io.reactivex.Single
+import io.reactivex.Maybe
 
 class CheckAchievementAndUnlockItInteractorImpl(
     private val achievementsController: AchievementsController,
     private val sendCommandToZowiInteractor: SendCommandToZowiInteractor
 ) : CheckAchievementAndUnlockItInteractor {
 
-    override fun checkAchievementAndUnlockIt(achievementId: Achievement.Id): Single<Achievement> {
+    override fun checkAchievementAndUnlockIt(achievementId: Achievement.Id): Maybe<Achievement> {
         return achievementsController.getAchievement(achievementId)
-            .flatMap { achievement ->
+            .flatMapMaybe { achievement ->
                 if (achievement.unlocked) {
-                    Single.just(null)
+                    Maybe.empty<Achievement>()
                 } else {
                     sendCommandToZowiInteractor.sendCommandToZowi(
                         AnimationCommand(Command.Action.VICTORY)
@@ -26,7 +26,7 @@ class CheckAchievementAndUnlockItInteractorImpl(
                             com.bq.zowi.utils.Grove.d("Send COMMAND to Zowi ERROR! ${e.message}")
                         }
                     })
-                    achievementsController.unlockAchievement(achievementId)
+                    achievementsController.unlockAchievement(achievementId).toMaybe()
                 }
             }
     }

@@ -15,24 +15,38 @@ class AndroidBtAdapterController(
 ) : BTAdapterController {
 
     @Suppress("UNCHECKED_CAST")
-    override fun disableBluetooth(): Single<Void> {
+    override fun disableBluetooth(): Single<Unit> {
         return Single.fromCallable {
+            @Suppress("DEPRECATION")
             btAdapter.disable()
-            null as Void
+            Unit
         }.subscribeOn(AndroidSchedulers.mainThread())
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun enableBluetooth(): Single<Void> {
+    override fun enableBluetooth(): Single<Unit> {
         return Single.fromCallable {
-            btAdapter.enable()
-            null as Void
+            if (!btAdapter.isEnabled()) {
+                // Desde Android 13 enable() siempre devuelve false: la activación la
+                // pide la Activity con ACTION_REQUEST_ENABLE. Esperamos a que se active.
+                @Suppress("DEPRECATION")
+                btAdapter.enable()
+                var waited = 0
+                while (!btAdapter.isEnabled() && waited < 15000) {
+                    Thread.sleep(250)
+                    waited += 250
+                }
+                if (!btAdapter.isEnabled()) {
+                    throw IllegalStateException("Bluetooth is disabled")
+                }
+            }
+            Unit
         }.subscribeOn(AndroidSchedulers.mainThread())
     }
 
     override fun getRemoteDevice(address: String): DeviceHandle {
         val device = btAdapter.getRemoteDevice(address)
-        return DeviceHandle(name = device.name, address = device.address)
+        return DeviceHandle(name = safeName(device), address = device.address)
     }
 
     override fun startBTDiscovery(): Observable<DeviceHandle> {
@@ -41,9 +55,14 @@ class AndroidBtAdapterController(
                 override fun onReceive(ctx: Context, intent: android.content.Intent) {
                     when (intent.action) {
                         BluetoothDevice.ACTION_FOUND -> {
-                            val device = intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
+                            val device = if (android.os.Build.VERSION.SDK_INT >= 33) {
+                                intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE, BluetoothDevice::class.java)
+                            } else {
+                                @Suppress("DEPRECATION")
+                                intent.getParcelableExtra<BluetoothDevice>(BluetoothDevice.EXTRA_DEVICE)
+                            }
                             if (device != null) {
-                                emitter.onNext(DeviceHandle(name = device.name, address = device.address))
+                                emitter.onNext(DeviceHandle(name = safeName(device), address = device.address))
                             }
                         }
                         BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> {
@@ -72,6 +91,19 @@ class AndroidBtAdapterController(
     }
 
     override fun stopBTDiscovery() {
-        btAdapter.cancelDiscovery()
+        try {
+            btAdapter.cancelDiscovery()
+        } catch (e: SecurityException) {
+            // permiso BLUETOOTH_SCAN revocado
+        }
+    }
+
+    // BluetoothDevice.getName() exige BLUETOOTH_CONNECT en Android 12+ y puede ser null.
+    private fun safeName(device: BluetoothDevice): String {
+        return try {
+            device.name ?: ""
+        } catch (e: SecurityException) {
+            ""
+        }
     }
 }

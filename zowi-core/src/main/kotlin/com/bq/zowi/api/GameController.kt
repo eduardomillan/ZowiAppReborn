@@ -13,6 +13,6 @@ interface GameController {
     fun isFirstPlay(gameId: GAME_ID, forceFirst: Boolean): Single<Boolean>
     fun <T> loadProgress(gameId: GAME_ID, clazz: Class<T>): Single<T>
     fun <T> loadProgress(gameId: GAME_ID, type: java.lang.reflect.Type): Single<T>
-    fun resetGamesProgress(): Single<Void>
-    fun saveProgress(gameId: GAME_ID, data: Any): Single<Void>
+    fun resetGamesProgress(): Single<Unit>
+    fun saveProgress(gameId: GAME_ID, data: Any): Single<Unit>
 }

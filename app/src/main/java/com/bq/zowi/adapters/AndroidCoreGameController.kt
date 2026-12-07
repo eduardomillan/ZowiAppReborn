@@ -35,24 +35,24 @@ class AndroidCoreGameController(
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun resetGamesProgress(): Single<Void> {
+    override fun resetGamesProgress(): Single<Unit> {
         return Single.fromCallable {
             GameController.GAME_ID.values().forEach { gameId ->
                 store.remove("${gameId}_is_first_play")
                 store.remove("${gameId}_progress")
             }
             store.commit()
-            null as Void
+            Unit
         }
     }
 
     @Suppress("UNCHECKED_CAST")
-    override fun saveProgress(gameId: GameController.GAME_ID, data: Any): Single<Void> {
+    override fun saveProgress(gameId: GameController.GAME_ID, data: Any): Single<Unit> {
         return Single.fromCallable {
             store.putBoolean("${gameId}_is_first_play", false)
             store.putString("${gameId}_progress", gson.toJson(data))
             store.commit()
-            null as Void
+            Unit
         }
     }
 }

@@ -22,7 +22,7 @@ class CliBtConnectionController : BTConnectionController {
     private var readerThread: Thread? = null
 
     @Suppress("UNCHECKED_CAST")
-    override fun connect(device: DeviceHandle, duplex: Boolean): Single<Void> {
+    override fun connect(device: DeviceHandle, duplex: Boolean): Single<Unit> {
         return Single.fromCallable {
             Grove.d("CLI: Connecting to ${device.address}")
 
@@ -49,7 +49,7 @@ class CliBtConnectionController : BTConnectionController {
             }
 
             Grove.d("CLI: Connected to ${device.address}")
-            null as Void
+            Unit
         }
     }
 

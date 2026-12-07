@@ -1,9 +1,9 @@
 package com.bq.zowi.models
 
 data class Achievement(
-    val id: String,
-    val type: String,
-    var unlocked: Boolean = false
+    @JvmField val id: String,
+    @JvmField val type: String,
+    @JvmField var unlocked: Boolean = false
 ) {
     enum class Id {
         crusaito, flapping, shake_leg, tip_toe, jitter, ascending_turn,

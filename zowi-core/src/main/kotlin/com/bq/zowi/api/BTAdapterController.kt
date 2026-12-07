@@ -7,8 +7,8 @@ interface BTAdapterController {
     class BluetoothNotDisabledException : IllegalStateException()
     class BluetoothNotEnabledException : IllegalStateException()
 
-    fun disableBluetooth(): Single<Void>
-    fun enableBluetooth(): Single<Void>
+    fun disableBluetooth(): Single<Unit>
+    fun enableBluetooth(): Single<Unit>
     fun getRemoteDevice(address: String): DeviceHandle
     fun startBTDiscovery(): Observable<DeviceHandle>
     fun stopBTDiscovery()

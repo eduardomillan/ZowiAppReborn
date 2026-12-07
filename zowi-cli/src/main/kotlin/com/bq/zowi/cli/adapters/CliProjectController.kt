@@ -14,12 +14,12 @@ class CliProjectController(
     private val gson: Gson = Gson()
 ) : ProjectController {
 
-    override fun blockProjectQuiz(projectId: String): Single<Void> {
+    override fun blockProjectQuiz(projectId: String): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return Single.fromCallable {
             store.putLong("${projectId}_project_quiz_blockade", System.currentTimeMillis())
             store.commit()
-            null as Void
+            Unit
         }
     }
 
@@ -43,23 +43,23 @@ class CliProjectController(
         }
     }
 
-    override fun resetAllProjects(): Single<Void> {
+    override fun resetAllProjects(): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return Single.fromCallable {
             val all = store.getAll()
             all.keys.filter { it.endsWith("_project_completeness") || it.endsWith("_project_quiz_blockade") }
                 .forEach { store.remove(it) }
             store.commit()
-            null as Void
+            Unit
         }
     }
 
-    override fun setProjectCompleted(projectId: String): Single<Void> {
+    override fun setProjectCompleted(projectId: String): Single<Unit> {
         @Suppress("UNCHECKED_CAST")
         return Single.fromCallable {
             store.putBoolean("${projectId}_project_completeness", true)
             store.commit()
-            null as Void
+            Unit
         }
     }
 }

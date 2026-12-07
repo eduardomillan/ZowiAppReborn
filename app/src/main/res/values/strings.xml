@@ -391,4 +391,16 @@
     <string name="title_other_devices">Other devices</string>
     <string name="send">Send</string>
     <string name="discoverable">Make discoverable</string>
+    <string name="update_fw_error_still_connected_description">%1$s didn’t pay attention during update and has stayed the same. The good news is, there’s a quick fix. All you need to do is update it again.\nIt will defo pay more attention this time!</string>
+    <string name="update_fw_error_not_connected_description">Has the battery ran out? Maybe an error occurred and it switched itself off? Has it wandered off and not come back yet? No worries, all you need to do is update it again.\nThis time, there’s no way it will escape!</string>
+    <string name="recover_fw_error_still_connected_description">%1$s didn’t pay attention as the original program was being restored and can’t remember everything it knew at the beginning. The good news is, there’s a quick fix. All you need to do is restore the original program again.\nIt will defo pay more attention this time!</string>
+    <string name="recover_fw_error_not_connected_description">Has the battery ran out? Maybe an error occurred and it switched itself off? Has it wandered off and not come back yet? No worries, all you need to do is restore the original program again.\nThis time, there’s no way it will escape!</string>
+    <string name="update_progress_description">%1$s is being updated... Shhh, here’s a sneaky tip: don’t switch off your device or your %1$s during update and everything will run like clockwork.</string>
+    <string name="recover_progress_description">%1$s is being restored to the original program... Shhh, here’s a sneaky tip: don’t switch off your device or your %1$s during this process and everything will run like clockwork.</string>
+    <string name="low_battery_when_installing_fw_restore_dialog_description">If you continue, %1$s could switch off during the reprogramming process. The best thing to do is to charge your robot (you can do this at the same time, simply connect it to a PC).</string>
+    <string name="low_battery_when_installing_fw_automatic_dialog_description">If you continue, %1$s could switch off during update. The best thing to do is to charge your robot (you can do this at the same time, simply connect it to a PC).</string>
+    <string name="reprogram_fw_error_still_connected_description">%1$s didn’t pay attention during reprogramming and hasn’t learnt all the new tricks. The good news is, there’s a quick fix. All you need to do is reprogram it again.\nIt will pay more attention this time!</string>
+    <string name="reprogram_fw_error_not_connected_description">Has the battery ran out? Maybe an error occurred and it switched itself off? Has it wandered off and not come back yet? No worries, all you need to do is reprogram it again.\nThis time, there’s no way it will escape!</string>
+    <string name="low_battery_when_installing_fw_reprogram_dialog_description">If you continue, %1$s could switch off during the reprogramming process. The best thing to do is to charge your robot (you can do this at the same time, simply connect it to a PC).</string>
+    <string name="bugsnag_api_key">8e61084ecae238f3bba048f24ff11634</string>
 </resources>
