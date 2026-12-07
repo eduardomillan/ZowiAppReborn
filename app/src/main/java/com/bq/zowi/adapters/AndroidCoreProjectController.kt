@@ -38,7 +38,10 @@ class AndroidCoreProjectController(
 
     override fun isProjectQuizBlocked(projectId: String): Single<Long> {
         return Single.fromCallable {
-            store.getLong("${projectId}_project_quiz_blockade", -1L)
+            ProjectController.remainingBlockadeMillis(
+                store.getLong("${projectId}_project_quiz_blockade", -1L),
+                System.currentTimeMillis()
+            )
         }
     }
 
