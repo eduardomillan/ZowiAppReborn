@@ -463,4 +463,9 @@
     <string name="timeline_move_right">Mou a la dreta</string>
     <string name="pager_previous_page">Pàgina anterior</string>
     <string name="pager_next_page">Pàgina següent</string>
+    <string name="settings_exit_link">Surt</string>
+    <string name="settings_exit_dialog_title">Surt de l\'aplicació.</string>
+    <string name="settings_exit_dialog_description">Vols tancar Zowi App?</string>
+    <string name="settings_exit_dialog_button_cancel">NO SORTIS</string>
+    <string name="settings_exit_dialog_button_ok">SURT</string>
 </resources>

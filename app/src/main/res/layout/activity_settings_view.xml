@@ -10,6 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
         <LinearLayout
+            android:orientation="vertical"
             android:paddingTop="@dimen/sections_pager_vertical_margin_top"
             android:paddingBottom="@dimen/sections_pager_vertical_margin_bottom"
             android:layout_width="match_parent"
@@ -316,6 +317,23 @@
                     </LinearLayout>
                 </RelativeLayout>
             </com.bq.zowi.components.makerboxdialogs.MakerBox>
+            <!-- Enlace discreto para salir de la aplicación (pide confirmación) -->
+            <TextView
+                android:id="@+id/activity_settings_exit_link"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/vertical_margin"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="48dp"
+                android:paddingLeft="24dp"
+                android:paddingRight="24dp"
+                android:text="@string/settings_exit_link"
+                android:textColor="@color/splash_primary"
+                android:textSize="18sp"
+                android:textStyle="bold"/>
         </LinearLayout>
     </ScrollView>
     <Button
@@ -507,6 +525,68 @@
                     android:layout_width="match_parent"
                     android:layout_height="@dimen/makerbox_button_height"
                     android:text="@string/settings_forget_zowi_dialog_button_ok"
+                    android:layout_weight="1"/>
+            </LinearLayout>
+        </RelativeLayout>
+    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+        android:id="@+id/activity_settings_exit_dialog"
+        android:visibility="gone"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/maker_box_dialog_height">
+            <LinearLayout
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingLeft="@dimen/maker_box_dialog_padding_left_right"
+                android:paddingTop="@dimen/maker_box_dialog_padding_top_bottom"
+                android:paddingRight="@dimen/maker_box_dialog_padding_left_right"
+                android:paddingBottom="@dimen/maker_box_dialog_padding_top_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+                <TextView
+                    android:textStyle="bold"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/settings_exit_dialog_title"/>
+                <TextView
+                    android:gravity="center_horizontal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/vertical_margin"
+                    android:layout_marginBottom="@dimen/vertical_margin"
+                    android:text="@string/settings_exit_dialog_description"/>
+            </LinearLayout>
+            <LinearLayout
+                android:orientation="horizontal"
+                android:paddingLeft="@dimen/maker_box_dialog_padding_left_right"
+                android:paddingTop="@dimen/maker_box_dialog_padding_top_bottom"
+                android:paddingRight="@dimen/maker_box_dialog_padding_left_right"
+                android:paddingBottom="@dimen/maker_box_dialog_padding_top_bottom"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/vertical_margin"
+                android:layout_alignParentBottom="true">
+                <TextView
+                    android:textSize="@dimen/maker_box_dialog_button_text_size"
+                    android:textColor="@color/link_text_selector"
+                    android:gravity="center_vertical"
+                    android:id="@+id/activity_settings_exit_dialog_button_cancel"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/settings_exit_dialog_button_cancel"
+                    android:layout_weight="1"/>
+                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                    android:textSize="@dimen/maker_box_dialog_button_text_size"
+                    android:textColor="@color/white"
+                    android:id="@+id/activity_settings_exit_dialog_button_ok"
+                    android:background="@drawable/maker_box_action_button_selector"
+                    android:paddingBottom="@dimen/makerbox_inner_shadow_offset"
+                    android:layout_width="match_parent"
+                    android:layout_height="@dimen/makerbox_button_height"
+                    android:text="@string/settings_exit_dialog_button_ok"
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>

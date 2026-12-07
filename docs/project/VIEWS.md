@@ -477,7 +477,7 @@ A `NonSwipeableViewPager` of 4 pages: **START → SEARCH → PAIR → CONNECTED*
 
 ### SettingsViewActivity
 
-`zowiDependantViews = [loadFactoryFirmware*, changeZowiName*, calibrateZowi*]` → **Rename, Restore firmware, and Calibrate are disabled when not connected**; **Forget Zowi, Forget playing history, Look for updates, and Hospital are always enabled**.
+`zowiDependantViews = [loadFactoryFirmware*, changeZowiName*, calibrateZowi*]` → **Rename, Restore firmware, and Calibrate are disabled when not connected**; **Forget Zowi, Forget playing history, Look for updates, Hospital and Exit are always enabled**.
 
 | Control | Enable | Action / Use case | Errors |
 |---|---|---|---|
@@ -489,6 +489,7 @@ A `NonSwipeableViewPager` of 4 pages: **START → SEARCH → PAIR → CONNECTED*
 | Calibrate Zowi | **conn-gated** | if **altered** → firmware-restore flow; else `presentCalibrationView()` | altered → low-battery/restore dialogs |
 | Restore firmware / Load factory firmware | **conn-gated** | `manageLowBatteryForInstallingFirmware` → 50% battery check → restore-info dialog → `installFactoryFirmware(false)` → `SendAppToZowiInteractor(ZOWI_BASE_v2.hex)` | firmware updating/success/error dialogs |
 | Hospital | always | `openHospitalWeb()` | `ActivityNotFoundException` → http fallback |
+| Exit (text link below Hospital) | always | dialog (`activity_settings_exit_dialog`, DO NOT EXIT / EXIT) → `finishAffinity()` closes every activity of the app; no presenter or use case involved | — |
 
 - **Notification bar** (base, on Settings too): Factory reset (only if `isAltered`), Connect (if disconnected), Launch wizard (if demo).
 

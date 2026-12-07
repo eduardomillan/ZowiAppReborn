@@ -441,4 +441,9 @@
     <string name="timeline_move_right">Move right</string>
     <string name="pager_previous_page">Previous page</string>
     <string name="pager_next_page">Next page</string>
+    <string name="settings_exit_link">Exit</string>
+    <string name="settings_exit_dialog_title">Exit the app.</string>
+    <string name="settings_exit_dialog_description">Do you want to close Zowi App?</string>
+    <string name="settings_exit_dialog_button_cancel">DO NOT EXIT</string>
+    <string name="settings_exit_dialog_button_ok">EXIT</string>
 </resources>

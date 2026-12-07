@@ -18,7 +18,7 @@ y tablets no cambia nada: el modo TV solo se activa cuando `DeviceUtils.isTelevi
 |---|---|---|
 | Inicio (Juega ↔ Proyectos) | Deslizar | Flechas a los lados (`TvPagerNavigation`); los iconos de juegos y proyectos toman el foco con borde naranja |
 | Logros (categorías) | Deslizar | Flechas a los lados; la cruceta desplaza la lista |
-| Ajustes | Desplazar | La cruceta desplaza la lista |
+| Ajustes | Desplazar | La cruceta desplaza la lista; el enlace «Salir» del final se alcanza con la cruceta y pide confirmación |
 | Línea de tiempo: reordenar | Mantener pulsado y arrastrar | Botones «mover izquierda / derecha» en cada comando |
 | Editor de bocas | Tocar puntos | La cruceta recorre los puntos (anillo naranja), OK conmuta |
 | Selector de bocas / acciones | Tocar | Al abrir, el foco va al primer tile; la cruceta no sale del diálogo; OK elige |

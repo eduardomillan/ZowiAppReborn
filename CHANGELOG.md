@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.8 - 2026-12-07
+
+### Added
+- Settings: an "Exit" text link below the last option (Hospital) closes the app after a confirmation dialog ("Do not exit" / "Exit"). Translated to es, ca, fr, bg. Smart TV: reachable with the D-pad like any other option.
+
 ## 1.9.7 - 2026-12-07
 
 ### Added

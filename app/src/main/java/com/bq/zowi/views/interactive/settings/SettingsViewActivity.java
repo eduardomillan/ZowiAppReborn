@@ -239,6 +239,51 @@ public class SettingsViewActivity extends InteractiveBaseActivity<SettingsPresen
                 }
             });
         }
+        // "Salir": enlace bajo la última opción, con diálogo de confirmación.
+        final MakerBoxDialog exitDialog = (MakerBoxDialog) findResolvedView("activity_settings_exit_dialog", R.id.activity_settings_exit_dialog);
+        TextView exitLink = (TextView) findResolvedView("activity_settings_exit_link", R.id.activity_settings_exit_link);
+        if (exitLink != null && exitDialog != null) {
+            exitLink.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    exitDialog.setVisibility(View.VISIBLE);
+                }
+            });
+            exitLink.setOnTouchListener(new View.OnTouchListener() {
+                @Override
+                public boolean onTouch(View v, android.view.MotionEvent event) {
+                    TextView link = (TextView) v;
+                    boolean down = event.getAction() == android.view.MotionEvent.ACTION_DOWN;
+                    boolean up = event.getAction() == android.view.MotionEvent.ACTION_UP
+                            || event.getAction() == android.view.MotionEvent.ACTION_CANCEL;
+                    if (down || up) {
+                        link.setPaintFlags(down
+                                ? link.getPaintFlags() | android.graphics.Paint.UNDERLINE_TEXT_FLAG
+                                : link.getPaintFlags() & ~android.graphics.Paint.UNDERLINE_TEXT_FLAG);
+                    }
+                    return false;
+                }
+            });
+            View exitOk = findResolvedView("activity_settings_exit_dialog_button_ok", R.id.activity_settings_exit_dialog_button_ok);
+            if (exitOk != null) {
+                exitOk.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        exitDialog.setVisibility(View.GONE);
+                        finishAffinity();
+                    }
+                });
+            }
+            View exitCancel = findResolvedView("activity_settings_exit_dialog_button_cancel", R.id.activity_settings_exit_dialog_button_cancel);
+            if (exitCancel != null) {
+                exitCancel.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        exitDialog.setVisibility(View.GONE);
+                    }
+                });
+            }
+        }
         this.calibrateZowiOption = (RelativeLayout) findResolvedView("activity_settings_calibrate_zowi_option", R.id.activity_settings_calibrate_zowi_option);
         if (this.calibrateZowiOption != null) {
             this.calibrateZowiOption.setOnClickListener(new View.OnClickListener() { // from class: com.bq.zowi.views.interactive.settings.SettingsViewActivity.18

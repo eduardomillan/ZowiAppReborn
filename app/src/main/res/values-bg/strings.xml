@@ -463,4 +463,9 @@
     <string name="timeline_move_right">Премести надясно</string>
     <string name="pager_previous_page">Предишна страница</string>
     <string name="pager_next_page">Следваща страница</string>
+    <string name="settings_exit_link">Изход</string>
+    <string name="settings_exit_dialog_title">Изход от приложението.</string>
+    <string name="settings_exit_dialog_description">Искаш ли да затвориш Zowi App?</string>
+    <string name="settings_exit_dialog_button_cancel">НЕ ИЗЛИЗАЙ</string>
+    <string name="settings_exit_dialog_button_ok">ИЗЛЕЗ</string>
 </resources>
