@@ -5,6 +5,7 @@ import android.bluetooth.BluetoothSocket
 import android.content.Context
 import com.bq.zowi.api.BTConnectionController
 import com.bq.zowi.api.DeviceHandle
+import com.bq.zowi.protocol.MessageParser
 import com.bq.zowi.utils.Grove
 import io.reactivex.Observable
 import io.reactivex.Single
@@ -22,7 +23,6 @@ class AndroidBtConnectionController(
 
     companion object {
         private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805f9b34fb")
-        private val FRAME = Regex("&&([^%&]*)%%")
     }
 
     private var socket: BluetoothSocket? = null
@@ -119,21 +119,6 @@ class AndroidBtConnectionController(
         connectionSubject.onNext(0)
     }
 
-    /**
-     * El robot responde "&&<contenido>%%" (acks "&&A%%" y "&&F%%", datos "&&E nombre%%"...).
-     * Se entrega solo el contenido de cada marco ("A", "F", "E nombre"), que es lo que esperan
-     * los presenters; una línea sin marco se entrega tal cual.
-     */
-    private fun emitLine(line: String) {
-        if (line.isEmpty()) return
-        val frames = FRAME.findAll(line).map { it.groupValues[1].trim() }.filter { it.isNotEmpty() }.toList()
-        if (frames.isEmpty()) {
-            messageSubject.onNext(line)
-        } else {
-            frames.forEach { messageSubject.onNext(it) }
-        }
-    }
-
     private fun startReading() {
         if (readerThread?.isAlive == true) return
 
@@ -141,20 +126,16 @@ class AndroidBtConnectionController(
             try {
                 val input = getBTInputStream()
                 val buffer = ByteArray(1024)
-                val sb = StringBuilder()
+                // Mismo parser que ZowiDesktop: tramas "&&...%%" y líneas antiguas, aunque lleguen partidas.
+                val parser = MessageParser()
 
                 while (!Thread.currentThread().isInterrupted && connected) {
                     val bytesRead = input.read(buffer)
                     if (bytesRead > 0) {
-                        val chunk = String(buffer, 0, bytesRead)
-                        sb.append(chunk)
-
-                        val completeMessages = sb.toString().split("\r\n")
-                        for (i in 0 until completeMessages.size - 1) {
-                            emitLine(completeMessages[i].trim())
+                        parser.feed(String(buffer, 0, bytesRead))
+                        for (message in parser.drain()) {
+                            messageSubject.onNext(message.toPayload())
                         }
-                        sb.clear()
-                        sb.append(completeMessages.last())
                     }
                 }
             } catch (e: Exception) {

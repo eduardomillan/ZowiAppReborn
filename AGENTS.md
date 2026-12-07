@@ -47,3 +47,9 @@ Detailed design lives in `docs/project/` (start with `ARCHITECTURE.md`, `IMPLEME
 ## Changelog
 
 `CHANGELOG.md` entries are **summarized**: one short line per change, grouped under Fixed / Added / Changed. State what the user notices, not the internal detail (no file names, line numbers or step-by-step causes; those belong in `docs/project/` or the commit message). Bump `versionName`/`versionCode` in `app/build.gradle` and keep `AndroidManifest.xml` in step.
+
+## Protocol conformance with ZowiDesktop
+- `zowi-core/.../protocol/MessageParser.kt` is a port of ZowiDesktop's `src/core/src/message_parser.cpp`;
+  `MessageParserTest` and `DesktopCommandConformanceTest` copy cases from its `src/core/tests`
+  (`test_message_parser.cpp`, `test_robot_commands.cpp`) and the `kMouthPatterns` table.
+- When the commands or the parsing change, compare with ZowiDesktop (read only, never modify it) and keep those tests passing.

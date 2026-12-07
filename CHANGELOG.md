@@ -13,6 +13,7 @@ First release that runs on current Android (tested on Android 14 and 16, with a 
 - A factory Zowi was reported as "Modified": the app asked for its program with the wrong protocol letters. It now follows the original protocol.
 - Opening any project in "Descubre" closed the app (its JSON keys did not match the model). Projects without firmware no longer show the reprogram page.
 - Gamepad stopped answering after the first move, and Timeline and the minigames did not advance: the robot's acks (`&&A%%`, `&&F%%`) were never recognised. The gamepad also no longer stays locked if an ack is lost.
+- Robot messages are read with the same parser as ZowiDesktop: acks without a line break, messages split between reads and the old line format no longer get lost.
 - Layouts: images no longer push buttons off screen; the "letter to parents" link is readable.
 
 ### Added
