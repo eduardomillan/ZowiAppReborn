@@ -38,13 +38,15 @@ import java.util.List;
 
 public class PadPresenterImpl extends InteractiveBasePresenterImpl<PadView, PadWireframe> implements PadPresenter {
     private static final String COMMAND_FINISHED_ACK = "F";
+    private static final long MAX_ACK_WAIT_MS = 2000L;
     private static final Achievement.Id FIRST_TIME_ACHIEVEMENT = Achievement.Id.shake_leg;
     private AchievementsController achievementsController;
     private CheckAchievementAndUnlockItInteractor achievementsInteractor;
     private long configuredDuration;
     private GameController gameController;
     private final Achievement.Id[] gamepadAchievements;
-    private boolean isCommandSendingBlocked;
+    private volatile boolean isCommandSendingBlocked;
+    private volatile long blockedAtMillis;
     private SendCommandToZowiInteractor sendCommandToZowiInteractor;
     private Scheduler uiScheduler;
 
@@ -354,10 +356,13 @@ public class PadPresenterImpl extends InteractiveBasePresenterImpl<PadView, PadW
     }
 
     private boolean isCommandSendingBlocked() {
-        if (this.isCommandSendingBlocked) {
+        long now = System.currentTimeMillis();
+        // Si el ack "F" se pierde, el mando no se queda bloqueado para siempre.
+        if (this.isCommandSendingBlocked && now - this.blockedAtMillis < this.configuredDuration + MAX_ACK_WAIT_MS) {
             return true;
         }
         this.isCommandSendingBlocked = true;
+        this.blockedAtMillis = now;
         return false;
     }
 

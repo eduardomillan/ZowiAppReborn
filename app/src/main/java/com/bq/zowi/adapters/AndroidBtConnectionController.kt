@@ -22,6 +22,7 @@ class AndroidBtConnectionController(
 
     companion object {
         private val SPP_UUID: UUID = UUID.fromString("00001101-0000-1000-8000-00805f9b34fb")
+        private val FRAME = Regex("&&([^%&]*)%%")
     }
 
     private var socket: BluetoothSocket? = null
@@ -118,6 +119,21 @@ class AndroidBtConnectionController(
         connectionSubject.onNext(0)
     }
 
+    /**
+     * El robot responde "&&<contenido>%%" (acks "&&A%%" y "&&F%%", datos "&&E nombre%%"...).
+     * Se entrega solo el contenido de cada marco ("A", "F", "E nombre"), que es lo que esperan
+     * los presenters; una línea sin marco se entrega tal cual.
+     */
+    private fun emitLine(line: String) {
+        if (line.isEmpty()) return
+        val frames = FRAME.findAll(line).map { it.groupValues[1].trim() }.filter { it.isNotEmpty() }.toList()
+        if (frames.isEmpty()) {
+            messageSubject.onNext(line)
+        } else {
+            frames.forEach { messageSubject.onNext(it) }
+        }
+    }
+
     private fun startReading() {
         if (readerThread?.isAlive == true) return
 
@@ -135,10 +151,7 @@ class AndroidBtConnectionController(
 
                         val completeMessages = sb.toString().split("\r\n")
                         for (i in 0 until completeMessages.size - 1) {
-                            val msg = completeMessages[i].trim()
-                            if (msg.isNotEmpty()) {
-                                messageSubject.onNext(msg)
-                            }
+                            emitLine(completeMessages[i].trim())
                         }
                         sb.clear()
                         sb.append(completeMessages.last())
