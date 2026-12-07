@@ -33,10 +33,13 @@ public class WizardPresenterImpl extends BasePresenterImpl<WizardView, WizardWir
     public void findZowis() {
         getView().showSearchingForZowis();
         getView().showSpinner();
-        this.disposables.add(this.findZowisInteractor.findZowis().subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).subscribe(
-            foundZowiDevice -> {
-                String deviceAddress = foundZowiDevice.getAddress();
-                WizardPresenterImpl.this.getView().showZowiFound(deviceAddress);
+        this.disposables.add(this.findZowisInteractor.findAllZowis().subscribeOn(Schedulers.io()).observeOn(this.uiScheduler).subscribe(
+            foundZowis -> {
+                if (foundZowis.size() == 1) {
+                    WizardPresenterImpl.this.getView().showZowiFound(foundZowis.get(0).getAddress());
+                } else {
+                    WizardPresenterImpl.this.getView().showSeveralZowisFound(foundZowis);
+                }
             },
             error -> WizardPresenterImpl.this.getView().showNoZowisFound()
         ));

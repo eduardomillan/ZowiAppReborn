@@ -46,6 +46,16 @@ class ConnectToZowiInteractorImpl(
     }
 
     override fun connectToZowi(deviceAddress: String, duplex: Boolean): Completable {
+        // El emparejamiento (PIN) se hace una sola vez y fuera de los reintentos de conexión.
+        return btAdapterController.enableBluetooth()
+            .flatMap { btAdapterController.ensurePaired(deviceAddress) }
+            .flatMapCompletable { pin ->
+                if (pin.isNotEmpty()) Grove.d("Paired with Zowi using PIN $pin")
+                connectWithRetries(deviceAddress, duplex)
+            }
+    }
+
+    private fun connectWithRetries(deviceAddress: String, duplex: Boolean): Completable {
         val alreadyTriedDisablingBluetooth = booleanArrayOf(false)
         return btAdapterController.enableBluetooth()
             .flatMap {

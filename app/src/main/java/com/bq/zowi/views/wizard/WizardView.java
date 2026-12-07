@@ -17,4 +17,6 @@ public interface WizardView {
     void showSpinner();
 
     void showZowiFound(String str);
+
+    void showSeveralZowisFound(java.util.List<com.bq.zowi.api.DeviceHandle> zowis);
 }

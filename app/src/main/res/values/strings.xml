@@ -404,4 +404,6 @@
     <string name="low_battery_when_installing_fw_reprogram_dialog_description">If you continue, %1$s could switch off during the reprogramming process. The best thing to do is to charge your robot (you can do this at the same time, simply connect it to a PC).</string>
     <string name="bugsnag_api_key">8e61084ecae238f3bba048f24ff11634</string>
     <string name="wizard_found_mac_text">Zowi found: %1$s</string>
+    <string name="wizard_choose_zowi_title">Several Zowis nearby</string>
+    <string name="wizard_choose_zowi_description">Choose yours. If you are not sure, switch the others off and search again.</string>
 </resources>

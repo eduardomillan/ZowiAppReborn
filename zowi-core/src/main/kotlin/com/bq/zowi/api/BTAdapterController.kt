@@ -12,4 +12,13 @@ interface BTAdapterController {
     fun getRemoteDevice(address: String): DeviceHandle
     fun startBTDiscovery(): Observable<DeviceHandle>
     fun stopBTDiscovery()
+
+    /** Dispositivos ya emparejados con el sistema (vacío si la plataforma no lo soporta). */
+    fun getBondedDevices(): List<DeviceHandle> = emptyList()
+
+    /**
+     * Asegura que el dispositivo esté emparejado con el sistema. Devuelve el PIN que funcionó
+     * (vacío si ya lo estaba o la plataforma no necesita emparejar). Falla si ningún PIN sirve.
+     */
+    fun ensurePaired(address: String): Single<String> = Single.just("")
 }

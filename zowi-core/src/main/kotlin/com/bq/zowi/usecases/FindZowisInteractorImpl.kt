@@ -3,7 +3,9 @@ package com.bq.zowi.usecases
 import com.bq.zowi.api.BTAdapterController
 import com.bq.zowi.api.DeviceHandle
 import com.bq.zowi.utils.Grove
+import io.reactivex.Observable
 import io.reactivex.Single
+import java.util.concurrent.TimeUnit
 
 class FindZowisInteractorImpl(
     private val btAdapterController: BTAdapterController
@@ -17,11 +19,39 @@ class FindZowisInteractorImpl(
                 val deviceName = device.name
                 val deviceAddress = device.address
                 Grove.d("Device found! name=$deviceName address=$deviceAddress")
-                val isZowiName = deviceName?.startsWith("Zowi") == true
-                val isZowiMac = deviceAddress.startsWith("B4:9D:0B:3")
-                isZowiName || isZowiMac
+                isZowi(device)
             }
             .firstOrError()
+    }
+
+    override fun findAllZowis(): Single<List<DeviceHandle>> {
+        val bonded = Observable.fromIterable(btAdapterController.getBondedDevices())
+        return btAdapterController.enableBluetooth()
+            .flatMapObservable {
+                val nearby = btAdapterController.startBTDiscovery()
+                    .filter { it.address.isNotEmpty() && isZowi(it) }
+                    // Tras el primer Zowi seguimos escuchando unos segundos por si hay más.
+                    .publish { shared ->
+                        shared.takeUntil(shared.take(1).delay(GRACE_SECONDS, TimeUnit.SECONDS))
+                    }
+                Observable.concat(bonded.filter { isZowi(it) }, nearby)
+            }
+            .distinct { it.address }
+            .toList()
+            .map { list ->
+                if (list.isEmpty()) throw NoSuchElementException("No Zowi found")
+                list
+            }
+    }
+
+    private fun isZowi(device: DeviceHandle): Boolean {
+        val isZowiName = device.name?.startsWith("Zowi", ignoreCase = true) == true
+        val isZowiMac = device.address.startsWith("B4:9D:0B:3")
+        return isZowiName || isZowiMac
+    }
+
+    private companion object {
+        const val GRACE_SECONDS = 4L
     }
 
     override fun stopFindingZowis() {

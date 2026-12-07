@@ -188,6 +188,7 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
 
     @Override // com.bq.zowi.views.wizard.WizardView
     public void showZowiFound(String foundZowiDeviceAddress) {
+        setFoundPageMode(false);
         this.connectedZowiDeviceAddress = foundZowiDeviceAddress;
         TextView macText = (TextView) findViewById(R.id.wizard_found_mac_text);
         if (macText != null) {
@@ -195,6 +196,65 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
         }
         if (this.viewPager != null) {
             this.viewPager.setCurrentItem(2);
+        }
+    }
+
+    @Override // com.bq.zowi.views.wizard.WizardView
+    public void showSeveralZowisFound(java.util.List<com.bq.zowi.api.DeviceHandle> zowis) {
+        setFoundPageMode(true);
+        android.widget.LinearLayout list = (android.widget.LinearLayout) findViewById(R.id.wizard_zowi_list);
+        if (list != null) {
+            list.removeAllViews();
+            int width = getResources().getDimensionPixelSize(R.dimen.makerbox_button_width) * 2;
+            int height = getResources().getDimensionPixelSize(R.dimen.makerbox_button_height);
+            int margin = getResources().getDimensionPixelSize(R.dimen.wizard_margin_bottom) / 2;
+            for (final com.bq.zowi.api.DeviceHandle zowi : zowis) {
+                com.bq.zowi.components.makerboxdialogs.MakerBoxButton row = new com.bq.zowi.components.makerboxdialogs.MakerBoxButton(this);
+                String name = (zowi.getName() == null || zowi.getName().isEmpty()) ? "Zowi" : zowi.getName();
+                row.setText(name + "  \u00b7  " + zowi.getAddress());
+                row.setTextColor(getResources().getColor(R.color.white));
+                row.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, getResources().getDimension(R.dimen.maker_box_dialog_button_text_size));
+                row.setBackgroundResource(R.drawable.maker_box_action_button_selector);
+                row.setAllCaps(false);
+                android.widget.LinearLayout.LayoutParams params = new android.widget.LinearLayout.LayoutParams(width, height);
+                params.setMargins(0, margin, 0, margin);
+                row.setLayoutParams(params);
+                row.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View view) {
+                        showZowiFound(zowi.getAddress());
+                    }
+                });
+                list.addView(row);
+            }
+        }
+        if (this.viewPager != null) {
+            this.viewPager.setCurrentItem(2);
+        }
+    }
+
+    // true: lista para elegir entre varios Zowi; false: un solo Zowi con el botón de emparejar.
+    private void setFoundPageMode(boolean choosing) {
+        int single = choosing ? View.GONE : View.VISIBLE;
+        int list = choosing ? View.VISIBLE : View.GONE;
+        int[] singleViews = {R.id.wizard_found_image, R.id.wizard_found_buttons, R.id.wizard_found_mac_text};
+        for (int id : singleViews) {
+            View view = findViewById(id);
+            if (view != null) {
+                view.setVisibility(single);
+            }
+        }
+        View scroll = findViewById(R.id.wizard_zowi_list_scroll);
+        if (scroll != null) {
+            scroll.setVisibility(list);
+        }
+        TextView title = (TextView) findViewById(R.id.wizard_found_title);
+        TextView description = (TextView) findViewById(R.id.wizard_found_description);
+        if (title != null) {
+            title.setText(choosing ? R.string.wizard_choose_zowi_title : R.string.wizard_connecting_title_text);
+        }
+        if (description != null) {
+            description.setText(choosing ? R.string.wizard_choose_zowi_description : R.string.wizard_connecting_description_text);
         }
     }
 

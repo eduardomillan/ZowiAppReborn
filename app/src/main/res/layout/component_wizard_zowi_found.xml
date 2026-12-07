@@ -16,6 +16,7 @@
         android:layout_height="match_parent"
         android:minHeight="@dimen/sections_pager_box_min_height">
         <TextView
+            android:id="@+id/wizard_found_title"
             android:textSize="@dimen/wizard_title_size"
             android:gravity="center"
             android:layout_width="match_parent"
@@ -24,6 +25,7 @@
             android:layout_marginBottom="@dimen/wizard_makerbox_title_margin_vertical_bottom"
             android:text="@string/wizard_connecting_title_text"/>
         <TextView
+            android:id="@+id/wizard_found_description"
             android:textSize="@dimen/wizard_text_size"
             android:gravity="center"
             android:layout_gravity="center_horizontal"
@@ -31,6 +33,21 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/wizard_margin_bottom"
             android:text="@string/wizard_connecting_description_text"/>
+        <ScrollView
+            android:id="@+id/wizard_zowi_list_scroll"
+            android:visibility="gone"
+            android:fillViewport="false"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="@dimen/wizard_margin_bottom">
+            <LinearLayout
+                android:id="@+id/wizard_zowi_list"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </ScrollView>
         <TextView
             android:id="@+id/wizard_found_mac_text"
             android:textSize="@dimen/wizard_text_size"
@@ -41,6 +58,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="@dimen/wizard_margin_bottom"/>
         <ImageView
+            android:id="@+id/wizard_found_image"
             android:layout_width="match_parent"
             android:layout_height="0dp"
             android:layout_weight="1"
@@ -48,6 +66,7 @@
             android:src="@drawable/zowi_found_image"
             android:scaleType="fitCenter"/>
         <LinearLayout
+            android:id="@+id/wizard_found_buttons"
             android:gravity="center"
             android:orientation="vertical"
             android:layout_width="match_parent"
