@@ -156,6 +156,8 @@
     <string name="status_connecting">Connecting...</string>
     <string name="status_disconnected">Disconnected</string>
     <string name="status_demo">Demo</string>
+    <string name="status_connect_action">Connect to Zowi</string>
+    <string name="status_disconnect_action">Disconnect from Zowi</string>
     <string name="status_altered">Modified</string>
     <string name="status_low_battery">Low battery!</string>
     <string name="status_installing_firmware">Reprogramming...</string>

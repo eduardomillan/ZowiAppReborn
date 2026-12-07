@@ -247,6 +247,15 @@ It is also wrapped by `ConnectToZowiInteractorImpl.disconnectFromZowi()`
 (`zowi-core/src/main/kotlin/com/bq/zowi/usecases/ConnectToZowiInteractorImpl.kt:72`),
 which waits 1 s after closing the socket.
 
+> **Manual disconnect / connect.** While the robot is connected (also with low battery or
+> modified program, but not while reprogramming) the status bar shows a *disconnect* button
+> (`notification_bar_action_disconnect`, the log-in icon rotated 180°) that calls
+> `InteractiveBasePresenter.disconnectZowi()`: it sets the in-memory flag
+> `SessionController.isManuallyDisconnected()` and closes the socket. While the flag is set,
+> `manageConnection()` (run on every `onResume`) does **not** reconnect. The *connect*
+> button calls `connectZowi()`, which clears the flag. The flag is not persisted, so a
+> restart connects again; forgetting the Zowi also clears it.
+
 > **No automatic reconnection.** The connection-status listener in
 > `InteractiveBasePresenterImpl` (`InteractiveBasePresenterImpl.java:154`) only updates the
 > UI (shows "demo mode" or "disconnected"); it does **not** re-attempt a connection. A new

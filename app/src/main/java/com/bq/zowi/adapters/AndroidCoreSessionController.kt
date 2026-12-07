@@ -14,6 +14,15 @@ class AndroidCoreSessionController(
         private const val KEY_WIZARD_DISMISSED = "wizardDismissed"
     }
 
+    @Volatile
+    private var manuallyDisconnected = false
+
+    override fun isManuallyDisconnected(): Boolean = manuallyDisconnected
+
+    override fun setManuallyDisconnected(disconnected: Boolean) {
+        manuallyDisconnected = disconnected
+    }
+
     override fun loadActiveZowiDeviceAddress(): String? {
         return store.getString(KEY_ACTIVE_ADDRESS, null)
     }
@@ -34,6 +43,7 @@ class AndroidCoreSessionController(
     }
 
     override fun resetActiveZowi() {
+        manuallyDisconnected = false
         store.remove(KEY_ACTIVE_ADDRESS)
         store.remove(KEY_ACTIVE_NAME)
         store.commit()

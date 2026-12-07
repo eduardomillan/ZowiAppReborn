@@ -39,13 +39,24 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
         </LinearLayout>
-        <RelativeLayout
+        <LinearLayout
             android:layout_gravity="center_vertical"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginRight="@dimen/status_bar_action_button_margin_right">
             <Button
+                android:id="@+id/notification_bar_action_disconnect"
+                android:background="@drawable/log_in_icon"
+                android:rotation="180"
+                android:contentDescription="@string/status_disconnect_action"
+                android:visibility="gone"
+                android:layout_width="@dimen/status_bar_action_button_size"
+                android:layout_height="@dimen/status_bar_action_button_size"/>
+            <Button
                 android:id="@+id/notification_bar_action_connect"
+                android:contentDescription="@string/status_connect_action"
                 android:background="@drawable/search_icon"
                 android:visibility="gone"
                 android:layout_width="@dimen/status_bar_action_button_size"
@@ -68,7 +79,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:indeterminate="true"/>
-        </RelativeLayout>
+        </LinearLayout>
     </LinearLayout>
     <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogAchievement
         android:id="@+id/minigame_achievement_layout"

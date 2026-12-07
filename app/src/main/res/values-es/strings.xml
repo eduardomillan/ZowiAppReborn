@@ -387,6 +387,8 @@
     <string name="status_connected">Conectado</string>
     <string name="status_connecting">Conectando...</string>
     <string name="status_demo">Modo Demo</string>
+    <string name="status_connect_action">Conectar con Zowi</string>
+    <string name="status_disconnect_action">Desconectar de Zowi</string>
     <string name="status_disconnected">Desconectado</string>
     <string name="status_installing_firmware">Reprogramando...</string>
     <string name="status_low_battery">¡Poca batería!</string>

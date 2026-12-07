@@ -46,6 +46,7 @@ public abstract class InteractiveBaseActivity<T extends InteractiveBasePresenter
     protected TextView restoreFirmwareDialogDescription;
     protected TextView restoreFirmwareDialogTitle;
     private Button zowiConnectButton;
+    private Button zowiDisconnectButton;
     protected View[] zowiDependantViews;
     private Button zowiFactoryResetButton;
     private Button zowiLaunchWizardButton;
@@ -81,6 +82,7 @@ public abstract class InteractiveBaseActivity<T extends InteractiveBasePresenter
         this.zowiStatusTextView = (TextView) findResolvedView("notification_bar_zowi_status_textview", R.id.notification_bar_zowi_status_textview);
         this.zowiStatusImageView = (ImageView) findResolvedView("notification_bar_imageview", R.id.notification_bar_imageview);
         this.zowiConnectButton = (Button) findResolvedView("notification_bar_action_connect", R.id.notification_bar_action_connect);
+        this.zowiDisconnectButton = (Button) findResolvedView("notification_bar_action_disconnect", R.id.notification_bar_action_disconnect);
         this.zowiFactoryResetButton = (Button) findResolvedView("notification_bar_action_factory_reset", R.id.notification_bar_action_factory_reset);
         this.zowiLaunchWizardButton = (Button) findResolvedView("notification_bar_action_launch_wizard", R.id.notification_bar_action_launch_wizard);
         this.connectingProgressBar = (ProgressBar) findResolvedView("notification_bar_connecting_progressbar", R.id.notification_bar_connecting_progressbar);
@@ -168,7 +170,15 @@ public abstract class InteractiveBaseActivity<T extends InteractiveBasePresenter
                     InteractiveBaseActivity.this.isDemoMode = false;
                     InteractiveBaseActivity.this.isAltered = false;
                     InteractiveBaseActivity.this.updateStatusBar();
-                    ((InteractiveBasePresenter) InteractiveBaseActivity.this.getPresenter()).manageConnection();
+                    ((InteractiveBasePresenter) InteractiveBaseActivity.this.getPresenter()).connectZowi();
+                }
+            });
+        }
+        if (this.zowiDisconnectButton != null) {
+            this.zowiDisconnectButton.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    ((InteractiveBasePresenter) InteractiveBaseActivity.this.getPresenter()).disconnectZowi();
                 }
             });
         }
@@ -477,6 +487,16 @@ public abstract class InteractiveBaseActivity<T extends InteractiveBasePresenter
     }
 
     protected void updateStatusBar() {
+        updateStatusBarState();
+        if (this.zowiDisconnectButton != null) {
+            // Desconectar solo tiene sentido con el robot conectado y sin reprogramarlo.
+            boolean canDisconnect = !this.isDemoMode && !this.isInstallingFw
+                    && (this.isConnected || this.isLowBattery || this.isAltered);
+            this.zowiDisconnectButton.setVisibility(canDisconnect ? 0 : 8);
+        }
+    }
+
+    private void updateStatusBarState() {
         if (this.isDemoMode) {
             this.zowiStatusImageView.setImageDrawable(ResourceResolver.getDrawableByResourceId("zowi_demo_icon", this));
             this.zowiStatusTextView.setText(resolveDisplayText("status_demo", R.string.status_demo, "Demo"));

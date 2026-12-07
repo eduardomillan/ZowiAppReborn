@@ -20,6 +20,7 @@ First release that runs on current Android (tested on Android 14 and 16, with a 
 - Forgetting the Zowi (in Android Bluetooth settings or in the app Settings) returns to the Welcome screen ("Empezar").
 - Screen title (`Zowi App - 2.0.0 - Home`) shown on screen and in the recents list, like ZowiDesktop.
 - Help windows, including the letter to parents, appear above everything, have a close button and close when tapping outside.
+- Connect/disconnect button in the status bar. After disconnecting by hand the app does not reconnect on its own until you press connect.
 - Core logs in logcat (tag `Zowi`) in debug builds.
 
 ### Changed

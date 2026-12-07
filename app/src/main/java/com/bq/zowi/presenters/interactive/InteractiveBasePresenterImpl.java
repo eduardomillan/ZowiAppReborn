@@ -46,9 +46,30 @@ public abstract class InteractiveBasePresenterImpl<V extends InteractiveBaseView
 
     @Override
     public void manageConnection() {
+        if (this.sessionController.isManuallyDisconnected()) {
+            return;
+        }
         if (!this.connectionController.isSendingHexToZowi() && !this.connectionController.isConnected()) {
             connectToZowi();
         }
+    }
+
+    @Override
+    public void connectZowi() {
+        this.sessionController.setManuallyDisconnected(false);
+        manageConnection();
+    }
+
+    @Override
+    public void disconnectZowi() {
+        if (this.connectionController.isSendingHexToZowi()) {
+            return;
+        }
+        this.sessionController.setManuallyDisconnected(true);
+        // Cerrar el socket fuera del hilo principal; el estado "desconectado" llega por el listener.
+        this.disposables.add(io.reactivex.Completable.fromAction(this.connectionController::stopConnection)
+            .subscribeOn(Schedulers.io()).observeOn(this.uiScheduler)
+            .subscribe(() -> { }, error -> Grove.d(error, "Error disconnecting from Zowi", new Object[0])));
     }
 
     @Override
