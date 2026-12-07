@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aro de la bandera: la elegida con relleno y aro de acento; las demás, aro tenue (como ZowiDesktop) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/splash_hover"/>
+            <stroke android:width="3dp" android:color="@color/splash_accent"/>
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <shape android:shape="oval">
+            <solid android:color="@color/splash_hover"/>
+            <stroke android:width="1dp" android:color="@color/splash_primary"/>
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="oval">
+            <solid android:color="@android:color/transparent"/>
+            <stroke android:width="1dp" android:color="#802d5a2d"/>
+        </shape>
+    </item>
+</selector>

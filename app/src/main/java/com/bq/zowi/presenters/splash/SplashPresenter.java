@@ -8,4 +8,7 @@ import com.bq.zowi.wireframes.splash.SplashWireframe;
 public interface SplashPresenter extends BasePresenter<SplashView, SplashWireframe> {
     void initialize();
     void onContinueClicked();
+
+    /** Nombre del Zowi registrado, o null si no hay ninguno (la splash muestra entonces "ZOWI"). */
+    String getRegisteredRobotName();
 }

@@ -260,4 +260,10 @@
     <dimen name="timeline_empty_title_text_size">20dp</dimen>
     <dimen name="welcome_animation_size">180dp</dimen>
     <dimen name="zowi_says_progress_margin_vertical">5dp</dimen>
+    <!-- Banderas redondas de la splash (splash_flag_size de ZowiDesktop: 60 sobre 600) -->
+    <dimen name="splash_flag_size">48dp</dimen>
+    <dimen name="splash_flag_slot">58dp</dimen>
+    <dimen name="splash_flag_gap">4dp</dimen>
+    <dimen name="splash_flag_icon_width">35dp</dimen>
+    <dimen name="splash_flag_icon_height">23dp</dimen>
 </resources>
