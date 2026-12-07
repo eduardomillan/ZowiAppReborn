@@ -461,4 +461,6 @@
     <string name="project_paint_question_3_answer_3">Рисува нули и единици през цялото време.</string>
     <string name="timeline_move_left">Премести наляво</string>
     <string name="timeline_move_right">Премести надясно</string>
+    <string name="pager_previous_page">Предишна страница</string>
+    <string name="pager_next_page">Следваща страница</string>
 </resources>

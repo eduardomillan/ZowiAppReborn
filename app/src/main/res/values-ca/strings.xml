@@ -461,4 +461,6 @@
     <string name="project_paint_question_3_answer_3">Dibuixa zeros i uns tot el temps.</string>
     <string name="timeline_move_left">Mou a l\'esquerra</string>
     <string name="timeline_move_right">Mou a la dreta</string>
+    <string name="pager_previous_page">Pàgina anterior</string>
+    <string name="pager_next_page">Pàgina següent</string>
 </resources>

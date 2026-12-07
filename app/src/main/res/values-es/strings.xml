@@ -484,4 +484,6 @@
     <string name="decline">Rechazar</string>
     <string name="timeline_move_left">Mover a la izquierda</string>
     <string name="timeline_move_right">Mover a la derecha</string>
+    <string name="pager_previous_page">Página anterior</string>
+    <string name="pager_next_page">Página siguiente</string>
 </resources>

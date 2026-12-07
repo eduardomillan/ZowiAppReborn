@@ -11,6 +11,7 @@ import android.widget.Button;
 import com.bq.zowi.R;
 import com.bq.zowi.components.recyclerview.RecyclerAdapter;
 import com.bq.zowi.components.recyclerview.WrapContentLinearLayoutManager;
+import com.bq.zowi.components.TvPagerNavigation;
 import com.bq.zowi.injector.AndroidDependencyInjector;
 import com.bq.zowi.models.viewmodels.AchievementViewModel;
 import com.bq.zowi.presenters.interactive.achievements.AchievementsPresenter;
@@ -42,6 +43,8 @@ public class AchievementsViewActivity extends InteractiveBaseActivity<Achievemen
         this.viewpager.setPageMargin(-margin);
         this.viewpager.setOffscreenPageLimit(this.viewpager.getChildCount());
         this.viewpager.setAdapter(new AchievementsPagerAdapter());
+        // Smart TV: flechas para cambiar de categoría de logros sin arrastrar.
+        TvPagerNavigation.attach(this.viewpager);
         this.movementsRecyclerView = (RecyclerView) findViewById(R.id.activity_achievements_movements_list);
         WrapContentLinearLayoutManager movementsContentLinearLayoutManager = new WrapContentLinearLayoutManager(this);
         this.movementsRecyclerView.setLayoutManager(movementsContentLinearLayoutManager);

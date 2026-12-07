@@ -439,4 +439,6 @@
     <string name="projects_quiz_blocked">Quiz blocked. Try again in %1$s.</string>
     <string name="timeline_move_left">Move left</string>
     <string name="timeline_move_right">Move right</string>
+    <string name="pager_previous_page">Previous page</string>
+    <string name="pager_next_page">Next page</string>
 </resources>

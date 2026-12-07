@@ -8,4 +8,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"/>
+    <!-- Anillo de foco (solo se ve con el mando a distancia en Smart TV) -->
+    <View
+        android:id="@+id/command_tile_view_focus_ring"
+        android:visibility="gone"
+        android:background="@drawable/tv_focus_ring"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 </com.bq.zowi.components.SquareRelativeLayout>

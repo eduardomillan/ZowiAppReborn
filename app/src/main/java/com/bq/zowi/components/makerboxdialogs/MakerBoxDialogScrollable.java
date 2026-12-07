@@ -13,7 +13,9 @@ import android.view.ViewPropertyAnimator;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.RelativeLayout;
+import java.util.ArrayList;
 import com.bq.zowi.R;
+import com.bq.zowi.utils.DeviceUtils;
 
 /* JADX INFO: loaded from: classes.dex */
 public class MakerBoxDialogScrollable extends RelativeLayout {
@@ -61,6 +63,7 @@ public class MakerBoxDialogScrollable extends RelativeLayout {
                 animate().alpha(1.0f).setDuration(400L).setStartDelay(100L);
                 this.container.animate().translationY(0.0f).setStartDelay(400L).setDuration(250L).setInterpolator(new DecelerateInterpolator());
                 this.closeButton.animate().translationY(0.0f).setStartDelay(400L).setDuration(250L).setInterpolator(new DecelerateInterpolator());
+                focusFirstOptionOnTelevision();
                 break;
             default:
                 this.container.animate().setStartDelay(0L).translationY(-SCREEN_HEIGHT_PIXELS).setDuration(200L);
@@ -93,6 +96,74 @@ public class MakerBoxDialogScrollable extends RelativeLayout {
         }
     }
 
+    /**
+     * Smart TV: al abrir el diálogo el foco de la cruceta pasa a su primera opción (o al botón de
+     * cerrar si no hay ninguna), para no tener que tocar y para que no se quede en lo de detrás.
+     */
+    private void focusFirstOptionOnTelevision() {
+        if (!DeviceUtils.isTelevision(getContext())) {
+            return;
+        }
+        scheduleFocusAttempt(750L, 8);
+    }
+
+    /** La rejilla se rellena después de abrir el diálogo, así que se reintenta hasta que haya opciones. */
+    private void scheduleFocusAttempt(long delay, final int attemptsLeft) {
+        postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                if (getVisibility() != View.VISIBLE) {
+                    return;
+                }
+                View option = findFirstOption(MakerBoxDialogScrollable.this);
+                if (option != null && option.requestFocusFromTouch()) {
+                    return;
+                }
+                if (attemptsLeft > 0) {
+                    scheduleFocusAttempt(300L, attemptsLeft - 1);
+                } else if (MakerBoxDialogScrollable.this.closeButton != null) {
+                    MakerBoxDialogScrollable.this.closeButton.requestFocusFromTouch();
+                }
+            }
+        }, delay);
+    }
+
+    private View findFirstOption(View root) {
+        if (root instanceof com.bq.zowi.components.timeline.CommandTileView) {
+            return root;
+        }
+        if (root instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) root;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = findFirstOption(group.getChildAt(i));
+                if (found != null) {
+                    return found;
+                }
+            }
+        }
+        return null;
+    }
+
+    /** Smart TV: con el diálogo abierto, la cruceta no puede sacar el foco hacia lo que hay detrás. */
+    @Override
+    public View focusSearch(View focused, int direction) {
+        View result = super.focusSearch(focused, direction);
+        if (getVisibility() == View.VISIBLE && DeviceUtils.isTelevision(getContext())
+                && focused != null && result != null && !isInsideDialog(result)) {
+            return focused;
+        }
+        return result;
+    }
+
+    private boolean isInsideDialog(View view) {
+        for (android.view.ViewParent parent = view.getParent(); parent != null; parent = parent.getParent()) {
+            if (parent == this) {
+                return true;
+            }
+        }
+        return view == this;
+    }
+
     private void init(Context context, AttributeSet attrs, int defStyle) {
         // Por encima de botones y barras con elevación.
         androidx.core.view.ViewCompat.setElevation(this, 100f * context.getResources().getDisplayMetrics().density);
@@ -103,6 +174,10 @@ public class MakerBoxDialogScrollable extends RelativeLayout {
                 LayoutInflater.from(context).inflate(resolveLayoutId("component_makerbox_scrollable", R.layout.component_makerbox_scrollable), this);
                 this.container = (MakerBox) findViewById(resolveViewId("makerbox_dialog_container", R.id.makerbox_dialog_container));
                 this.closeButton = (Button) findViewById(resolveViewId("makerbox_dialog_close_button", R.id.makerbox_dialog_close_button));
+                if (DeviceUtils.isTelevision(context) && this.container != null) {
+                    // El layout bloquea el foco de lo que hay dentro; en Smart TV la cruceta tiene que poder entrar.
+                    this.container.setDescendantFocusability(ViewGroup.FOCUS_AFTER_DESCENDANTS);
+                }
                 addListeners();
             }
             invalidateView();

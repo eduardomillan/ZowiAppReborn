@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import com.bq.zowi.R;
+import com.bq.zowi.components.TvPagerNavigation;
 import com.bq.zowi.components.home.ZowiAppView;
 import com.bq.zowi.injector.AndroidDependencyInjector;
 import com.bq.zowi.presenters.interactive.home.HomePresenter;
@@ -27,6 +28,8 @@ public class HomeViewActivity extends InteractiveBaseActivity<HomePresenter> imp
             viewpager.setAdapter(new HomePagerAdapter());
             int margin = (int) (ResourceResolver.getDimensionByResourceId("sections_pager_horizontal_margin", this) * 2.0f);
             viewpager.setPageMargin(-margin);
+            // Smart TV: flechas para pasar de Juega a Proyectos sin arrastrar.
+            TvPagerNavigation.attach(viewpager);
         }
         Button settingsButton = (Button) findResolvedView("activity_home_settings_button", R.id.activity_home_settings_button);
         if (settingsButton != null) {
