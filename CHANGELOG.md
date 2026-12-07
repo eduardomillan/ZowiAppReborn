@@ -11,6 +11,7 @@ First release that runs on current Android (tested on Android 14 and 16, with a 
 - Android 13+: Bluetooth is turned on through the system dialog; no crashes when a permission is missing.
 - "Forget Zowi" now works even if the robot is off.
 - A factory Zowi was reported as "Modified": the app asked for its program with the wrong protocol letters. It now follows the original protocol.
+- Opening any project in "Descubre" closed the app (its JSON keys did not match the model). Projects without firmware no longer show the reprogram page.
 - Layouts: images no longer push buttons off screen; the "letter to parents" link is readable.
 
 ### Added
@@ -19,7 +20,10 @@ First release that runs on current Android (tested on Android 14 and 16, with a 
 - Several Zowis nearby: a list with name and MAC to choose from. The MAC is also shown while pairing.
 - Forgetting the Zowi (in Android Bluetooth settings or in the app Settings) returns to the Welcome screen ("Empezar").
 - Screen title (`Zowi App - 2.0.0 - Home`) shown on screen and in the recents list, like ZowiDesktop.
-- Help windows, including the letter to parents, appear above everything, have a close button and close when tapping outside.
+- Help windows, including the letter to parents, appear above everything (also above the achievement window), have a close button and close when tapping outside. Achievement windows appear above the rest.
+- New splash screen like ZowiDesktop's: Zowi picture with a click animation, Continue / Exit, and a language selector with flags (changes the app language). The classic one is kept in `docs/backup/splash_classic`.
+- New project "La boca" (the mouth, from ZowiDesktop) in five languages, with its quiz. Passing it unlocks the Mouths Editor. The Discover projects follow the same order as ZowiDesktop.
+- Wizard texts are as large as in the rest of the app.
 - Connect/disconnect button in the status bar. After disconnecting by hand the app does not reconnect on its own until you press connect.
 - Core logs in logcat (tag `Zowi`) in debug builds.
 
