@@ -112,7 +112,7 @@ graph TB
 
 | Module | `build.gradle` type | Namespace / mainClass | Role |
 |---|---|---|---|
-| **app** | `com.android.application` | `com.bq.zowi` (appId `com.bq.zowi`) | Android UI + MVP + Android adapters. `minSdk 21`, `targetSdk 34`, `compileSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`, AndroidX, Material, Gson, Retrofit 1.9, Bugsnag, RxJava 1 & 2. |
+| **app** | `com.android.application` | `com.bq.zowi` (appId `edu.millanet.zowi`) | Android UI + MVP + Android adapters. `minSdk 21`, `targetSdk 34`, `compileSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`, AndroidX, Material, Gson, Retrofit 1.9, Bugsnag, RxJava 1 & 2. |
 | **zowi-core** | `java-library` + `kotlin.jvm` | `com.bq.zowi` (Kotlin) | Platform-agnostic domain: `api/` interfaces, `usecases/`, `models/`. Depends on RxJava2, Gson. Has JUnit + Mockito unit tests. Contains an (empty) `protocol/` placeholder package. |
 | **zowi-cli** | `application` + `kotlin.jvm` | `com.bq.zowi.cli.ZowiCliKt` | Standalone JVM CLI to drive the robot over serial/BT without Android. Depends on `:zowi-core`, `jSerialComm`, Gson, RxJava2. |
 

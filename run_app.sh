@@ -3,7 +3,7 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-APP_ID="${APP_ID:-com.bq.zowi}"
+APP_ID="${APP_ID:-edu.millanet.zowi}"
 GRADLEW_BIN="${ROOT_DIR}/gradlew"
 GRADLE_TASK="${RUN_APP_GRADLE_TASK:-:app:installDebug}"
 DEFAULT_ACTIVITY="${APP_ID}/com.bq.zowi.views.splash.SplashViewActivity"

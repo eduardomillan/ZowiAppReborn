@@ -28,7 +28,7 @@ proyecto y en Play Console, y lo que hoy le falta a este repositorio para poder 
 
 | Aspecto | Hoy | Para Google Play |
 |---|---|---|
-| Identificador (`applicationId`) | `com.bq.zowi` | Hay que cambiarlo: ver [sección 2](#2-antes-de-empezar-decisiones-que-no-se-pueden-deshacer) |
+| Identificador (`applicationId`) | `edu.millanet.zowi` | Ya es propio (antes `com.bq.zowi`); ver [sección 2](#2-antes-de-empezar-decisiones-que-no-se-pueden-deshacer) |
 | `versionCode` / `versionName` | 587 / 1.9.x | Vale; el `versionCode` solo puede subir |
 | `minSdkVersion` | 21 | Vale |
 | `targetSdkVersion` | 34 | Google exige un nivel reciente a las apps nuevas (35 desde el 31 de agosto de 2025; puede haber subido). Hay que subirlo y probar |
@@ -45,8 +45,7 @@ proyecto y en Play Console, y lo que hoy le falta a este repositorio para poder 
 
 **El identificador de la app.** El identificador `com.bq.zowi` es el de la app original de BQ. Este
 proyecto es un fork mantenido por otra persona, así que **no puede publicarse con ese identificador**:
-pertenece a otra cuenta de desarrollador y Play no permite repetirlo. Elige uno propio, por ejemplo
-`io.github.eduardomillan.zowi`. Una vez publicada la app, el identificador no se puede cambiar nunca.
+pertenece a otra cuenta de desarrollador y Play no permite repetirlo. **Ya está cambiado a `edu.millanet.zowi`** (2026-12-08). Una vez publicada la app, el identificador no se puede cambiar nunca.
 
 Cambiarlo toca:
 
@@ -336,7 +335,7 @@ Resumen de la publicación**, y el correo de contacto recibe el aviso.
 
 ## 14. Lista de comprobación
 
-- [ ] Identificador propio elegido (no `com.bq.zowi`).
+- [X] Identificador propio elegido: `edu.millanet.zowi`.
 - [ ] Titulares localizados y permiso o cesión por escrito, o código y recursos reescritos (sección 3).
 - [ ] Nombre y marcas de terceros retirados; aviso de «no afiliado».
 - [ ] Bugsnag con la clave original quitado o sustituido.

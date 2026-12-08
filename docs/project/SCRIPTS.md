@@ -60,7 +60,7 @@ Variables de entorno (opcionales):
 
 | Variable | Por defecto | Efecto |
 |---|---|---|
-| `APP_ID` | `com.bq.zowi` | Identificador de la app a lanzar |
+| `APP_ID` | `edu.millanet.zowi` | Identificador de la app a lanzar |
 | `RUN_APP_GRADLE_TASK` | `:app:installDebug` | Tarea de Gradle que compila e instala |
 
 ## `scripts/release.sh`

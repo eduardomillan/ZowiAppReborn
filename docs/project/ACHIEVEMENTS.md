@@ -332,7 +332,7 @@ Location: [com/bq/zowi/wireframes/achievements/AchievementsWireframeImpl.java](a
 ### View saved achievements
 
 ```bash
-adb shell "dumpsys backup com.bq.zowi" | grep achievementsList
+adb shell "dumpsys backup edu.millanet.zowi" | grep achievementsList
 ```
 
 Or use Android Studio's Device File Explorer to inspect SharedPreferences.
@@ -344,7 +344,7 @@ Open the SharedPreferences database and delete the `achievementsList` key, or ca
 ### Check achievement version
 
 ```bash
-adb shell "dumpsys backup com.bq.zowi" | grep achievementsListVersion
+adb shell "dumpsys backup edu.millanet.zowi" | grep achievementsListVersion
 ```
 
 ---

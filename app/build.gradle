@@ -16,7 +16,7 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.bq.zowi'
+        applicationId 'edu.millanet.zowi'
         minSdkVersion 21
         targetSdkVersion 34
         versionCode 587

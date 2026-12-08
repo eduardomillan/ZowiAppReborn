@@ -27,3 +27,7 @@ All project documentation lives under [`docs/project/`](docs/project/).
 - [PLAY_STORE_HOWTO.md](docs/project/PLAY_STORE_HOWTO.md) — How to publish the app on Google Play: account, signing, AAB, declarations, copyright risks of the decompiled code.
 
 Build/validation guidance also in [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
+
+## License
+
+GNU General Public License v3.0 — see [LICENSE](LICENSE) (the same license as ZowiDesktop). The original BQ code and assets this project descends from are covered in the copyright section of [PLAY_STORE_HOWTO.md](docs/project/PLAY_STORE_HOWTO.md).
