@@ -3,6 +3,7 @@
 #include <jni.h>
 #include <android/log.h>
 
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -34,6 +35,76 @@ std::string zowiWireToStd(JNIEnv *e, jstring s) {
     for (jsize i = 0; i < n; ++i) out.push_back(chars[i] <= 0xFF ? static_cast<char>(chars[i]) : '?');
     e->ReleaseStringChars(s, chars);
     return out;
+}
+
+void zowiLogError(const char *where, const char *what) {
+    __android_log_print(ANDROID_LOG_ERROR, "ZowiJni", "Excepción de C++ en %s: %s", where, what);
+}
+
+jstring zowiUtf8ToJava(JNIEnv *e, const std::string &s) {
+    std::vector<jchar> out;
+    out.reserve(s.size());
+    const auto *p = reinterpret_cast<const unsigned char *>(s.data());
+    const size_t n = s.size();
+    size_t i = 0;
+    while (i < n) {
+        unsigned char c = p[i];
+        uint32_t cp;
+        size_t len;
+        if (c < 0x80) { cp = c; len = 1; }
+        else if ((c >> 5) == 0x6) { cp = c & 0x1F; len = 2; }
+        else if ((c >> 4) == 0xE) { cp = c & 0x0F; len = 3; }
+        else if ((c >> 3) == 0x1E) { cp = c & 0x07; len = 4; }
+        else { out.push_back(0xFFFD); ++i; continue; }
+        if (i + len > n) { out.push_back(0xFFFD); break; }
+        bool ok = true;
+        for (size_t k = 1; k < len; ++k) {
+            if ((p[i + k] >> 6) != 0x2) { ok = false; break; }
+            cp = (cp << 6) | (p[i + k] & 0x3F);
+        }
+        const bool overlong = (len == 2 && cp < 0x80) || (len == 3 && cp < 0x800) || (len == 4 && cp < 0x10000);
+        if (!ok || overlong || cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) {
+            out.push_back(0xFFFD); ++i; continue;
+        }
+        if (cp >= 0x10000) {
+            cp -= 0x10000;
+            out.push_back(static_cast<jchar>(0xD800 + (cp >> 10)));
+            out.push_back(static_cast<jchar>(0xDC00 + (cp & 0x3FF)));
+        } else {
+            out.push_back(static_cast<jchar>(cp));
+        }
+        i += len;
+    }
+    return e->NewString(out.data(), static_cast<jsize>(out.size()));
+}
+
+std::string zowiJavaToUtf8(JNIEnv *e, jstring s) {
+    if (!s) return {};
+    const jsize n = e->GetStringLength(s);
+    const jchar *c = e->GetStringChars(s, nullptr);
+    std::string out;
+    out.reserve(static_cast<size_t>(n));
+    for (jsize i = 0; i < n; ++i) {
+        uint32_t cp = c[i];
+        if (cp >= 0xD800 && cp <= 0xDBFF && i + 1 < n && c[i + 1] >= 0xDC00 && c[i + 1] <= 0xDFFF) {
+            cp = 0x10000 + ((cp - 0xD800) << 10) + (c[i + 1] - 0xDC00);
+            ++i;
+        } else if (cp >= 0xD800 && cp <= 0xDFFF) {
+            cp = 0xFFFD;
+        }
+        if (cp < 0x80) out.push_back(static_cast<char>(cp));
+        else if (cp < 0x800) { out.push_back(static_cast<char>(0xC0 | (cp >> 6))); out.push_back(static_cast<char>(0x80 | (cp & 0x3F))); }
+        else if (cp < 0x10000) { out.push_back(static_cast<char>(0xE0 | (cp >> 12))); out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F))); out.push_back(static_cast<char>(0x80 | (cp & 0x3F))); }
+        else { out.push_back(static_cast<char>(0xF0 | (cp >> 18))); out.push_back(static_cast<char>(0x80 | ((cp >> 12) & 0x3F))); out.push_back(static_cast<char>(0x80 | ((cp >> 6) & 0x3F))); out.push_back(static_cast<char>(0x80 | (cp & 0x3F))); }
+    }
+    e->ReleaseStringChars(s, c);
+    return out;
+}
+
+// Prueba de las conversiones (la usa NativeCoreTest).
+extern "C" JNIEXPORT jstring JNICALL
+Java_edu_millanet_zowi_nativecore_NativeCore_utf8RoundTrip(JNIEnv *env, jobject, jstring s) {
+    return zowiUtf8ToJava(env, zowiJavaToUtf8(env, s));
 }
 
 jstring zowiWireToJava(JNIEnv *e, const std::string &s) {

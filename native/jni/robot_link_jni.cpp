@@ -18,6 +18,7 @@
 #include <zowi/robot_link.h>
 #include <zowi/scheduler.h>
 
+#include "jni_transport.h"
 #include "jni_util.h"
 
 namespace {
@@ -69,82 +70,9 @@ private:
     std::map<TimerId, Callback> timers_;
 };
 
-// BluetoothApi sobre un objeto Kotlin `Transport`. Los eventos (datos, conexión) NO vuelven por aquí:
-// quien posee el transporte los reenvía al enlace (NativeRobotLink.onData / onConnected...).
-class JniBluetooth : public zowi::BluetoothApi {
-public:
-    JniBluetooth(JNIEnv *e, jobject transport) : obj_(e, transport) {
-        jclass c = e->GetObjectClass(transport);
-        mInit_ = e->GetMethodID(c, "initialize", "()Z");
-        mAdapter_ = e->GetMethodID(c, "isAdapterAvailable", "()Z");
-        mStart_ = e->GetMethodID(c, "startDiscovery", "()V");
-        mStop_ = e->GetMethodID(c, "stopDiscovery", "()V");
-        mConnect_ = e->GetMethodID(c, "connect", "(Ljava/lang/String;)Z");
-        mDisconnect_ = e->GetMethodID(c, "disconnect", "()V");
-        mSend_ = e->GetMethodID(c, "send", "(Ljava/lang/String;)Z");
-        mIsConnected_ = e->GetMethodID(c, "isConnected", "()Z");
-        mLastError_ = e->GetMethodID(c, "lastError", "()Ljava/lang/String;");
-        mAuto_ = e->GetMethodID(c, "setAutoReconnect", "(ZI)V");
-        mUnpair_ = e->GetMethodID(c, "unpair", "(Ljava/lang/String;)V");
-        e->DeleteLocalRef(c);
-    }
-
-    bool init() override { return callBool(mInit_, "initialize"); }
-    bool isAdapterAvailable() const override { return callBool(mAdapter_, "isAdapterAvailable"); }
-    void startDiscovery() override { callVoid(mStart_, "startDiscovery"); }
-    void stopDiscovery() override { callVoid(mStop_, "stopDiscovery"); }
-    bool connect(const std::string &address) override { return callBoolStr(mConnect_, address, "connect"); }
-    void disconnect() override { callVoid(mDisconnect_, "disconnect"); }
-    bool send(const std::string &data) override { return callBoolStr(mSend_, data, "send"); }
-    bool isConnected() const override { return callBool(mIsConnected_, "isConnected"); }
-    std::string lastError() const override {
-        JNIEnv *e = zowiEnv();
-        auto s = static_cast<jstring>(e->CallObjectMethod(obj_.get(), mLastError_));
-        if (zowiCheckException(e, "lastError") || !s) return {};
-        std::string out = zowiWireToStd(e, s);
-        e->DeleteLocalRef(s);
-        return out;
-    }
-    void setAutoReconnect(bool enabled, int reconnectIntervalMs) override {
-        JNIEnv *e = zowiEnv();
-        e->CallVoidMethod(obj_.get(), mAuto_, static_cast<jboolean>(enabled), reconnectIntervalMs);
-        zowiCheckException(e, "setAutoReconnect");
-    }
-    void unpair(const std::string &address) override {
-        JNIEnv *e = zowiEnv();
-        jstring a = zowiWireToJava(e, address);
-        e->CallVoidMethod(obj_.get(), mUnpair_, a);
-        e->DeleteLocalRef(a);
-        zowiCheckException(e, "unpair");
-    }
-
-private:
-    bool callBool(jmethodID m, const char *what) const {
-        JNIEnv *e = zowiEnv();
-        const bool r = e->CallBooleanMethod(obj_.get(), m);
-        return zowiCheckException(e, what) ? false : r;
-    }
-    void callVoid(jmethodID m, const char *what) {
-        JNIEnv *e = zowiEnv();
-        e->CallVoidMethod(obj_.get(), m);
-        zowiCheckException(e, what);
-    }
-    bool callBoolStr(jmethodID m, const std::string &arg, const char *what) {
-        JNIEnv *e = zowiEnv();
-        jstring a = zowiWireToJava(e, arg);
-        const bool r = e->CallBooleanMethod(obj_.get(), m, a);
-        e->DeleteLocalRef(a);
-        return zowiCheckException(e, what) ? false : r;
-    }
-
-    GlobalRef obj_;
-    jmethodID mInit_, mAdapter_, mStart_, mStop_, mConnect_, mDisconnect_, mSend_, mIsConnected_,
-        mLastError_, mAuto_, mUnpair_;
-};
-
 struct LinkHandle {
     LinkHandle(JNIEnv *e, jobject timerHost, jobject transport, jobject listener, float lowBattery)
-        : scheduler(e, timerHost), backend(e, transport), link(scheduler, lowBattery), listener(e, listener) {
+        : scheduler(e, timerHost), backend(e, transport, nullptr), link(scheduler, lowBattery), listener(e, listener) {
         jclass c = e->GetObjectClass(listener);
         mName = e->GetMethodID(c, "onNameChanged", "()V");
         mAppId = e->GetMethodID(c, "onAppIdChanged", "()V");
@@ -175,7 +103,7 @@ struct LinkHandle {
     }
 
     JniScheduler scheduler;
-    JniBluetooth backend;
+    JniTransport backend;   // sin CoreLoop: los eventos los reenvía el dueño Kotlin
     zowi::RobotLink link;
     GlobalRef listener;
     jmethodID mName, mAppId, mBattery, mLow, mSoftAck, mFinalAck, mIdentity;

@@ -223,15 +223,27 @@ Objetivo: decidir una vez cómo se cruza la frontera, para no improvisarlo en ca
       Debe cubrir descubrimiento, conexión, envío, desconexión, reconexión automática y `unpair`.
 - [X] Puente de callbacks nativo → Kotlin hecho para `RobotLink` (referencias globales con RAII, excepciones de Java registradas y limpiadas). Los eventos del transporte hacia el núcleo (`onDataReceived`…) los reenvía quien posee el transporte; en Desktop los cablea el `RobotController`, ver hallazgo 1. Original: Puente de callbacks nativo → Kotlin (`onDeviceFound`, `onDataReceived`, `onConnectionChanged`,
       `onError`, `onScanFinished`) con gestión correcta de referencias JNI globales.
-- [~] Gestión de errores: las excepciones de Java no cruzan (se registran y se limpian); falta envolver las llamadas al núcleo en `try/catch` de C++. **Decisión:** los datos del cable (bytes del robot) viajan como Latin-1, un carácter por byte, para no alterarlos; los JSON de los almacenes irán en UTF-8. Original: Gestión de errores: ninguna excepción C++ cruza la frontera; se convierten en códigos o en
+- [X] Gestión de errores: las excepciones de Java no cruzan (se registran y se limpian) y cada punto de entrada al núcleo va envuelto en `ZOWI_GUARD` (`try/catch` de C++ que registra y devuelve un valor neutro). **Decisión:** los datos del cable (bytes del robot) viajan como Latin-1, un carácter por byte, para no alterarlos; los JSON de los almacenes irán en UTF-8. Original: Gestión de errores: ninguna excepción C++ cruza la frontera; se convierten en códigos o en
       excepciones Kotlin controladas. Los `std::string` se tratan como UTF-8 (cuidado con las
       cadenas modificadas de JNI).
-- [ ] Registrar el registro del núcleo (`app_logs`) en el fichero de log de la app.
+- [~] Registrar el registro del núcleo en el fichero de log de la app: el controlador ya entrega sus líneas por `ConnectionEvents.onLog`; falta escribirlas en el fichero de log de la app (cuando la app use `NativeConnection`).
 - [X] Patrón documentado en el encabezado de `native/jni/robot_link_jni.cpp` y en `NativeRobotLink.kt`.
+- [X] **Bucle nativo (`CoreLoop`, 2026-12-08).** Para `ConnectionController` el `Scheduler` y la cola de
+      `post()` son nativos y el `Handler` de `CoreThread` solo los despierta. Motivo: durante la subida del
+      firmware el núcleo bloquea su hilo y llama a `pumpEvents()`, que debe seguir procesando los bytes del
+      robot; un `Looper` de Android no se puede vaciar desde dentro. `NativeRobotLink` sigue con el
+      temporizador por `Handler` (es el ejemplo de F1.2; lo sustituye `NativeConnection` y se retira en F1.7).
+- [X] **Eventos del transporte hacia el núcleo** (`Transport.emit*`, desde cualquier hilo) por un «peer» con
+      cerrojo: si el backend ya se destruyó, el evento se descarta sin tocar memoria liberada.
+- [X] **Textos:** los bytes del cable (`sendData`, `onDataReceived`, nombre y programa del robot) en Latin-1;
+      el resto (direcciones, registro, JSON, registros) en UTF-8 de verdad, con conversión propia (no
+      `NewStringUTF`, que espera UTF-8 modificado). Probado con acentos, griego, cirílico, emoji y
+      sustitutos sueltos.
 
 **Criterio de salida:** un módulo de ejemplo con estado y temporizadores (propuesta: `robot_link`)
 funciona de extremo a extremo con el robot real, sin fugas de referencias ni bloqueos tras 50
-conexiones y desconexiones seguidas.
+conexiones y desconexiones seguidas. *Estado: cumplido con transporte simulado (`NativeRobotLinkTest`,
+`NativeConnectionTest`: 50 ciclos desde otro hilo, sin avisos de JNI en el logcat); falta el robot real.*
 
 ### F1.3 Módulos puros
 
@@ -290,13 +302,13 @@ Lo más delicado: depende del hardware y del estado.
 | Módulo | Estado | Notas |
 |---|---|---|
 | `robot_link` | pendiente | Sondeo de identidad, nombre, batería |
-| `connection_controller` | **núcleo listo** (Desktop `dd7150c`), sin puente JNI | Une `RobotLink`, `TransportManager`, `UsbProbe` y `FirmwareRestore`: es el cableado que hallazgo 1 echaba en falta. Docs: `native/ZowiDesktop/docs/project/CONNECTION_CONTROLLER.md` |
+| `connection_controller` | **puente JNI hecho**, sin robot real | Une `RobotLink`, `TransportManager`, `UsbProbe` y `FirmwareRestore`: es el cableado que hallazgo 1 echaba en falta. Docs: `native/ZowiDesktop/docs/project/CONNECTION_CONTROLLER.md` |
 | `connection_rules` | pendiente | Situaciones: demo, sin registrar, conectando, conectado, desconectado |
 | `transport_manager` | pendiente | Solo Bluetooth al principio |
 | `usb_probe` | pendiente | USB OTG (D12): hace falta un controlador de puerto serie USB para Android y una `BluetoothApi`-equivalente para el transporte USB |
 | `timeline_player` | pendiente | Reproducción pautada por los acuses del robot |
 
-- [ ] Puente JNI de `ConnectionController` (`ConnectionController`, `ConnectionPlatform`, `RegistrationStore`, `ConnectionListener`). Notas de Desktop: entregar los callbacks del backend con `ConnectionPlatform::post()` en el hilo del `Scheduler` (aquí, el `Handler` de `CoreThread`); `SessionRegistrationStore` acepta un `configDir` (el directorio de datos de la app); `zowi_core` ahora enlaza con `zowi_firmware` (ya compila bien con nuestro CMake).
+- [X] Puente JNI de `ConnectionController` (2026-12-08): `NativeConnection` (fachada), `ConnectionPlatformHost` / `AndroidConnectionPlatform` (Bluetooth SPP; sin USB todavía), `ConnectionEvents` (los 29 avisos) y el registro con `SessionRegistrationStore` en la carpeta de datos de la app. 7 tests instrumentados con plataforma simulada (situación, conexión e identidad, registro en la sesión, tiempo de espera a Demo, búsqueda, 50 ciclos, cierre). **Sin probar:** la restauración del firmware (`pumpEvents` con el hilo bloqueado) y todo con robot real. Era: Notas de Desktop: entregar los callbacks del backend con `ConnectionPlatform::post()` en el hilo del `Scheduler` (aquí, el `Handler` de `CoreThread`); `SessionRegistrationStore` acepta un `configDir` (el directorio de datos de la app); `zowi_core` ahora enlaza con `zowi_firmware` (ya compila bien con nuestro CMake).
 - [ ] Mapear las situaciones de Desktop a los estados que hoy maneja la app y listar qué cambia de
       comportamiento (por ejemplo, el tiempo de espera de conexión).
 - [ ] Probar con el robot real: registro, conexión, pérdida de enlace, reconexión, batería baja,
@@ -496,6 +508,9 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
    renombran antes?
 3. **Logo de la splash:** el icono y el banner ya son el logo E; la splash conserva el Zowi entero animado (`hello_image`). ¿Se quiere sustituir?
 4. **CI en cada cambio:** el flujo es manual; ¿se quiere que corra también en los pull requests?
+5. **Para ZowiDesktop:** `ConnectionController::stateJson()` usa `json::dump()` estricto, que lanza si un
+   nombre trae bytes que no son UTF-8 (el nombre llega del robot tal cual). En Android el puente lo captura
+   y devuelve `{}`; en Desktop convendría `dump(-1, ' ', false, error_handler_t::replace)`. ¿Se arregla allí?
 
 ## Registro de cambios del plan
 
@@ -506,3 +521,4 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
 | 2026-12-08 | Decisiones D15 a D18 (`minSdk` 23, submódulo, CI doble, paquetes `edu.millanet.zowi`); F1.1 casi cerrada: núcleo C++ compilado con NDK 29 y 26/26 tests en la tableta, prueba de concepto JNI |
 | 2026-12-08 | Auditoría de la tabla de módulos (27 módulos, no 26; `app_logs`, `diagnostics`, `key_map`, `movement_sequencer` añadidos; logros 17 frente a 28; STK500 de BQ sin uso); F1.2: `CoreThread`, `NativeRobotLink` y `SppTransport`, con 6 tests en la tableta |
 | 2026-12-08 | Submódulo subido a `dd7150c` (Desktop movió la orquestación a `ConnectionController`); 30 tests del núcleo pasan en el equipo y en la tableta; F1.5 pasa a tener un puente JNI pendiente en lugar de una reescritura |
+| 2026-12-08 | F1.5: puente JNI de `ConnectionController` con bucle nativo (`CoreLoop`), transporte con «peer» y conversión UTF-8; F1.2: errores de C++ contenidos (`ZOWI_GUARD`). 17 tests instrumentados en la tableta |

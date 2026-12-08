@@ -41,3 +41,18 @@ bool zowiCheckException(JNIEnv *e, const char *where);
 // Bytes <-> String de Java (Latin-1, un char por byte).
 std::string zowiWireToStd(JNIEnv *e, jstring s);
 jstring zowiWireToJava(JNIEnv *e, const std::string &s);
+
+// Texto UTF-8 del núcleo (JSON, registros) <-> String de Java. Las secuencias no válidas se
+// sustituyen por U+FFFD; no se usa NewStringUTF porque espera UTF-8 *modificado*.
+jstring zowiUtf8ToJava(JNIEnv *e, const std::string &s);
+std::string zowiJavaToUtf8(JNIEnv *e, jstring s);
+
+void zowiLogError(const char *where, const char *what);
+
+// Ninguna excepción de C++ cruza la frontera JNI: cada punto de entrada que llama al núcleo
+// va envuelto en ZOWI_GUARD(nombre, valor_si_falla, { ... }).
+#define ZOWI_GUARD(where, fallback, body)                                   \
+    try { body }                                                           \
+    catch (const std::exception &ex) { zowiLogError(where, ex.what()); }   \
+    catch (...) { zowiLogError(where, "excepción desconocida"); }          \
+    return fallback;

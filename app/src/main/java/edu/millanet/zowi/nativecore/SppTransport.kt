@@ -16,6 +16,7 @@ import java.util.UUID
 /**
  * Bluetooth Classic SPP (RFCOMM, UUID 00001101-...) para el robot: la implementación Android de
  * `zowi::BluetoothApi` (decisión de arquitectura 3 del plan: el Bluetooth se queda en el lado Android).
+ * Los eventos salen por los `emit*` de [Transport].
  *
  * Los permisos (`BLUETOOTH_CONNECT`/`BLUETOOTH_SCAN` o ubicación) los pide la actividad con
  * `BluetoothPermissions`; aquí solo se comprueban. Los datos viajan como bytes en Latin-1.
@@ -23,18 +24,7 @@ import java.util.UUID
  * Estado: compila; **no está probado con un robot real** (el criterio de salida de F1.2 lo exige).
  */
 @SuppressLint("MissingPermission")
-class SppTransport(private val context: Context) : Transport {
-
-    /** Avisos hacia quien posee el enlace; se llaman desde hilos de Bluetooth. */
-    interface Events {
-        fun onDeviceFound(name: String, address: String, rssi: Int) {}
-        fun onScanFinished() {}
-        fun onData(data: String) {}
-        fun onConnectionChanged(connected: Boolean) {}
-        fun onError(message: String) {}
-    }
-
-    @Volatile var events: Events? = null
+class SppTransport(private val context: Context) : Transport() {
 
     private val adapter: BluetoothAdapter? = BluetoothAdapter.getDefaultAdapter()
     private val main = Handler(Looper.getMainLooper())
@@ -52,9 +42,9 @@ class SppTransport(private val context: Context) : Transport {
                 BluetoothDevice.ACTION_FOUND -> {
                     val d: BluetoothDevice = intent.getParcelableExtra(BluetoothDevice.EXTRA_DEVICE) ?: return
                     val rssi = intent.getShortExtra(BluetoothDevice.EXTRA_RSSI, Short.MIN_VALUE).toInt()
-                    events?.onDeviceFound(d.name ?: "", d.address, rssi)
+                    emitDevice(d.name ?: "", d.address, rssi)
                 }
-                BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> events?.onScanFinished()
+                BluetoothAdapter.ACTION_DISCOVERY_FINISHED -> emitScanFinished()
             }
         }
     }
@@ -98,12 +88,12 @@ class SppTransport(private val context: Context) : Transport {
             val s = device.createRfcommSocketToServiceRecord(SPP_UUID)
             s.connect()
             socket = s
-            events?.onConnectionChanged(true)
+            emitConnection(true)
             read(s)
         } catch (e: IOException) {
             fail("No fue posible conectar: ${e.message}")
             close()
-            events?.onConnectionChanged(false)
+            emitConnection(false)
             scheduleReconnect()
         }
     }
@@ -114,14 +104,14 @@ class SppTransport(private val context: Context) : Transport {
             while (true) {
                 val n = s.inputStream.read(buf)
                 if (n < 0) break
-                events?.onData(String(buf, 0, n, Charsets.ISO_8859_1))
+                emitData(String(buf, 0, n, Charsets.ISO_8859_1))
             }
         } catch (_: IOException) {
             // el socket se cerró o se perdió el enlace
         }
         if (socket === s) {
             close()
-            events?.onConnectionChanged(false)
+            emitConnection(false)
             if (!userDisconnect) fail("Se perdió la conexión con el dispositivo")
             scheduleReconnect()
         }
@@ -136,7 +126,7 @@ class SppTransport(private val context: Context) : Transport {
         userDisconnect = true
         val was = socket != null
         close()
-        if (was) events?.onConnectionChanged(false)
+        if (was) emitConnection(false)
     }
 
     private fun close() {
@@ -170,12 +160,20 @@ class SppTransport(private val context: Context) : Transport {
             val d = a.getRemoteDevice(address)
             d.javaClass.getMethod("removeBond").invoke(d) as Boolean
         }.getOrDefault(false)
-        if (!ok) fail("No se pudo olvidar el dispositivo")
+        if (!ok) error = "No se pudo olvidar el dispositivo"
+        emitUnpair(ok, if (ok) "" else error)
     }
 
     private fun fail(message: String) {
         error = message
-        events?.onError(message)
+        emitError(message)
+    }
+
+    /** El núcleo cambió de backend o se cerró: cortar la conexión y la búsqueda. */
+    override fun onDetached() {
+        autoReconnect = false
+        disconnect()
+        stopDiscovery()
     }
 
     private companion object {

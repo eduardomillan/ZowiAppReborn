@@ -19,4 +19,7 @@ object NativeCore {
 
     /** Compilador y estándar de C++ con los que se compiló la biblioteca. */
     external fun buildInfo(): String
+
+    /** Kotlin -> UTF-8 -> Kotlin, por las conversiones de la capa JNI (solo para tests). */
+    external fun utf8RoundTrip(text: String): String
 }

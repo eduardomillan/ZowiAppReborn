@@ -29,4 +29,12 @@ class NativeCoreTest {
         println("NativeCore.buildInfo = $info")
         assertTrue(info, info.startsWith("C++2020") || info.startsWith("C++2023"))
     }
+
+    @Test
+    fun utf8CrossesTheBoundaryIntact() {
+        for (t in listOf("", "Zowi", "ñandú Ελληνικά русский", "robot 🤖 ok", "a\u0000b"))
+            assertEquals(t, NativeCore.utf8RoundTrip(t))
+        // Un sustituto suelto no es UTF-16 válido: se cambia por U+FFFD en vez de romperse.
+        assertEquals("x\uFFFDy", NativeCore.utf8RoundTrip("x\uD800y"))
+    }
 }

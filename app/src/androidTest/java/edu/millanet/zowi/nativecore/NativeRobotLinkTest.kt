@@ -13,7 +13,7 @@ import java.util.concurrent.CountDownLatch
 import java.util.concurrent.TimeUnit
 
 /** Transporte simulado: guarda lo que el núcleo envía. */
-private class FakeTransport : Transport {
+private class FakeTransport : Transport() {
     val sent = CopyOnWriteArrayList<String>()
     @Volatile var connected = false
     override fun initialize() = true
