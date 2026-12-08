@@ -76,7 +76,8 @@
     <color name="hint_foreground_material_dark">@color/bright_foreground_disabled_material_dark</color>
     <color name="hint_foreground_material_light">@color/bright_foreground_disabled_material_light</color>
     <color name="light_box_background">#cc000000</color>
-    <color name="link_text_color">#b00060</color>
+    <color name="link_text_color">#1b6635</color>
+    <color name="tv_focus_green">#3366d17a</color>
     <color name="link_text_material_dark">@color/material_deep_teal_200</color>
     <color name="link_text_material_light">@color/material_deep_teal_500</color>
     <color name="maker_box_even_row_background">#ffffff</color>
@@ -92,7 +93,7 @@
     <color name="material_blue_grey_950">#ff21272b</color>
     <color name="material_deep_teal_200">#ff80cbc4</color>
     <color name="material_deep_teal_500">#ff009688</color>
-    <color name="pressed_link_text_color">#80b00060</color>
+    <color name="pressed_link_text_color">#801b6635</color>
     <color name="primary_dark_material_dark">#ff000000</color>
     <color name="primary_dark_material_light">#ff757575</color>
     <color name="primary_material_dark">#ff212121</color>

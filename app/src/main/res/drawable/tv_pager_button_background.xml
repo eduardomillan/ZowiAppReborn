@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:state_pressed="true">
-        <shape android:shape="oval"><solid android:color="#E67E22"/></shape>
+        <shape android:shape="oval"><solid android:color="@color/tv_focus_green"/></shape>
     </item>
     <item android:state_focused="true">
         <shape android:shape="oval">
             <solid android:color="#21A69B"/>
-            <stroke android:width="6dp" android:color="#E67E22"/>
+            <stroke android:width="6dp" android:color="@color/tv_focus_green"/>
         </shape>
     </item>
     <item>

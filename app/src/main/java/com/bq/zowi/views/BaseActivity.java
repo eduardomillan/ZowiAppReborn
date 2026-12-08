@@ -39,6 +39,8 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
         ensureVersionBadgeIsVisible();
         // Smart TV: resalte de foco naranja translúcido en lugar del gris por defecto.
         com.bq.zowi.utils.TvFocusHighlight.install(this);
+        // Smart TV: foco siempre en la capa superior y, al entrar, en el primer elemento.
+        com.bq.zowi.utils.TvFocusManager.install(this);
     }
 
     @Override // androidx.fragment.app.FragmentActivity, android.app.Activity

@@ -14,12 +14,12 @@ import com.bq.zowi.components.timeline.CommandTileView;
 
 /**
  * Smart TV: cambia el resalte de foco gris que pone Android por defecto (botones, filas de ajustes...)
- * por un tinte naranja translúcido. Los componentes que ya dibujan su propio borde naranja
+ * por un tinte verde claro translúcido. Los componentes que ya dibujan su propio borde naranja
  * (tiles, iconos de juegos y proyectos, flechas) se dejan como están. En móviles y tablets no hace nada.
  */
 public final class TvFocusHighlight {
-    /** Naranja con bastante transparencia (~18 %). */
-    private static final int TINT = 0x2EE67E22;
+    /** Verde claro translúcido (20 %). */
+    private static final int TINT = 0x3366D17A;
 
     private TvFocusHighlight() {
     }
@@ -44,15 +44,16 @@ public final class TvFocusHighlight {
 
     private static boolean hasOwnHighlight(View view) {
         return view instanceof CommandTileView || view instanceof MouthGridItemView
-                || view instanceof ZowiAppView || view instanceof ImageButton;
+                || view instanceof ZowiAppView || view instanceof ImageButton
+                || TvFocusManager.isScrollContainer(view);
     }
 
     private static void apply(View view) {
-        if (hasOwnHighlight(view) || view.getTag(R.id.tv_focus_previous_foreground) != null) {
-            return;
-        }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             view.setDefaultFocusHighlightEnabled(false);
+        }
+        if (hasOwnHighlight(view) || view.getTag(R.id.tv_focus_previous_foreground) != null) {
+            return;
         }
         // Se guarda el foreground anterior (puede ser null) para devolverlo al perder el foco.
         view.setTag(R.id.tv_focus_previous_foreground, view.getForeground() != null ? view.getForeground() : Boolean.TRUE);
@@ -70,16 +71,16 @@ public final class TvFocusHighlight {
 
     private static Drawable buildTint(View view) {
         GradientDrawable shape = new GradientDrawable();
+        shape.setShape(GradientDrawable.RECTANGLE);
         shape.setColor(TINT);
         int width = view.getWidth();
         int height = view.getHeight();
-        boolean isButton = view instanceof android.widget.Button;
-        if (isButton && width > 0 && height > 0) {
-            // Botones redondos (esquinas, banderas) y en forma de píldora; las filas se quedan rectas.
-            shape.setShape(GradientDrawable.RECTANGLE);
-            shape.setCornerRadius(Math.min(width, height) / 2f);
-        } else {
-            shape.setShape(GradientDrawable.RECTANGLE);
+        if (view instanceof android.widget.Button && width > 0 && height > 0) {
+            // Los botones se marcan como los tiles: tinte y reborde perimetral del mismo verde.
+            shape.setStroke(Math.round(view.getResources().getDisplayMetrics().density * 4), TINT);
+            boolean roundish = Math.abs(width - height) < 0.25f * Math.max(width, height);
+            shape.setCornerRadius(roundish ? Math.min(width, height) / 2f
+                    : view.getResources().getDisplayMetrics().density * 12);
         }
         return shape;
     }
