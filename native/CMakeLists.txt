@@ -42,6 +42,6 @@ if(ZOWI_NATIVE_TESTS)
 endif()
 
 if(ZOWI_NATIVE_JNI)
-    add_library(zowi_jni SHARED jni/zowi_jni.cpp)
+    add_library(zowi_jni SHARED jni/zowi_jni.cpp jni/robot_link_jni.cpp)
     target_link_libraries(zowi_jni PRIVATE Zowi::core Zowi::firmware log)
 endif()
