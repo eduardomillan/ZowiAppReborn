@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.9 - 2026-12-08
+
+### Changed
+- Smart TV focus is now light green at 20 % opacity (was orange): the rings on tiles, mouth dots, Home icons, arrows and move buttons, and the tint on buttons and rows.
+- Action buttons (and the round settings, gamepad and timeline buttons) are green instead of crimson; text links are dark green. On focus, buttons get a perimeter ring like the tiles.
+- Welcome: "Letter to parents" is replaced by "Know more", which opens the page set in `know_more` (`app_config.properties`, default https://eduardomillan.github.io/ZowiDesktop). The letter dialog is gone.
+- Splash: the Zowi logo now has the same 15 animations as ZowiDesktop (shuffled bag, no repeat in a row, cooldown, "ready" flash with a halo). `splash_anim_enabled`, `splash_anim_delay` and `splash_anim_cooldown` in `app_config.properties`.
+- Wizard texts: "Search for Zowi again" is now "Search again" and "OK, I haven't got a Zowi" is "I haven't got a Zowi" (all locales). The "Pair with 1234" page has a smaller image so the button fits.
+
+### Fixed
+- Smart TV: the focus is always in the topmost layer. With a dialog open (including the "achievement unlocked" popup) it cannot leave the dialog, and it returns to the previous element when the dialog closes.
+- Smart TV: on entering a screen with several options (Home, Settings, Achievements...) the focus goes to the first element.
+- Smart TV: every wizard page is reachable with the D-pad, focus starts on the main action of each page, and left/right no longer flip wizard pages by themselves.
+
 ## 1.9.8 - 2026-12-07
 
 ### Added

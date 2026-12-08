@@ -37,14 +37,36 @@ y tablets no cambia nada: el modo TV solo se activa cuando `DeviceUtils.isTelevi
 
 ## Resalte de foco
 
-Todo lo que recibe el foco de la cruceta se ve en naranja:
+Todo se marca en verde claro (`#66D17A`) con un 20 % de opacidad (`@color/tv_focus_green`,
+`TvFocusHighlight.TINT`):
 
-- Borde naranja de 4 dp: tiles de bocas y gestos (`CommandTileView`), puntos del editor de bocas
-  (`MouthGridItemView`), iconos de juegos y proyectos (`ZowiAppView`, con un tinte naranja muy suave).
-- Tinte naranja translúcido (~18 %, `TvFocusHighlight.TINT`): el resto de botones y filas
-  (ajustes, botones redondos de las esquinas, banderas de idioma...). Sustituye al resalte gris que
-  Android pone por defecto. Se instala desde `BaseActivity` y solo actúa en TV.
-- Para cambiar la intensidad del tinte, ajusta el canal alfa de `TINT` (`0x2E` ≈ 18 %).
+- **Anillo de 4 dp:** tiles de bocas y gestos (`CommandTileView`), puntos del editor de bocas
+  (`MouthGridItemView`), iconos de juegos y proyectos (`ZowiAppView`, con relleno del mismo verde),
+  y los botones de mover del timeline y las flechas de página.
+- **Botones (`Button`):** tinte y reborde perimetral del mismo verde, como los tiles. Los botones de
+  acción de la app son verdes en todos los dispositivos (antes granates; los PNG se recolorearon).
+- **Filas y el resto:** solo el tinte. Sustituye al resalte gris que Android pone por defecto
+  (`setDefaultFocusHighlightEnabled(false)`). Se instala desde `BaseActivity` y solo actúa en TV.
+- Para cambiar la intensidad, ajusta el canal alfa de `TINT` y de `tv_focus_green` (`0x33` = 20 %).
+
+## Dónde está el foco (`TvFocusManager`)
+
+- **Siempre en la capa que ve el usuario.** Con un diálogo abierto (`MakerBoxDialog` o
+  `MakerBoxDialogScrollable`, incluido el de logros desbloqueados) el foco pasa a su primer elemento y no
+  puede salir de él; al cerrarlo, vuelve a lo que tenía antes. Se toma como capa superior el último
+  diálogo visible del árbol.
+- **Al entrar en una pantalla** (Inicio, Ajustes, Logros...) el foco pasa al primer elemento
+  seleccionable. Se saltan las imágenes decorativas y los contenedores de desplazamiento.
+- Las `MakerBox` dejan de bloquear el foco en TV.
+
+## Asistente (wizard) y bienvenida
+
+Todas las páginas se manejan con la cruceta (`WizardViewActivity.setUpTelevisionNavigation`, `TvFocus`):
+
+- Las cajas (`MakerBox`) llevaban `blocksDescendants` y dejaban la cruceta sin destino; en TV pasan a `FOCUS_AFTER_DESCENDANTS`.
+- Los enlaces de texto («NO TENGO UN ZOWI», «Saber más») reciben foco en TV.
+- Cada página da el foco a su acción al aparecer: empezar, «Buscar de nuevo», primer Zowi de la lista o «Emparejar», y el nombre.
+- `NonSwipeableViewPager.arrowScroll` no hace nada: izquierda/derecha ya no cambian de página solas.
 
 ## Cómo probarlo
 

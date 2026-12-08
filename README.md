@@ -24,5 +24,6 @@ All project documentation lives under [`docs/project/`](docs/project/).
 - [ANDROID_VERSIONS.md](docs/project/ANDROID_VERSIONS.md) — supported Android versions table.
 - [SCRIPTS.md](docs/project/SCRIPTS.md) — helper scripts: `run_emulator.sh`, `run_app.sh`, `scripts/release.sh` (publish a version to GitHub) and `scripts/pair_zowi.sh`.
 - [SMART_TV.md](docs/project/SMART_TV.md) — Android TV support: launcher/banner, remote (D-pad) navigation instead of dragging, focus handling in dialogs, how to test without a TV.
+- [PLAY_STORE_HOWTO.md](docs/project/PLAY_STORE_HOWTO.md) — How to publish the app on Google Play: account, signing, AAB, declarations, copyright risks of the decompiled code.
 
 Build/validation guidance also in [`.github/copilot-instructions.md`](.github/copilot-instructions.md).
