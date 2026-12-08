@@ -241,7 +241,7 @@
     <string name="zowi_says_how_to_play_text">%1$s ще направи поредица от движения. Гледай и запомни добре! После трябва да я повториш, като натискаш бутона със снимката, която съответства на всяко движение.\n\nАко повториш поредицата правилно, %1$s ще добави още едно движение. Колкото повече познаеш, толкова повече точки ще спечелиш, за да влезеш в класирането.</string>
     <string name="welcome_hello_title">Zowi те поздравява!</string>
     <string name="welcome_start_button_text">Започни</string>
-    <string name="welcome_letter_to_parents_button_text">Писмо до родителите</string>
+    <string name="welcome_know_more_button_text">Научи повече</string>
     <string name="wizard_title_text">Добре дошъл!</string>
     <string name="wizard_description_text">За да управляваш Zowi с приложението, първо го включи.</string>
     <string name="wizard_start_button_text">ВЕЧЕ Е ВКЛЮЧЕН</string>
@@ -250,8 +250,8 @@
     <string name="wizard_searching_description_text">Приложението търси твоя Zowi, това може да отнеме няколко секунди...</string>
     <string name="wizard_no_zowis_found_title_text">Опа!</string>
     <string name="wizard_no_zowis_found_description_text">Не успяхме да открием твоя Zowi.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">ДОБРЕ, НЯМАМ ZOWI</string>
-    <string name="wizard_retry_find_zowis_button_text">ТЪРСИ ZOWI ОТНОВО</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">НЯМАМ ZOWI</string>
+    <string name="wizard_retry_find_zowis_button_text">ТЪРСИ ОТНОВО</string>
     <string name="wizard_connecting_title_text">Ето го!</string>
     <string name="wizard_connecting_description_text">За да управляваш Zowi, въведи кода 1234.</string>
     <string name="wizard_connecting_set_name_title_text">Дай му име!</string>
@@ -468,4 +468,5 @@
     <string name="settings_exit_dialog_description">Искаш ли да затвориш Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">НЕ ИЗЛИЗАЙ</string>
     <string name="settings_exit_dialog_button_ok">ИЗЛЕЗ</string>
+    <string name="welcome_know_more_unavailable">На това устройство няма браузър.</string>
 </resources>

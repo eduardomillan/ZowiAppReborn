@@ -24,4 +24,11 @@ public class NonSwipeableViewPager extends ViewPager {
     public boolean onTouchEvent(MotionEvent event) {
         return false;
     }
+
+    // Sin esto, izquierda/derecha del mando cambian de página solas cuando no hay nada más a que
+    // saltar. Las páginas solo cambian por código; el foco se mueve con la navegación normal.
+    @Override // androidx.viewpager.widget.ViewPager
+    public boolean arrowScroll(int direction) {
+        return false;
+    }
 }

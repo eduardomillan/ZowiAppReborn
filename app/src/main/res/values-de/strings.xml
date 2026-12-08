@@ -402,7 +402,7 @@
     <string name="update_progress_bar_text">Zowi wurde mächtig verbessert.</string>
     <string name="update_progress_description">%1$s wird gerade aktualisiert... Ein Tipp: Schalte während des Vorgangs weder dein Gerät noch %1$s aus. Dann läuft alles wie geschmiert.</string>
     <string name="welcome_hello_title">Zowi sagt: Hallo!</string>
-    <string name="welcome_letter_to_parents_button_text">Brief an die Eltern</string>
+    <string name="welcome_know_more_button_text">Mehr erfahren</string>
     <string name="welcome_start_button_text">Anfangen</string>
     <string name="wizard_connecting_description_text">Um Zowi steuern zu können musst du zunächst den Code 1234 eingeben.</string>
     <string name="wizard_connecting_set_name_description_text">Trage ihn hier ein:</string>
@@ -416,7 +416,7 @@
     <string name="wizard_no_zowis_found_title_text">Hoppla!</string>
     <string name="wizard_pair_button_text">KOPPLUNG MIT 1234</string>
     <string name="wizard_pairing_button_text">VERBINDUNGSAUFBAU...</string>
-    <string name="wizard_retry_find_zowis_button_text">ERNEUT NACH ZOWI SUCHEN</string>
+    <string name="wizard_retry_find_zowis_button_text">ERNEUT SUCHEN</string>
     <string name="wizard_searching_description_text">Die App sucht nach Zowi, dies kann ein paar Sekunden dauern...</string>
     <string name="wizard_searching_title_text">Super!</string>
     <string name="wizard_set_name_button_text">Mir gefällt dieser Name.</string>

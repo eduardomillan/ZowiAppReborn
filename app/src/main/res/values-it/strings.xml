@@ -402,7 +402,7 @@
     <string name="update_progress_bar_text">Migliorando Zowi</string>
     <string name="update_progress_description">%1$s si sta aggiornando... Un consiglio: non spegnere il dispositivo e nemmeno %1$s. Così tutto andrà liscio.</string>
     <string name="welcome_hello_title">Zowi dice Ciao!</string>
-    <string name="welcome_letter_to_parents_button_text">Lettera ai genitori:</string>
+    <string name="welcome_know_more_button_text">Scopri di più</string>
     <string name="welcome_start_button_text">Iniziare</string>
     <string name="wizard_connecting_description_text">Per controllare Zowi, introduci il codice 1234.</string>
     <string name="wizard_connecting_set_name_description_text">Scrivilo qui di seguito:</string>
@@ -412,11 +412,11 @@
     <string name="wizard_description_text">Per poter controllare Zowi tramite l\'applicazione, prima di tutto accendilo.</string>
     <string name="wizard_dismiss_button_text">NON POSSIEDO UN ZOWI</string>
     <string name="wizard_no_zowis_found_description_text">Non troviamo il tuo Zowi.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">OK, NON POSSIEDO UN ZOWI</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">NON POSSIEDO UN ZOWI</string>
     <string name="wizard_no_zowis_found_title_text">Ops!</string>
     <string name="wizard_pair_button_text">ACCOPPIARE CON 1234</string>
     <string name="wizard_pairing_button_text">CONNESSIONE IN CORSO...</string>
-    <string name="wizard_retry_find_zowis_button_text">RICERCARE ZOWI DI NUOVO</string>
+    <string name="wizard_retry_find_zowis_button_text">RICERCA DI NUOVO</string>
     <string name="wizard_searching_description_text">La applicazione sta ricercando il tuo Zowi, potrebbe richiedere alcuni secondi...</string>
     <string name="wizard_searching_title_text">Ottimo!</string>
     <string name="wizard_set_name_button_text">Questo nome mi piace.</string>

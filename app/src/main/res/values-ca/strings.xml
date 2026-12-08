@@ -241,7 +241,7 @@
     <string name="zowi_says_how_to_play_text">%1$s farà una seqüència de moviments. Mira-la i recorda-la bé! Després has de repetir-la prement el botó amb el dibuix que correspon a cada moviment.\n\nSi repeteixes bé la seqüència, %1$s afegirà un moviment més. Quantes més n\'encertis, més punts guanyaràs per entrar al rànquing.</string>
     <string name="welcome_hello_title">Zowi et saluda!</string>
     <string name="welcome_start_button_text">Comença</string>
-    <string name="welcome_letter_to_parents_button_text">Carta als pares</string>
+    <string name="welcome_know_more_button_text">Saber-ne més</string>
     <string name="wizard_title_text">Et donem la benvinguda!</string>
     <string name="wizard_description_text">Per controlar Zowi amb l\'aplicació, primer has d\'encendre\'l.</string>
     <string name="wizard_start_button_text">JA ESTÀ ENCÈS</string>
@@ -250,8 +250,8 @@
     <string name="wizard_searching_description_text">L\'aplicació està buscant el teu Zowi, pot trigar uns segons...</string>
     <string name="wizard_no_zowis_found_title_text">Ep!</string>
     <string name="wizard_no_zowis_found_description_text">No hem pogut detectar el teu Zowi.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">D\'ACORD, NO TINC CAP ZOWI</string>
-    <string name="wizard_retry_find_zowis_button_text">TORNA A CERCAR ZOWI</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">NO TINC CAP ZOWI</string>
+    <string name="wizard_retry_find_zowis_button_text">TORNA A CERCAR</string>
     <string name="wizard_connecting_title_text">És aquí!</string>
     <string name="wizard_connecting_description_text">Per controlar Zowi, introdueix el codi 1234.</string>
     <string name="wizard_connecting_set_name_title_text">Posa-li un nom!</string>
@@ -468,4 +468,5 @@
     <string name="settings_exit_dialog_description">Vols tancar Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">NO SORTIS</string>
     <string name="settings_exit_dialog_button_ok">SURT</string>
+    <string name="welcome_know_more_unavailable">No hi ha cap navegador disponible en aquest dispositiu.</string>
 </resources>

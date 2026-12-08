@@ -403,7 +403,7 @@
     <string name="update_progress_bar_text">Amélioration supra-top de Zowi...</string>
     <string name="update_progress_description">%1$s  est en cours de mise à jour... Un conseil : n’éteins ni ton appareil ni %1$s pendant le processus et tout ira comme sur des roulettes.</string>
     <string name="welcome_hello_title">Zowi dit : « Bonjour ! » </string>
-    <string name="welcome_letter_to_parents_button_text">Lettre aux parents</string>
+    <string name="welcome_know_more_button_text">En savoir plus</string>
     <string name="welcome_start_button_text">Commencer</string>
     <string name="wizard_connecting_description_text">Pour piloter Zowi, entre le code 1234.</string>
     <string name="wizard_connecting_set_name_description_text">Utilise le champ ci-dessous :</string>
@@ -413,11 +413,11 @@
     <string name="wizard_description_text">Pour piloter Zowi grâce à l’application, commence par l’allumer.</string>
     <string name="wizard_dismiss_button_text">JE N’AI PAS DE ZOWI</string>
     <string name="wizard_no_zowis_found_description_text">Zowi est introuvable.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">OK, JE N’AI PAS DE ZOWI</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">JE N’AI PAS DE ZOWI</string>
     <string name="wizard_no_zowis_found_title_text">Zut !</string>
     <string name="wizard_pair_button_text">JUMELER AVEC 1234</string>
     <string name="wizard_pairing_button_text">CONNEXION EN COURS...</string>
-    <string name="wizard_retry_find_zowis_button_text">CHERCHER ZOWI À NOUVEAU</string>
+    <string name="wizard_retry_find_zowis_button_text">CHERCHER À NOUVEAU</string>
     <string name="wizard_searching_description_text">L’application est en train de rechercher ton robot, cela peut prendre quelques secondes...</string>
     <string name="wizard_searching_title_text">Super !</string>
     <string name="wizard_set_name_button_text">J’aime ce nom.</string>
@@ -491,4 +491,5 @@
     <string name="settings_exit_dialog_description">Veux-tu fermer Zowi App ?</string>
     <string name="settings_exit_dialog_button_cancel">NE PAS QUITTER</string>
     <string name="settings_exit_dialog_button_ok">QUITTER</string>
+    <string name="welcome_know_more_unavailable">Aucun navigateur disponible sur cet appareil.</string>
 </resources>

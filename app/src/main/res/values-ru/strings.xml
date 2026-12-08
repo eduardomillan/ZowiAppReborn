@@ -402,7 +402,7 @@
     <string name="update_progress_bar_text">Исправить поведение Zowi.</string>
     <string name="update_progress_description">Выполняется обновление %1$s... Но! Будь внимательным, не выключай ни устройство, ни робота %1$s в это время. Тогда все пройдет, как по маслу.</string>
     <string name="welcome_hello_title">Zowi говорит: «Привет!»</string>
-    <string name="welcome_letter_to_parents_button_text">Письмо родителям</string>
+    <string name="welcome_know_more_button_text">Узнать больше</string>
     <string name="welcome_start_button_text">Начало</string>
     <string name="wizard_connecting_description_text">Для управления роботом Zowi введи код 1234.</string>
     <string name="wizard_connecting_set_name_description_text">Введи имя здесь:</string>
@@ -412,11 +412,11 @@
     <string name="wizard_description_text">Для управления роботом Zowi этой программой включи его.</string>
     <string name="wizard_dismiss_button_text">У МЕНЯ НЕТ ZOWI</string>
     <string name="wizard_no_zowis_found_description_text">Твой Zowi не найден.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">ПОВТОРЯЮ: У МЕНЯ НЕТ ZOWI</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">У МЕНЯ НЕТ ZOWI</string>
     <string name="wizard_no_zowis_found_title_text">Вперед!</string>
     <string name="wizard_pair_button_text">СОГЛАСОВАНИЕ, ПАРОЛЬ 1234</string>
     <string name="wizard_pairing_button_text">СОЕДИНЯЕМ...</string>
-    <string name="wizard_retry_find_zowis_button_text">НОВЫЙ ПОИСК ZOWI</string>
+    <string name="wizard_retry_find_zowis_button_text">НОВЫЙ ПОИСК</string>
     <string name="wizard_searching_description_text">Программа ищет твоего Zowi, это может занять некоторое время...</string>
     <string name="wizard_searching_title_text">Гениально!</string>
     <string name="wizard_set_name_button_text">Это имя мне нравится.</string>

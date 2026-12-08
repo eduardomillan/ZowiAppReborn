@@ -405,7 +405,7 @@
     <string name="update_progress_bar_text">Mejorando a Zowi una barbaridad.</string>
     <string name="update_progress_description">%1$s está actualizándose... ¡Chis!, un consejo: no apagues ni tu dispositivo, ni a %1$s mientras tanto. Así todo irá como la seda.</string>
     <string name="welcome_hello_title">Zowi dice ¡Hola!</string>
-    <string name="welcome_letter_to_parents_button_text">Carta a los padres</string>
+    <string name="welcome_know_more_button_text">Saber más</string>
     <string name="welcome_start_button_text">Empezar</string>
     <string name="wizard_connecting_description_text">Para controlar a Zowi, intruduce el código 1234.</string>
     <string name="wizard_connecting_set_name_description_text">Escríbelo a continuación:</string>
@@ -415,11 +415,11 @@
     <string name="wizard_description_text">Para poder controlar a Zowi con la app, primero enciéndelo.</string>
     <string name="wizard_dismiss_button_text">NO TENGO UN ZOWI</string>
     <string name="wizard_no_zowis_found_description_text">No encontramos a tu Zowi.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">VALE, NO TENGO UN ZOWI</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">NO TENGO UN ZOWI</string>
     <string name="wizard_no_zowis_found_title_text">¡Vaya!</string>
     <string name="wizard_pair_button_text">EMPAREJAR CON 1234</string>
     <string name="wizard_pairing_button_text">CONECTANDO...</string>
-    <string name="wizard_retry_find_zowis_button_text">BUSCAR A ZOWI DE NUEVO</string>
+    <string name="wizard_retry_find_zowis_button_text">BUSCAR DE NUEVO</string>
     <string name="wizard_searching_description_text">La app está buscando a tu Zowi, podría tardar unos segundos...</string>
     <string name="wizard_searching_title_text">¡Genial!</string>
     <string name="wizard_set_name_button_text">Me gusta este nombre.</string>
@@ -491,4 +491,5 @@
     <string name="settings_exit_dialog_description">¿Quieres cerrar Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">NO SALIR</string>
     <string name="settings_exit_dialog_button_ok">SALIR</string>
+    <string name="welcome_know_more_unavailable">No hay navegador disponible en este dispositivo.</string>
 </resources>

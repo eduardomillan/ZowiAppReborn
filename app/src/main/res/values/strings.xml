@@ -71,7 +71,7 @@
     <string name="zowi_says_how_to_play_text">%1$s will make a sequence of movements. Watch and remember them carefully! Then you have to repeat them by pressing the button with the picture that corresponds to each movement.\n\nIf you repeat the sequence correctly, %1$s will add another move. The more you get it right, the more points you will win to enter the ranking.</string>
     <string name="welcome_hello_title">Zowi says hi!</string>
     <string name="welcome_start_button_text">Start</string>
-    <string name="welcome_letter_to_parents_button_text">Letter to parents</string>
+    <string name="welcome_know_more_button_text">Know more</string>
     <string name="wizard_title_text">Welcome!</string>
     <string name="wizard_description_text">To control Zowi with the app, switch it on first.</string>
     <string name="wizard_start_button_text">IT\'S ALREADY SWITCHED ON</string>
@@ -80,8 +80,8 @@
     <string name="wizard_searching_description_text">The app is searching for your Zowi, this could take a few seconds...</string>
     <string name="wizard_no_zowis_found_title_text">Wow!</string>
     <string name="wizard_no_zowis_found_description_text">We couldn\'t detect your Zowi.</string>
-    <string name="wizard_no_zowis_found_dismiss_button_text">OK, I HAVEN\'T GOT A ZOWI</string>
-    <string name="wizard_retry_find_zowis_button_text">SEARCH FOR ZOWI AGAIN</string>
+    <string name="wizard_no_zowis_found_dismiss_button_text">I HAVEN\'T GOT A ZOWI</string>
+    <string name="wizard_retry_find_zowis_button_text">SEARCH AGAIN</string>
     <string name="wizard_connecting_title_text">It\'s here!</string>
     <string name="wizard_connecting_description_text">To control Zowi, enter the code 1234.</string>
     <string name="wizard_connecting_set_name_title_text">Give it a name!</string>
@@ -446,4 +446,5 @@
     <string name="settings_exit_dialog_description">Do you want to close Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">DO NOT EXIT</string>
     <string name="settings_exit_dialog_button_ok">EXIT</string>
+    <string name="welcome_know_more_unavailable">Web page not available on this device.</string>
 </resources>

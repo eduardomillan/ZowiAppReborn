@@ -133,6 +133,58 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
         if (this.viewPager != null) {
             this.viewPager.setAdapter(adapter);
         }
+        setUpTelevisionNavigation();
+    }
+
+    // Smart TV: todo el asistente se maneja con la cruceta. Los enlaces de texto reciben foco, las cajas
+    // dejan de bloquearlo y cada página da el foco a su acción principal al aparecer.
+    private void setUpTelevisionNavigation() {
+        if (!com.bq.zowi.utils.DeviceUtils.isTelevision(this) || this.viewPager == null) {
+            return;
+        }
+        com.bq.zowi.utils.TvFocus.allowFocusInsideBoxes(this.viewPager);
+        com.bq.zowi.utils.TvFocus.makeFocusable(this.dismissWizardButton, this.retryDismissWizardButton);
+        this.viewPager.addOnPageChangeListener(new ViewPager.SimpleOnPageChangeListener() {
+            @Override
+            public void onPageSelected(int position) {
+                focusPrimaryAction(position);
+            }
+        });
+        focusPrimaryAction(0);
+    }
+
+    private void focusPrimaryAction(int page) {
+        if (!com.bq.zowi.utils.DeviceUtils.isTelevision(this)) {
+            return;
+        }
+        View target = null;
+        switch (page) {
+            case WizardPagerAdapter.WizardPages.START_WIZARD:
+                target = this.findZowisButton;
+                break;
+            case WizardPagerAdapter.WizardPages.PAIR:
+                View list = findViewById(R.id.wizard_zowi_list);
+                if (list instanceof ViewGroup && list.isShown() && ((ViewGroup) list).getChildCount() > 0) {
+                    target = ((ViewGroup) list).getChildAt(0);
+                } else {
+                    target = this.connectToZowiButton;
+                }
+                break;
+            case WizardPagerAdapter.WizardPages.CONNECTED:
+                target = this.nameEditText != null ? this.nameEditText : this.setNameButton;
+                break;
+            default:
+                break;
+        }
+        if (target == null) {
+            // Páginas sin botones (buscando): que no quede el foco en un botón de la página anterior.
+            View focused = getCurrentFocus();
+            if (focused != null) {
+                focused.clearFocus();
+            }
+            return;
+        }
+        com.bq.zowi.utils.TvFocus.focusWhenReady(target);
     }
 
     @Override // com.bq.zowi.views.BaseActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
@@ -184,6 +236,7 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
         if (this.noZowisFoundWizardLayout != null) {
             this.noZowisFoundWizardLayout.setVisibility(0);
         }
+        com.bq.zowi.utils.TvFocus.focusWhenReady(this.retryFindZowisButton);
     }
 
     @Override // com.bq.zowi.views.wizard.WizardView
@@ -197,6 +250,7 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
         if (this.viewPager != null) {
             this.viewPager.setCurrentItem(2);
         }
+        focusPrimaryAction(WizardPagerAdapter.WizardPages.PAIR);
     }
 
     @Override // com.bq.zowi.views.wizard.WizardView
@@ -231,6 +285,7 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
         if (this.viewPager != null) {
             this.viewPager.setCurrentItem(2);
         }
+        focusPrimaryAction(WizardPagerAdapter.WizardPages.PAIR);
     }
 
     // true: lista para elegir entre varios Zowi; false: un solo Zowi con el botón de emparejar.
@@ -271,6 +326,7 @@ public class WizardViewActivity extends BaseActivity<WizardPresenter> implements
         if (this.connectToZowiButton != null) {
             this.connectToZowiButton.setEnabled(true);
             this.connectToZowiButton.setText(getString(R.string.wizard_pair_button_text));
+            com.bq.zowi.utils.TvFocus.focusWhenReady(this.connectToZowiButton);
         }
     }
 
