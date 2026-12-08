@@ -90,7 +90,7 @@ implementaciones Android de esas interfaces (`AndroidCore*Controller`, `AndroidK
 robot con las de Desktop.
 
 **ZowiDesktop hoy.** Núcleo C++20 sin Qt (`src/core`, 27 módulos `.cpp`), con su suite de tests
-(`src/core/tests`, 26 ficheros de test) y dependencia solo de `nlohmann_json`. Lo que depende de la
+(`src/core/tests`, 30 ficheros de test desde `dd7150c`) y dependencia solo de `nlohmann_json`. Lo que depende de la
 plataforma está detrás de dos interfaces que el anfitrión implementa: `zowi::BluetoothApi`
 (`bluetooth_api.h`) y `zowi::Scheduler` (`scheduler.h`). El flasheo (`src/firmware`, STK500v1)
 también es C++ estándar y pide un `BootloaderTransport`. `docs/project/ANDROID_VERSION.md` de
@@ -128,9 +128,10 @@ detección de la app antigua), y la capa Rx de `zowi-core` (`rx/RetryWithDelay`)
 
 **Hallazgos que cambian el plan:**
 
-1. `robot_link` y `transport_manager` no son una máquina completa: la que une todo es el
-   `RobotController` de la interfaz de Desktop (1131 líneas, con Qt). **Esa parte no está en el
-   núcleo.** En Android habrá que escribir el equivalente, y con la regla 2 (la fachada no decide)
+1. **Resuelto el 2026-12-08:** `robot_link` y `transport_manager` no eran una máquina completa: la que
+   unía todo era el `RobotController` de la interfaz de Desktop (1131 líneas, con Qt). Desktop lo ha
+   movido al núcleo como `zowi::ConnectionController` (`dd7150c`). Texto original: **esa parte no
+   estaba en el núcleo.** En Android habrá que escribir el equivalente, y con la regla 2 (la fachada no decide)
    esto es lo que más pesa de F1.5: o se mueve ese cableado a C++ dentro de ZowiDesktop (preferible: lo
    aprovecharían los dos) o se reescribe en Kotlin con riesgo de que diverja.
 2. El núcleo cuenta 27 módulos, no 26; el plan lo corrige.
@@ -289,11 +290,13 @@ Lo más delicado: depende del hardware y del estado.
 | Módulo | Estado | Notas |
 |---|---|---|
 | `robot_link` | pendiente | Sondeo de identidad, nombre, batería |
+| `connection_controller` | **núcleo listo** (Desktop `dd7150c`), sin puente JNI | Une `RobotLink`, `TransportManager`, `UsbProbe` y `FirmwareRestore`: es el cableado que hallazgo 1 echaba en falta. Docs: `native/ZowiDesktop/docs/project/CONNECTION_CONTROLLER.md` |
 | `connection_rules` | pendiente | Situaciones: demo, sin registrar, conectando, conectado, desconectado |
 | `transport_manager` | pendiente | Solo Bluetooth al principio |
 | `usb_probe` | pendiente | USB OTG (D12): hace falta un controlador de puerto serie USB para Android y una `BluetoothApi`-equivalente para el transporte USB |
 | `timeline_player` | pendiente | Reproducción pautada por los acuses del robot |
 
+- [ ] Puente JNI de `ConnectionController` (`ConnectionController`, `ConnectionPlatform`, `RegistrationStore`, `ConnectionListener`). Notas de Desktop: entregar los callbacks del backend con `ConnectionPlatform::post()` en el hilo del `Scheduler` (aquí, el `Handler` de `CoreThread`); `SessionRegistrationStore` acepta un `configDir` (el directorio de datos de la app); `zowi_core` ahora enlaza con `zowi_firmware` (ya compila bien con nuestro CMake).
 - [ ] Mapear las situaciones de Desktop a los estados que hoy maneja la app y listar qué cambia de
       comportamiento (por ejemplo, el tiempo de espera de conexión).
 - [ ] Probar con el robot real: registro, conexión, pérdida de enlace, reconexión, batería baja,
@@ -502,3 +505,4 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
 | 2026-12-08 | Decisiones D8 a D14 (licencia, identificador, proyectos y logros de Desktop, 9 idiomas, USB, configuración en estudio); preguntas abiertas reducidas a cuatro |
 | 2026-12-08 | Decisiones D15 a D18 (`minSdk` 23, submódulo, CI doble, paquetes `edu.millanet.zowi`); F1.1 casi cerrada: núcleo C++ compilado con NDK 29 y 26/26 tests en la tableta, prueba de concepto JNI |
 | 2026-12-08 | Auditoría de la tabla de módulos (27 módulos, no 26; `app_logs`, `diagnostics`, `key_map`, `movement_sequencer` añadidos; logros 17 frente a 28; STK500 de BQ sin uso); F1.2: `CoreThread`, `NativeRobotLink` y `SppTransport`, con 6 tests en la tableta |
+| 2026-12-08 | Submódulo subido a `dd7150c` (Desktop movió la orquestación a `ConnectionController`); 30 tests del núcleo pasan en el equipo y en la tableta; F1.5 pasa a tener un puente JNI pendiente en lugar de una reescritura |

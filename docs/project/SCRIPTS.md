@@ -140,7 +140,7 @@ scripts/ci.sh [--skip-kotlin] [--skip-native] [--skip-apk]
 ```
 
 1. **Kotlin:** `./gradlew :zowi-core:test :zowi-cli:test`.
-2. **Núcleo C++ en este equipo:** compila `native/` con `cmake` y pasa `ctest` sobre los 26 tests de
+2. **Núcleo C++ en este equipo:** compila `native/` con `cmake` y pasa `ctest` sobre los 30 tests de
    ZowiDesktop (necesita `cmake` y un compilador de C++20).
 3. **APK de debug:** `./gradlew :app:assembleDebug`, que compila también la biblioteca JNI con el NDK.
 
@@ -158,7 +158,7 @@ sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"
 
 Compila los tests del núcleo C++ de ZowiDesktop con el NDK para la ABI del dispositivo conectado,
 los copia a `/data/local/tmp/zowi_tests` y los ejecuta uno a uno. Sirve para comprobar C++20 y
-`std::filesystem` en un Android real (la tableta Android 8 pasa los 26).
+`std::filesystem` en un Android real (la tableta Android 8 pasa los 30).
 
 ```
 scripts/native-tests-device.sh [-s SERIE] [--api N]

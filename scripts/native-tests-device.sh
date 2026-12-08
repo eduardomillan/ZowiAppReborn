@@ -8,7 +8,7 @@ usage() {
     cat <<'EOT'
 Uso: scripts/native-tests-device.sh [-s SERIE] [--api N]
 
-Compila los 26 tests de src/core (submódulo native/ZowiDesktop) para la ABI del dispositivo,
+Compila los tests de src/core (submódulo native/ZowiDesktop) para la ABI del dispositivo,
 los copia a /data/local/tmp/zowi_tests y los ejecuta uno a uno.
 
   -s SERIE   Número de serie de adb (si hay más de un dispositivo)
