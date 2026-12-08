@@ -52,14 +52,14 @@ Removed `analyticsController.send(new Event(...))` calls from:
 
 The following files are no longer referenced by any app code and can be safely deleted:
 
-- `app/src/main/java/com/bq/zowi/analytics/AnalyticsUtils.java` — Event/screen constant definitions
-- `app/src/main/java/com/bq/zowi/analytics/ZowiScreen.java` — Screen wrapper class for Adobe Analytics
+- `app/src/main/java/edu/millanet/zowi/analytics/AnalyticsUtils.java` — Event/screen constant definitions
+- `app/src/main/java/edu/millanet/zowi/analytics/ZowiScreen.java` — Screen wrapper class for Adobe Analytics
 - `app/src/main/java/com/bq/analytics/core/AnalyticsController.java` — Multi-tracker controller (library module)
 - `app/src/main/java/com/bq/analytics/core/AnalyticsTracker.java` — Tracker interface
 - `app/src/main/java/com/bq/analytics/hit/Event.java` — Event data model
 - `app/src/main/java/com/bq/analytics/hit/Screen.java` — Screen data model
 - `app/src/main/java/com/bq/analytics/hit/UserTiming.java` — User timing data model
-- `app/src/main/java/com/bq/zowi/analytics/adobe/AdobeAnalyticsTracker.java` — Adobe-specific tracker implementation
+- `app/src/main/java/edu/millanet/zowi/analytics/adobe/AdobeAnalyticsTracker.java` — Adobe-specific tracker implementation
 
 ## Verification
 
@@ -71,7 +71,7 @@ The project builds successfully with `./gradlew assembleDebug` after all changes
 
 ## Overview
 
-Following the Adobe Analytics removal, the remaining analytics-related dead code was identified and deleted. This includes the BQ custom analytics library (`com.bq.analytics.*`), the Zowi-specific analytics wrappers (`com.bq.zowi.analytics.*`), and the decompiled comScore SDK (`com.comscore.*`). No application code referenced any of these classes.
+Following the Adobe Analytics removal, the remaining analytics-related dead code was identified and deleted. This includes the BQ custom analytics library (`com.bq.analytics.*`), the Zowi-specific analytics wrappers (`edu.millanet.zowi.analytics.*`), and the decompiled comScore SDK (`com.comscore.*`). No application code referenced any of these classes.
 
 ## What Was Removed
 
@@ -95,12 +95,12 @@ Following the Adobe Analytics removal, the remaining analytics-related dead code
 **Utilities:**
 - `com/bq/analytics/tracker/Util.java`
 
-### Zowi Analytics (`com.bq.zowi.analytics.*`)
+### Zowi Analytics (`edu.millanet.zowi.analytics.*`)
 
 2 files — app-specific analytics wrappers.
 
-- `com/bq/zowi/analytics/AnalyticsUtils.java` — Event/screen constant definitions
-- `com/bq/zowi/analytics/ZowiScreen.java` — Screen wrapper with device dimensions
+- `edu/millanet/zowi/analytics/AnalyticsUtils.java` — Event/screen constant definitions
+- `edu/millanet/zowi/analytics/ZowiScreen.java` — Screen wrapper with device dimensions
 
 ### comScore SDK (`com.comscore.*`)
 

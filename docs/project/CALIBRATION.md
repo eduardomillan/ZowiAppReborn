@@ -168,7 +168,7 @@ All images exist in 5 density buckets (`drawable-mdpi-v4` through `drawable-xxxh
 
 ## 6. Tests
 
-All calibration tests live in `zowi-core/src/test/kotlin/com/bq/zowi/models/commands/`:
+All calibration tests live in `zowi-core/src/test/kotlin/edu/millanet/zowi/models/commands/`:
 
 | Test Class | Test Method | What It Validates |
 |------------|-------------|-------------------|

@@ -32,9 +32,7 @@ cambios de comportamiento.
 3. **TC5** — Los enlaces de los proyectos apuntan a `zowi.bq.com`, una web de la empresa original
    que probablemente ya no existe. Apuntarlos a la documentación de ZowiDesktop.
 4. **TM1** — Migración a un espejo de ZowiDesktop. Es el trabajo grande; se sigue en
-   `MIGRATION_PLAN.md`. Empieza por F1.1.
-5. **TN2** — Flujo de CI manual en GitHub Actions. Propuesto, a la espera de visto bueno; encaja con
-   F1.1 (compilación con NDK).
+   `MIGRATION_PLAN.md`. En curso: F1.1 casi cerrada (el núcleo C++ ya corre en la tableta).
 6. **TM2** — Probar en un Smart TV real todo el trabajo de foco y de mando a distancia.
 7. **TM3** — Comprobar la fila de 9 banderas de la splash en móviles pequeños.
 8. **TC4** — Separar «Juegos» de Inicio y de Logros solo si se quiere un texto distinto en cada una.
@@ -51,7 +49,7 @@ cambios de comportamiento.
 ## Cambios
 
 - [X]  **TC1.** El identificador de la app pasa de `com.bq.zowi` (el de la empresa original, con otra
-  firma) a `edu.millanet.zowi` (2026-12-08). El `namespace` y los paquetes Java no cambian. Es una app
+  firma) a `edu.millanet.zowi` (2026-12-08). El `namespace` y los paquetes Java (`com.bq.zowi` → `edu.millanet.zowi`) cambian también; los de BQ `com.bq.robotic`, `com.bq.lib` y `com.bq.error_reporting` no. Es una app
   distinta: se instala al lado de la antigua, pide de nuevo los permisos de Bluetooth y no hereda sus
   datos (robot registrado, logros). Actualizados `run_app.sh`, `.vscode/tasks.json` y la documentación.
   Probado en la tableta: instala y arranca.
@@ -68,6 +66,18 @@ cambios de comportamiento.
   original). Sustituirlos por la documentación de ZowiDesktop (`eduardomillan.github.io/ZowiDesktop/docs/projects/<proyecto>/<idioma>/`,
   como ya hace `project_mouth_url`) en los 9 idiomas. Con la migración (proyectos de Desktop) puede
   desaparecer; hacerlo antes solo si hace falta publicar antes.
+- [X]  **TC6.** Logo nuevo: elegido el E (cara de Zowi con birrete sobre un cielo con nubes), aplicado al icono del launcher (clásico y adaptativo), y al banner de Smart TV. La splash sigue con el Zowi entero de `hello_image` (lo animan las 15 animaciones de Desktop). Se regenera con `.local/logo_proposals/make_logo_E_assets.py`. Probado en la tableta. Ideas descartadas: cinco ideas a partir del nuevo identificador, el verde, la matriz de LEDs de la
+  boca y el «renacer»: A «Z» hecha de LEDs, B robot con sonrisa de matriz y antena-sol, C amanecer
+  sobre el horizonte, D robot con birrete («edu»). Están en `.local/logo_proposals/` (SVG y PNG). Al
+  elegir hay que generar el icono del launcher (`mipmap-*`, `drawable-*`), el banner de Smart TV
+  (`tv_banner`) y el logo de la splash (`zowi_logo`); ahora son el diseño de BQ.
+- [X]  **TC7.** `minSdk` de 21 a 23 (Android 6.0); la tableta más antigua de prueba ya es Android 8.
+  Quitados los casos de «permisos de instalación» de Bluetooth. Quedan comprobaciones de versión
+  antiguas sin efecto (`SDK_INT < 16`, `>= 11`) que se pueden limpiar.
+- [X]  **TC8.** `namespace` y paquetes de `app`, `zowi-core` y `zowi-cli`: `com.bq.zowi` →
+  `edu.millanet.zowi`. Los datos guardados con nombres de clase antiguos se siguen leyendo
+  (`GsonInterfaceAdapter`). Los paquetes `com.bq.robotic`, `com.bq.lib` y `com.bq.error_reporting` no
+  se han tocado.
 
 ## Funciones nuevas
 
@@ -78,17 +88,18 @@ cambios de comportamiento.
   `docs/project/PLAY_STORE_HOWTO.md`. Parte de este trabajo se reduce con la migración al núcleo de
   Desktop (`MIGRATION_PLAN.md`, riesgo de copyright).
 
-- [ ]  **TN2.** CI manual en GitHub Actions (`workflow_dispatch`, como los de ZowiDesktop: nada se lanza
-  solo al hacer push). Dos trabajos: tests de `zowi-core` y, desde F1.1, compilación del APK con NDK más
-  los tests del núcleo C++ en el equipo anfitrión. Sin tests de instrumentación en emulador (lentos).
-  Pendiente de visto bueno del propietario.
+- [X]  **TN2.** CI sin emulador, de dos formas: flujo manual de GitHub Actions (`.github/workflows/ci.yml`,
+  `workflow_dispatch`, como los de ZowiDesktop) y el script `scripts/ci.sh`, que hace lo mismo en local
+  (tests de `zowi-core` y `zowi-cli`, tests del núcleo C++ en el equipo y APK con NDK). Además,
+  `scripts/native-tests-device.sh` ejecuta los tests del núcleo en un dispositivo por adb. El script
+  está probado; el flujo de GitHub Actions todavía no se ha ejecutado.
 
 ## Mejoras
 
 - [ ]  **TM1.** Migración a un espejo de ZowiDesktop: Fase 1 backend (núcleo C++ por NDK/JNI) y Fase
   2 frontend (mismas pantallas y flujos, interfaz Android nativa). El detalle, las etapas y el
   estado están en [`MIGRATION_PLAN.md`](MIGRATION_PLAN.md); aquí solo se marca como hecho cuando se
-  cierre la Fase 2.
+  cierre la Fase 2. En curso: F1.1 casi cerrada.
 - [ ]  **TM2.** Probar en un Smart TV real el foco verde, `TvFocusManager`, el foco dentro de los
   diálogos y las páginas del asistente. Hasta ahora solo se ha probado en el emulador forzando el
   modo televisión (`DeviceUtils.isTelevision()`) y en una tableta.

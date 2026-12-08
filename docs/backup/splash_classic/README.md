@@ -7,7 +7,7 @@ splash was redesigned after ZowiDesktop's.
 | File | Where it goes |
 |---|---|
 | `activity_splash_view.xml` | `app/src/main/res/layout/activity_splash_view.xml` |
-| `SplashViewActivity.java` | `app/src/main/java/com/bq/zowi/views/splash/SplashViewActivity.java` |
+| `SplashViewActivity.java` | `app/src/main/java/edu/millanet/zowi/views/splash/SplashViewActivity.java` |
 
 Its drawables (`diagram_splash`, `zowi_logo`, `bq_logo`), the dimen `splash_logo_margin`, the
 colour `purple` and the strings `splash_continue_button` / `splash_exit_button` are still in

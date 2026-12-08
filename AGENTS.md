@@ -11,9 +11,16 @@ Android app that revives the original 2016 BQ Zowi robot experience. A Gradle mu
 
 ## Modules (this is a 3-module repo, not one)
 
-- `app` — `com.android.application`, the Android UI (MVP). `minSdk 21`, `targetSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`.
+- `app` — `com.android.application`, the Android UI (MVP). `minSdk 23`, `targetSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`.
 - `zowi-core` — `java-library` + Kotlin, platform-agnostic domain (`api/`, `usecases/`, `models/`). No Android deps; has JUnit+Mockito tests.
-- `zowi-cli` — standalone JVM `application` (`com.bq.zowi.cli.ZowiCliKt`) that drives the robot over serial/BT without Android. Depends on `:zowi-core`, jSerialComm.
+- `zowi-cli` — standalone JVM `application` (`edu.millanet.zowi.cli.ZowiCliKt`) that drives the robot over serial/BT without Android. Depends on `:zowi-core`, jSerialComm.
+
+## Native core (ZowiDesktop as a submodule)
+
+- `native/ZowiDesktop` is a **git submodule** (ZowiDesktop, branch `main`, pinned to a commit). Clone with `--recurse-submodules` or run `git submodule update --init`. Never edit files inside it from here: fix them in ZowiDesktop and bump the pointer on purpose.
+- `native/CMakeLists.txt` builds only `src/core` and `src/firmware` plus our JNI library (`native/jni/`); `app/build.gradle` calls it through `externalNativeBuild`. Needs NDK `29.0.14206865` and CMake `3.22.1` (`sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"`). `nlohmann_json` is vendored in `native/third_party`.
+- No-emulator checks: `scripts/ci.sh` (also run by the manual `ci.yml` workflow). Core tests on a connected device: `scripts/native-tests-device.sh`. Details: [`docs/project/SCRIPTS.md`](docs/project/SCRIPTS.md).
+- Packages are `edu.millanet.zowi` (namespace and `applicationId`). The BQ packages `com.bq.robotic`, `com.bq.lib` and `com.bq.error_reporting` are still there.
 
 ## Build & verify commands
 

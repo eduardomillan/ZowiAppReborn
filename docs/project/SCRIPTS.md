@@ -7,6 +7,8 @@ Scripts de apoyo del proyecto. Todos son `bash` y se ejecutan desde la raíz del
 | [`run_emulator.sh`](#run_emulatorsh) | raíz | Arranca un emulador con español, horizontal y densidad compacta |
 | [`run_app.sh`](#run_appsh) | raíz | Compila, instala y lanza la app en un móvil o emulador |
 | [`scripts/release.sh`](#scriptsreleasesh) | `scripts/` | Publica una versión: sube la versión, compila el APK, crea commit y etiqueta, y la release en GitHub |
+| [`scripts/ci.sh`](#scriptscish) | `scripts/` | Comprobaciones sin emulador: tests Kotlin, tests del núcleo C++ y APK de debug |
+| [`scripts/native-tests-device.sh`](#scriptsnative-tests-devicesh) | `scripts/` | Compila los tests del núcleo C++ con el NDK y los ejecuta en un móvil por adb |
 | [`scripts/pair_zowi.sh`](#scriptspair_zowish) | `scripts/` | Empareja un Zowi por Bluetooth en Linux (para el CLI) |
 
 Los dos `run_*` están en la raíz a propósito: se usan constantemente y así se escriben cortos
@@ -125,6 +127,44 @@ scripts/release.sh 1.9.6 --no-push     # prepara el commit y la etiqueta sin pub
 - Si el script falla a medias, mira `git status` y `git tag -l`: lo único que cambia antes de empujar
   son `build.gradle`, el manifiesto, el commit y la etiqueta locales. Para deshacerlo:
   `git reset --hard HEAD~1 && git tag -d v<version>` (solo si todavía no has empujado).
+
+## `scripts/ci.sh`
+
+Las comprobaciones de integración, **sin emulador ni dispositivo**. Es lo mismo que ejecuta el flujo
+manual de GitHub Actions (`.github/workflows/ci.yml`, solo `workflow_dispatch`: nunca se lanza al
+hacer push), así que lo que pasa aquí pasa allí.
+
+```
+scripts/ci.sh [--skip-kotlin] [--skip-native] [--skip-apk]
+```
+
+1. **Kotlin:** `./gradlew :zowi-core:test :zowi-cli:test`.
+2. **Núcleo C++ en este equipo:** compila `native/` con `cmake` y pasa `ctest` sobre los 26 tests de
+   ZowiDesktop (necesita `cmake` y un compilador de C++20).
+3. **APK de debug:** `./gradlew :app:assembleDebug`, que compila también la biblioteca JNI con el NDK.
+
+Hace falta el submódulo (`git submodule update --init`; el script lo hace solo) y, para el paso 3, el
+NDK y CMake de Android:
+
+```
+sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"
+```
+
+`--skip-apk` evita necesitar el NDK. En CI se usa el JDK del entorno en lugar del fijado en
+`gradle.properties`.
+
+## `scripts/native-tests-device.sh`
+
+Compila los tests del núcleo C++ de ZowiDesktop con el NDK para la ABI del dispositivo conectado,
+los copia a `/data/local/tmp/zowi_tests` y los ejecuta uno a uno. Sirve para comprobar C++20 y
+`std::filesystem` en un Android real (la tableta Android 8 pasa los 26).
+
+```
+scripts/native-tests-device.sh [-s SERIE] [--api N]
+```
+
+`-s` elige dispositivo si hay varios; `--api` cambia el nivel de API mínimo (23 por defecto, el
+`minSdk` de la app). Devuelve un código distinto de cero si algún test falla.
 
 ## `scripts/pair_zowi.sh`
 

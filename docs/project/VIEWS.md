@@ -50,7 +50,7 @@ The project does **not** use Fragments; all screens are implemented as Activitie
 ### Package Structure
 
 ```
-com.bq.zowi.views/
+edu.millanet.zowi.views/
   BaseActivity.java                  # Base Activity with Presenter binding
   BaseFragment.java                  # Base Fragment (unused)
   splash/                            # Splash screen
@@ -162,7 +162,7 @@ against these interfaces, enabling testability.
 
 ### Custom UI Components
 
-Reusable View classes in `com.bq.zowi.components`.
+Reusable View classes in `edu.millanet.zowi.components`.
 
 | Component | Path | Description |
 |---|---|---|
@@ -402,7 +402,7 @@ SplashViewActivity
 This section documents, for every screen, **when controls are enabled/disabled, what each control
 does, where it navigates, and what can go wrong**. It is the behavioral complement to the
 navigation tree above. Source: View / Presenter / Wireframe triples under
-`app/src/main/java/com/bq/zowi/`.
+`app/src/main/java/edu/millanet/zowi/`.
 
 ### Cross-Cutting: Connection-Dependent Enable/Disable
 

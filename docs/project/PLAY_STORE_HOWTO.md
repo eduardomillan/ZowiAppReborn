@@ -30,7 +30,7 @@ proyecto y en Play Console, y lo que hoy le falta a este repositorio para poder 
 |---|---|---|
 | Identificador (`applicationId`) | `edu.millanet.zowi` | Ya es propio (antes `com.bq.zowi`); ver [sección 2](#2-antes-de-empezar-decisiones-que-no-se-pueden-deshacer) |
 | `versionCode` / `versionName` | 587 / 1.9.x | Vale; el `versionCode` solo puede subir |
-| `minSdkVersion` | 21 | Vale |
+| `minSdkVersion` | 23 (Android 6.0; antes 21) | Vale |
 | `targetSdkVersion` | 34 | Google exige un nivel reciente a las apps nuevas (35 desde el 31 de agosto de 2025; puede haber subido). Hay que subirlo y probar |
 | Firma | Solo firma de depuración | Falta una clave de subida y la configuración de firma de release |
 | Formato | APK de debug (`scripts/release.sh`) | Google Play exige **AAB** (Android App Bundle) en apps nuevas |
@@ -49,8 +49,8 @@ pertenece a otra cuenta de desarrollador y Play no permite repetirlo. **Ya está
 
 Cambiarlo toca:
 
-- `applicationId` en `app/build.gradle`. El `namespace` y los paquetes Java (`com.bq.zowi`) pueden
-  quedarse como están: `applicationId` y paquete son independientes.
+- `applicationId` en `app/build.gradle`. El `namespace` y los paquetes Java también pasaron de `com.bq.zowi` a
+  `edu.millanet.zowi` (aunque `applicationId` y paquete son independientes).
 - Cualquier sitio que lo use por nombre: `APP_ID` en `run_app.sh`, los comandos `adb` de esta
   documentación y los `FileProvider`/`authorities` del manifiesto, si los hay.
 - Los datos de quien ya tenga instalada la versión actual: es otra app distinta, no una actualización.

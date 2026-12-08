@@ -55,12 +55,16 @@ Respuestas del propietario del proyecto, 2026-12-08.
 | D6 | Datos de usuarios | **Se migran una vez** al actualizar: robot registrado y logros del almacén antiguo al JSON del núcleo. |
 | D7 | Seguimiento | La migración se sigue **en este documento**. `TODO.md` lleva el resto del trabajo, con el esquema de Desktop. |
 | D8 | Licencia | La misma que ZowiDesktop (GPL v3). `LICENSE` ya está copiado al repo (2026-12-08). |
-| D9 | Identificador | `edu.millanet.zowi`. Ya aplicado en `app/build.gradle`; el `namespace` y los paquetes Java siguen siendo `com.bq.zowi`. Es una app distinta de la de BQ: se instala al lado y no hereda sus datos. |
+| D9 | Identificador | `edu.millanet.zowi`. Ya aplicado en `app/build.gradle`; el `namespace` y los paquetes Java de la app, de `zowi-core` y de `zowi-cli` también pasan de `com.bq.zowi` a `edu.millanet.zowi` (2026-12-08). Es una app distinta de la de BQ: se instala al lado y no hereda sus datos. |
 | D10 | Proyectos de aprendizaje | **Los de Desktop** (`projects/`, 11 proyectos), tomados del submódulo. |
 | D11 | Idiomas | **Se mantienen los 9** en Android. Desktop los añadirá también (de, it, pt, ru), así que el submódulo tendrá los mismos 9 idiomas. |
 | D12 | USB | **Sí**: Android también soportará el robot por USB. Entra en el alcance de F1.5 y F1.6. |
 | D13 | Logros | **Los 28 de Desktop**, con sus candados. Sustituyen a los actuales. |
 | D14 | Capas de configuración | **Se estudia** (auditoría F1.1); sin decidir. |
+| D15 | `minSdk` | **23** (Android 6.0), antes 21. Motivo: el dispositivo más antiguo de prueba ya es Android 8. Aplicado en `app/build.gradle` (2026-12-08). |
+| D16 | Submódulo | **`native/ZowiDesktop`**, apuntando a la rama `main` de ZowiDesktop, fijado a un commit (hoy `517d168`). Subir el puntero es una decisión explícita. |
+| D17 | CI | **Los dos**: flujo manual de GitHub Actions (`.github/workflows/ci.yml`) **y** el mismo trabajo como script local (`scripts/ci.sh`), ambos sin emulador. Más `scripts/native-tests-device.sh` para probar el núcleo en un dispositivo real. |
+| D18 | Nombre de paquete | `namespace` y paquetes Java/Kotlin de `app`, `zowi-core` y `zowi-cli`: de `com.bq.zowi` a **`edu.millanet.zowi`**. Los paquetes de BQ `com.bq.robotic`, `com.bq.lib` y `com.bq.error_reporting` no se han tocado. |
 
 ## Cómo se usa este documento
 
@@ -151,24 +155,36 @@ Objetivo: demostrar que el núcleo C++ compila, carga y habla con el robot desde
 portar nada más.
 
 - [ ] Auditar la tabla de correspondencia: para cada módulo de Desktop, qué hace Android hoy, qué
-      falta y qué sobra. Resultado: tabla corregida en este documento.
-- [ ] Añadir el submódulo (propuesta: `native/ZowiDesktop`) fijado a un commit concreto de
-      ZowiDesktop. Anotar ese commit aquí.
-- [ ] Decidir **cómo se obtiene `nlohmann_json`**: copia fija en el repo (reproducible y sin red) o
-      descarga en la configuración de CMake. Propuesta: copia fija.
-- [ ] Escribir `native/CMakeLists.txt` propio que incluya solo `src/core` y `src/firmware`, sin GUI
-      ni CLI, y enlazarlo desde `app/build.gradle` (`externalNativeBuild`).
-- [ ] Fijar versiones: NDK, CMake y ABIs (propuesta: `arm64-v8a`, `armeabi-v7a`, `x86_64` para el
-      emulador). Comprobar que C++20 y `std::filesystem` funcionan con `minSdk 21`; si no, decidir
-      entre subir `minSdk` o ajustar el núcleo.
-- [ ] **Prueba de concepto:** exponer una sola función (`makeCommand`) por JNI y ejecutarla en la
-      tablet Android 8 y en el emulador. Pasar `DesktopCommandConformanceTest` contra ella.
-- [ ] Medir el efecto en el tamaño del APK y en el tiempo de compilación; anotarlo.
-- [ ] Hacer que `scripts/release.sh`, `run_app.sh` y la documentación de `SCRIPTS.md` funcionen con el
-      submódulo (`git submodule update --init` en el flujo de clonado).
+      falta y qué sobra. Resultado: tabla corregida en este documento. (Solo hecha la primera
+      lectura por nombres; falta la comparación real.)
+- [X] Submódulo `native/ZowiDesktop`, rama `main`, fijado al commit `517d168` (2026-12-08).
+- [X] `nlohmann_json` 3.11.3 como copia fija en `native/third_party/nlohmann_json` (la misma versión
+      que Desktop descarga; sin red al compilar).
+- [X] `native/CMakeLists.txt` propio: incluye solo `src/core` y `src/firmware`, la biblioteca JNI y,
+      con `-DZOWI_NATIVE_TESTS=ON`, los tests del núcleo. Enlazado desde `app/build.gradle`.
+- [X] Versiones: NDK `29.0.14206865`, CMake `3.22.1`, ABIs `arm64-v8a`, `armeabi-v7a`, `x86_64`,
+      STL estática (`c++_static`), `minSdk 23`.
+- [X] **C++20 y `std::filesystem` con `minSdk 23`: funcionan.** El núcleo compila con el NDK 29 y sus
+      26 tests pasan en la tableta (Android 8, arm64): `scripts/native-tests-device.sh`. Una
+      salvedad, ya resuelta en nuestro `CMakeLists`: los tests de Desktop usan `std::tmpnam`, que en
+      Android devuelve `/tmp` (de solo lectura); se redirige a `$TMPDIR`.
+- [X] **Prueba de concepto:** `NativeCore.makeCommand`, `commandMouth` y `buildInfo` por JNI
+      (`native/jni/zowi_jni.cpp`, `app/.../nativecore/NativeCore.kt`). Los 3 tests de
+      `app/src/androidTest/.../NativeCoreTest.kt` pasan en la tableta con los valores de
+      `test_robot_commands.cpp` de Desktop. La biblioteca se compiló para las tres ABIs; solo se
+      ejecutó en arm64 (falta `armeabi-v7a` y `x86_64` en emulador).
+- [ ] Hacer que `DesktopCommandConformanceTest` (Kotlin) llame al núcleo por JNI en vez de comparar con
+      valores copiados.
+- [X] Medida: el APK de debug pasa de 29,4 MB (1.9.10) a 31,2 MB (+1,8 MB con las tres ABIs). La
+      primera compilación completa con NDK tardó unos 3,5 min.
+- [X] CI: `scripts/ci.sh` y `.github/workflows/ci.yml` (D17).
+- [ ] Hacer que `scripts/release.sh` y `run_app.sh` inicialicen el submódulo (hoy fallan en un clon
+      sin `git submodule update --init`) y documentarlo en `SCRIPTS.md`.
+- [ ] Probar el flujo de GitHub Actions: no se puede hasta subir el workflow al repositorio.
 
 **Criterio de salida:** la prueba de concepto pasa en las tres ABIs y la compilación completa del
-APK sigue funcionando desde cero con `./run_app.sh`.
+APK sigue funcionando desde cero con `./run_app.sh`. *Estado: cumplido en arm64 y con Gradle; faltan
+las otras dos ABIs y el clon limpio.*
 
 ### F1.2 Capa JNI y modelo de hilos
 
@@ -423,7 +439,7 @@ Cómo se sabe que cada paso no ha roto nada:
 
 | Riesgo | Efecto | Qué se hace |
 |---|---|---|
-| C++20 o `std::filesystem` no funcionan bien con `minSdk 21` | No compila en Android 5 | Probarlo en F1.1; si falla, subir `minSdk` o ajustar el núcleo |
+| C++20 o `std::filesystem` no funcionan bien con `minSdk 23` | No compila o falla en Android 6 | Comprobado en F1.1 con NDK 29 en Android 8 (26/26 tests); no probado en Android 6 ni 7 |
 | Tamaño del APK por las ABIs | APK mayor | Medirlo en F1.1; valorar APK por ABI o bundle |
 | Hilos y callbacks JNI | Bloqueos, fugas de referencias | Un solo hilo para el núcleo (F1.2) y prueba de estrés |
 | Pérdida de datos al migrar | Usuarios sin robot ni logros | Migrador probado y almacén antiguo conservado (F1.4) |
@@ -447,18 +463,15 @@ No se publica `2.0.0` hasta que el propietario lo decida.
 
 ## Preguntas abiertas
 
-Ninguna bloquea F1.1. Las decididas están en [Decisiones tomadas](#decisiones-tomadas).
+Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisiones-tomadas).
 
 1. **Capas de configuración (D14):** ¿hacen falta en Android (por ejemplo, para Smart TV o centros
    educativos) o basta `app_config.properties`? Se estudia en la auditoría F1.1.
-2. **Dónde vive el submódulo** y qué rama sigue. Propuesta: `native/ZowiDesktop`, fijado a un commit
-   de la rama `main` de ZowiDesktop, que se actualiza a propósito y no automáticamente.
-3. **CI.** Propuesta: un flujo manual de GitHub Actions (como los de Desktop, que no se lanzan solos)
-   con dos trabajos: tests de `zowi-core` y, desde F1.1, compilación del APK con NDK más los tests
-   del núcleo C++ en el equipo anfitrión. Los tests de instrumentación en emulador se dejan fuera
-   por lentos.
-4. **`minSdk`:** ¿se mantiene en 21? Propuesta: mantenerlo y decidirlo con datos al terminar la
-   prueba de concepto de F1.1.
+2. **Paquetes de BQ que quedan:** `com.bq.robotic` (Bluetooth y STK500 antiguos), `com.bq.lib` y
+   `com.bq.error_reporting` (Bugsnag). Desaparecerán con la migración (F1.6, F1.7) y con TB1; ¿se
+   renombran antes?
+3. **Logo de la splash:** el icono y el banner ya son el logo E; la splash conserva el Zowi entero animado (`hello_image`). ¿Se quiere sustituir?
+4. **Hacer pública la CI:** el flujo de GitHub Actions no se ha ejecutado todavía.
 
 ## Registro de cambios del plan
 
@@ -466,3 +479,4 @@ Ninguna bloquea F1.1. Las decididas están en [Decisiones tomadas](#decisiones-t
 |---|---|
 | 2026-12-08 | Primera versión, con las decisiones D1 a D7 |
 | 2026-12-08 | Decisiones D8 a D14 (licencia, identificador, proyectos y logros de Desktop, 9 idiomas, USB, configuración en estudio); preguntas abiertas reducidas a cuatro |
+| 2026-12-08 | Decisiones D15 a D18 (`minSdk` 23, submódulo, CI doble, paquetes `edu.millanet.zowi`); F1.1 casi cerrada: núcleo C++ compilado con NDK 29 y 26/26 tests en la tableta, prueba de concepto JNI |

@@ -1,14 +1,14 @@
-package com.bq.zowi.views.splash;
+package edu.millanet.zowi.views.splash;
 
 import android.os.Bundle;
 import android.os.Handler;
 import android.view.View;
 import android.widget.Button;
-import com.bq.zowi.R;
-import com.bq.zowi.injector.AndroidDependencyInjector;
-import com.bq.zowi.presenters.splash.SplashPresenter;
-import com.bq.zowi.views.BaseActivity;
-import com.bq.zowi.wireframes.splash.SplashWireframe;
+import edu.millanet.zowi.R;
+import edu.millanet.zowi.injector.AndroidDependencyInjector;
+import edu.millanet.zowi.presenters.splash.SplashPresenter;
+import edu.millanet.zowi.views.BaseActivity;
+import edu.millanet.zowi.wireframes.splash.SplashWireframe;
 
 /* JADX INFO: loaded from: classes.dex */
 public class SplashViewActivity extends BaseActivity<SplashPresenter> implements SplashView {
@@ -20,7 +20,7 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
         }
     };
 
-    @Override // com.bq.zowi.views.BaseActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    @Override // edu.millanet.zowi.views.BaseActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setResolvedContentView("activity_splash_view", R.layout.activity_splash_view);
@@ -43,14 +43,14 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
             }
         });
 
-        if (!com.bq.zowi.utils.BluetoothPermissions.hasAll(this)) {
+        if (!edu.millanet.zowi.utils.BluetoothPermissions.hasAll(this)) {
             // BaseActivity.onResume pide los permisos; continuamos al responder.
             return;
         }
         handler.postDelayed(runnable, 1500L);
     }
 
-    @Override // com.bq.zowi.views.BaseActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
+    @Override // edu.millanet.zowi.views.BaseActivity, androidx.appcompat.app.AppCompatActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
     public void onDestroy() {
         handler.removeCallbacks(runnable);
         super.onDestroy();
@@ -63,7 +63,7 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
     }
 
     /* JADX INFO: Access modifiers changed from: protected */
-    @Override // com.bq.zowi.views.BaseActivity
+    @Override // edu.millanet.zowi.views.BaseActivity
     public SplashPresenter resolvePresenter() {
         SplashPresenter presenter = AndroidDependencyInjector.getInstance().provideSplashPresenter();
         SplashWireframe wireframe = AndroidDependencyInjector.getInstance().provideSplashWireframe(this);

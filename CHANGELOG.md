@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+- New app icon and Smart TV banner: Zowi with a graduation cap among the clouds. On Android 8 and later the icon adapts to the launcher's shape.
+- The app now needs Android 6.0 or newer (it was Android 5.0).
+- Internal: the code packages are now `edu.millanet.zowi`.
+- Internal: ZowiDesktop's C++ core is built into the app as a first step of the migration; nothing changes for the user yet.
+
 ## 1.9.10 - 2026-12-08
 
 ### Changed

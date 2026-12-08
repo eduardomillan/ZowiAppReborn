@@ -276,7 +276,7 @@ The **application-logic layers that were stripped and are recovered here** are:
 > the decompiled class bodies in `97ea8b8` are the historical reference if exact legacy logic is needed.
 
 ### 9.3 Removed analytics wrappers (context only)
-`com/bq/analytics/*`, `com/bq/gatracker/*`, `com/bq/zowi/analytics/*` (~18 files of `Crash`,
+`com/bq/analytics/*`, `com/bq/gatracker/*`, `edu/millanet/zowi/analytics/*` (~18 files of `Crash`,
 `Ecommerce`, `Event`, `Screen`, `Social`, `UserTiming` hit models) and `ADBMobileConfig.json`.
 Fully removed — see `docs/project/NO_ANALYTICS.md`. Not part of runtime logic.
 

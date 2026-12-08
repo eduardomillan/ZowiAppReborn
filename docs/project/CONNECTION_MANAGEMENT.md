@@ -13,7 +13,7 @@ ordered chronologically:
 
 The low-level connection itself is the same in every case: a Bluetooth Classic **SPP**
 socket (`AndroidBtConnectionController`, UUID `00001101-0000-1000-8000-00805f9b34fb`,
-`app/src/main/java/com/bq/zowi/adapters/AndroidBtConnectionController.kt:24`). Before the
+`app/src/main/java/edu/millanet/zowi/adapters/AndroidBtConnectionController.kt:24`). Before the
 connection the app makes sure the robot is **bonded** with the system
 (`BTAdapterController.ensurePaired()`, see §2.2): it calls `createBond()` itself and answers
 the PIN request automatically, so the user never types a PIN. Runtime permissions
@@ -25,7 +25,7 @@ the PIN request automatically, so the user never types a PIN. Runtime permission
 ## 1. App entry — the Splash decision
 
 `SplashPresenterImpl.onContinueClicked()`
-(`app/src/main/java/com/bq/zowi/presenters/splash/SplashPresenterImpl.java:21`) computes:
+(`app/src/main/java/edu/millanet/zowi/presenters/splash/SplashPresenterImpl.java:21`) computes:
 
 ```java
 boolean isActiveSession =
@@ -44,16 +44,16 @@ boolean isActiveSession =
 ## 2. Pairing a new robot (Wizard flow)
 
 The Wizard is driven by `WizardPresenterImpl`
-(`app/src/main/java/com/bq/zowi/presenters/wizard/WizardPresenterImpl.java`) and
+(`app/src/main/java/edu/millanet/zowi/presenters/wizard/WizardPresenterImpl.java`) and
 `WizardViewActivity`
-(`app/src/main/java/com/bq/zowi/views/wizard/WizardViewActivity.java`). It is only used
+(`app/src/main/java/edu/millanet/zowi/views/wizard/WizardViewActivity.java`). It is only used
 when no robot is registered yet.
 
 ### 2.1 Discovery (`findZowis`)
 
 `WizardPresenterImpl.findZowis()` (`:33`) delegates to
 `FindZowisInteractorImpl.findZowis()`
-(`zowi-core/src/main/kotlin/com/bq/zowi/usecases/FindZowisInteractorImpl.kt:12`), which:
+(`zowi-core/src/main/kotlin/edu/millanet/zowi/usecases/FindZowisInteractorImpl.kt:12`), which:
 
 1. Enables Bluetooth (`BTAdapterController.enableBluetooth()`).
 2. Starts discovery (`BTAdapterController.startBTDiscovery()`) and adds the already bonded
@@ -70,7 +70,7 @@ name and MAC) in the same page and the user picks one. The MAC is always shown o
 pairing page.
 
 The discovery itself is implemented in `AndroidBtAdapterController.startBTDiscovery()`
-(`app/src/main/java/com/bq/zowi/adapters/AndroidBtAdapterController.kt:38`) using a
+(`app/src/main/java/edu/millanet/zowi/adapters/AndroidBtAdapterController.kt:38`) using a
 `BroadcastReceiver` for `BluetoothDevice.ACTION_FOUND`. It completes only when
 `BluetoothAdapter.ACTION_DISCOVERY_FINISHED` is received.
 
@@ -86,7 +86,7 @@ The discovery itself is implemented in `AndroidBtAdapterController.startBTDiscov
 
 Once a device is found, `WizardPresenterImpl.connectToZowi(address)` (`:46`) calls
 `ConnectToZowiInteractorImpl.connectToZowiAndRetrieveData(address)`
-(`zowi-core/src/main/kotlin/com/bq/zowi/usecases/ConnectToZowiInteractorImpl.kt:23`):
+(`zowi-core/src/main/kotlin/edu/millanet/zowi/usecases/ConnectToZowiInteractorImpl.kt:23`):
 
 - It first runs `ensurePaired(address)` once (outside the retries): if the robot is already
   bonded it returns immediately; otherwise `AndroidBtAdapterController.tryPair()` registers
@@ -98,7 +98,7 @@ Once a device is found, `WizardPresenterImpl.connectToZowi(address)` (`:46`) cal
   each). If all fail the connection fails and the wizard shows the connection error.
 - It connects through `BTConnectionController.connect()`, which opens the RFCOMM SPP
   socket (`AndroidBtConnectionController.connect()`,
-  `app/src/main/java/com/bq/zowi/adapters/AndroidBtConnectionController.kt:35`).
+  `app/src/main/java/edu/millanet/zowi/adapters/AndroidBtConnectionController.kt:35`).
 - It retries the connection with `RetryWithDelay(3, 1000)` and, as a last resort, one
   disable/re-enable cycle of Bluetooth
   (`ConnectToZowiInteractorImpl.kt:56-68`).
@@ -172,14 +172,14 @@ interactive screen resumes, and manually via the reconnect button. This is the "
 robot" path (as opposed to the Wizard's fresh-address path).
 
 The connection logic lives in `InteractiveBasePresenterImpl.connectToZowi()`
-(`app/src/main/java/com/bq/zowi/presenters/interactive/InteractiveBasePresenterImpl.java:179`),
+(`app/src/main/java/edu/millanet/zowi/presenters/interactive/InteractiveBasePresenterImpl.java:179`),
 which reads `sessionController.loadActiveZowiDeviceAddress()` and calls
 `connectToZowiInteractor.connectToZowiAndRetrieveData(activeZowiAddress)`.
 
 ### 3.1 On resume of any interactive screen (`onResume`)
 
 `InteractiveBaseActivity.onResume()`
-(`app/src/main/java/com/bq/zowi/views/interactive/InteractiveBaseActivity.java:453`)
+(`app/src/main/java/edu/millanet/zowi/views/interactive/InteractiveBaseActivity.java:453`)
 calls `getPresenter().manageConnection()`.
 
 `InteractiveBasePresenterImpl.manageConnection()`
@@ -237,14 +237,14 @@ sequenceDiagram
 ### 4.1 Disconnection (`stopConnection`)
 
 `BTConnectionController.stopConnection()`
-(`app/src/main/java/com/bq/zowi/adapters/AndroidBtConnectionController.kt:106`):
+(`app/src/main/java/edu/millanet/zowi/adapters/AndroidBtConnectionController.kt:106`):
 
 - Interrupts the reader thread.
 - Closes the `BluetoothSocket`.
 - Sets `connected = false` and emits connection status `0` (disconnected).
 
 It is also wrapped by `ConnectToZowiInteractorImpl.disconnectFromZowi()`
-(`zowi-core/src/main/kotlin/com/bq/zowi/usecases/ConnectToZowiInteractorImpl.kt:72`),
+(`zowi-core/src/main/kotlin/edu/millanet/zowi/usecases/ConnectToZowiInteractorImpl.kt:72`),
 which waits 1 s after closing the socket.
 
 > **Manual disconnect / connect.** While the robot is connected (also with low battery or
@@ -275,15 +275,15 @@ Two ways lead to the same result (session reset + first screen of the wizard):
 
 Triggered from `SettingsViewActivity`, which shows a confirmation dialog
 (`forgetZowiDialog`); on confirm it calls `SettingsPresenterImpl.forgetZowi()`
-(`app/src/main/java/com/bq/zowi/presenters/interactive/settings/SettingsPresenterImpl.java:81`)
+(`app/src/main/java/edu/millanet/zowi/presenters/interactive/settings/SettingsPresenterImpl.java:81`)
 → `ForgetZowiInteractorImpl.forgetZowi()`
-(`zowi-core/src/main/kotlin/com/bq/zowi/usecases/ForgetZowiInteractorImpl.kt:13`):
+(`zowi-core/src/main/kotlin/edu/millanet/zowi/usecases/ForgetZowiInteractorImpl.kt:13`):
 
 1. `changeZowiNameInteractor.resetZowiNameToFactory()` — sends the factory-name command to
    the robot (only meaningful if still connected).
 2. `sessionController.resetActiveZowi()` — removes `activeZowiDeviceAddress` and
    `activeZowiName` from `SharedPreferences`
-   (`app/src/main/java/com/bq/zowi/adapters/AndroidCoreSessionController.kt:36`).
+   (`app/src/main/java/edu/millanet/zowi/adapters/AndroidCoreSessionController.kt:36`).
 3. `connectionController.stopConnection()` — closes the socket (see §4.1).
 
 The name reset is best-effort (`onErrorComplete()`): with the robot off or disconnected the

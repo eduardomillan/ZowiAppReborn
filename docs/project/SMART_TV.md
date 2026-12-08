@@ -6,7 +6,7 @@ y tablets no cambia nada: el modo TV solo se activa cuando `DeviceUtils.isTelevi
 
 ## Instalación y lanzador
 
-- El manifiesto declara `LEANBACK_LAUNCHER` y `android:banner` (`tv_banner.png`, 320x180 y 480x270),
+- El manifiesto declara `LEANBACK_LAUNCHER` y `android:banner` (`tv_banner.png`, 640x360 en xhdpi y 960x540 en xxhdpi, con el logo y el nombre),
   para que el icono salga en el menú de aplicaciones de la tele.
 - Pantalla táctil, localización y leanback están declaradas como **no obligatorias**
   (`<uses-feature ... android:required="false"/>`). Así Google Play y el instalador no descartan el

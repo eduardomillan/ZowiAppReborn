@@ -10,7 +10,7 @@ The achievements system in the Zowi app is a mechanism that allows users to unlo
 
 ### 1. Data Model: `Achievement`
 
-Location: [com/bq/zowi/models/Achievement.java](app/src/main/java/com/bq/zowi/models/Achievement.java)
+Location: [edu/millanet/zowi/models/Achievement.java](app/src/main/java/edu/millanet/zowi/models/Achievement.java)
 
 **Properties:**
 - `id` (String): Unique achievement identifier (e.g., "crusaito", "flapping", "shake_leg", etc.)
@@ -35,7 +35,7 @@ game        → Game achievements
 
 ### 2. Data View: `AchievementViewModel`
 
-Location: [com/bq/zowi/models/viewmodels/AchievementViewModel.java](app/src/main/java/com/bq/zowi/models/viewmodels/AchievementViewModel.java)
+Location: [edu/millanet/zowi/models/viewmodels/AchievementViewModel.java](app/src/main/java/edu/millanet/zowi/models/viewmodels/AchievementViewModel.java)
 
 **Purpose:** Map achievements to visual resources (texts, images, descriptions).
 
@@ -55,7 +55,7 @@ Location: [com/bq/zowi/models/viewmodels/AchievementViewModel.java](app/src/main
 
 ### 3. Controller: `AchievementsControllerImpl`
 
-Location: [com/bq/zowi/controllers/AchievementsControllerImpl.java](app/src/main/java/com/bq/zowi/controllers/AchievementsControllerImpl.java)
+Location: [edu/millanet/zowi/controllers/AchievementsControllerImpl.java](app/src/main/java/edu/millanet/zowi/controllers/AchievementsControllerImpl.java)
 
 **Responsibilities:** Manage achievements persistence and business logic.
 
@@ -120,7 +120,7 @@ This mechanism ensures that:
 
 ### 4. Presenter: `AchievementsPresenterImpl`
 
-Location: [com/bq/zowi/presenters/interactive/achievements/AchievementsPresenterImpl.java](app/src/main/java/com/bq/zowi/presenters/interactive/achievements/AchievementsPresenterImpl.java)
+Location: [edu/millanet/zowi/presenters/interactive/achievements/AchievementsPresenterImpl.java](app/src/main/java/edu/millanet/zowi/presenters/interactive/achievements/AchievementsPresenterImpl.java)
 
 **Responsibilities:** Orchestrate UI logic and connect the controller to the view.
 
@@ -150,7 +150,7 @@ Location: [com/bq/zowi/presenters/interactive/achievements/AchievementsPresenter
 
 ### 5. View: `AchievementsView`
 
-Location: [com/bq/zowi/views/interactive/achievements/AchievementsView.java](app/src/main/java/com/bq/zowi/views/interactive/achievements/AchievementsView.java)
+Location: [edu/millanet/zowi/views/interactive/achievements/AchievementsView.java](app/src/main/java/edu/millanet/zowi/views/interactive/achievements/AchievementsView.java)
 
 **Responsibilities:** Display achievements to the user.
 
@@ -169,7 +169,7 @@ Location: [com/bq/zowi/views/interactive/achievements/AchievementsView.java](app
 
 ### 6. Wireframe: `AchievementsWireframeImpl`
 
-Location: [com/bq/zowi/wireframes/achievements/AchievementsWireframeImpl.java](app/src/main/java/com/bq/zowi/wireframes/achievements/AchievementsWireframeImpl.java)
+Location: [edu/millanet/zowi/wireframes/achievements/AchievementsWireframeImpl.java](app/src/main/java/edu/millanet/zowi/wireframes/achievements/AchievementsWireframeImpl.java)
 
 **Responsibilities:** Manage navigation between screens.
 
@@ -275,7 +275,7 @@ Location: [com/bq/zowi/wireframes/achievements/AchievementsWireframeImpl.java](a
    - Add entry: `{"id": "new_achievement", "type": "movement|animation|game", "unlocked": false}`
 
 2. **Update the enumeration:**
-   - Edit [Achievement.java](app/src/main/java/com/bq/zowi/models/Achievement.java)
+   - Edit [Achievement.java](app/src/main/java/edu/millanet/zowi/models/Achievement.java)
    - Add `new_achievement` to `Achievement.Id`
 
 3. **Add UI resources:**
@@ -283,7 +283,7 @@ Location: [com/bq/zowi/wireframes/achievements/AchievementsWireframeImpl.java](a
    - Add image: `res/drawable/new_achievement_badge.png`
 
 4. **Increment versioning:**
-   - Change `ACHIEVEMENTS_LIST_VERSION` in [AchievementsControllerImpl.java](app/src/main/java/com/bq/zowi/controllers/AchievementsControllerImpl.java) from 2 to 3
+   - Change `ACHIEVEMENTS_LIST_VERSION` in [AchievementsControllerImpl.java](app/src/main/java/edu/millanet/zowi/controllers/AchievementsControllerImpl.java) from 2 to 3
    - This ensures existing users receive the new achievement
 
 ### Change Unlock Condition

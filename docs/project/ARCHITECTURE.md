@@ -112,9 +112,10 @@ graph TB
 
 | Module | `build.gradle` type | Namespace / mainClass | Role |
 |---|---|---|---|
-| **app** | `com.android.application` | `com.bq.zowi` (appId `edu.millanet.zowi`) | Android UI + MVP + Android adapters. `minSdk 21`, `targetSdk 34`, `compileSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`, AndroidX, Material, Gson, Retrofit 1.9, Bugsnag, RxJava 1 & 2. |
-| **zowi-core** | `java-library` + `kotlin.jvm` | `com.bq.zowi` (Kotlin) | Platform-agnostic domain: `api/` interfaces, `usecases/`, `models/`. Depends on RxJava2, Gson. Has JUnit + Mockito unit tests. Contains an (empty) `protocol/` placeholder package. |
-| **zowi-cli** | `application` + `kotlin.jvm` | `com.bq.zowi.cli.ZowiCliKt` | Standalone JVM CLI to drive the robot over serial/BT without Android. Depends on `:zowi-core`, `jSerialComm`, Gson, RxJava2. |
+| **app** | `com.android.application` | `edu.millanet.zowi` (mismo `applicationId`) | Android UI + MVP + Android adapters. `minSdk 21`, `targetSdk 34`, `compileSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`, AndroidX, Material, Gson, Retrofit 1.9, Bugsnag, RxJava 1 & 2. |
+| **zowi-core** | `java-library` + `kotlin.jvm` | `edu.millanet.zowi` (Kotlin) | Platform-agnostic domain: `api/` interfaces, `usecases/`, `models/`. Depends on RxJava2, Gson. Has JUnit + Mockito unit tests. Contains an (empty) `protocol/` placeholder package. |
+| **native** | CMake (NDK) | `native/ZowiDesktop` (submódulo) | Núcleo C++ de ZowiDesktop (`src/core`, `src/firmware`) compilado para Android más la capa JNI `edu.millanet.zowi.nativecore.NativeCore`. En migración: ver `.local/MIGRATION_PLAN.md`. |
+| **zowi-cli** | `application` + `kotlin.jvm` | `edu.millanet.zowi.cli.ZowiCliKt` | Standalone JVM CLI to drive the robot over serial/BT without Android. Depends on `:zowi-core`, `jSerialComm`, Gson, RxJava2. |
 
 Root build: AGP `8.6.0`, Kotlin `1.9.24`. Declared in `settings.gradle` (`rootProject.name = 'Zowi App'`).
 
@@ -144,7 +145,7 @@ not manifest-registered).
 
 | Activity | Package | Purpose |
 |---|---|---|
-| `ZowiApplication` | `com.bq.zowi` | `Application`; initializes `AndroidDependencyInjector` singleton. |
+| `ZowiApplication` | `edu.millanet.zowi` | `Application`; initializes `AndroidDependencyInjector` singleton. |
 | `SplashViewActivity` | `views.splash` | Launcher; ZowiDesktop-style screen (picture with click animation, Continue / Exit, language chips). Continue → Home (active session) or Welcome. No auto-advance. Classic version: `docs/backup/splash_classic`. |
 | `WelcomeViewActivity` | `views.welcome` | Onboarding / "Start Wizard" entry. |
 | `WizardViewActivity` | `views.wizard` | Bluetooth pairing wizard (search → found → connect → name). |
