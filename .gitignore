@@ -15,3 +15,6 @@ local.properties
 .settings/org.eclipse.buildship.core.prefs
 aqtinstall.log
 local.properties
+
+# Copia de los recursos originales antes del cambio a verde
+backup/
