@@ -4,6 +4,8 @@ import android.bluetooth.BluetoothAdapter
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.res.AssetManager
+import edu.millanet.zowi.admin.SwitchableAchievementsController
+import edu.millanet.zowi.admin.SwitchableProjectController
 import edu.millanet.zowi.api.*
 import com.google.gson.Gson
 
@@ -24,8 +26,13 @@ class CoreAdapterProvider(
     val appController: AppController by lazy { AndroidCoreAppController(keyValueStore) }
     val gameController: GameController by lazy { AndroidCoreGameController(keyValueStore, gson) }
     val rankingController: RankingController by lazy { AndroidCoreRankingController(keyValueStore, gson) }
-    val achievementsController: AchievementsController by lazy { AndroidCoreAchievementsController(keyValueStore, assetProvider, gson) }
-    val projectController: ProjectController by lazy { AndroidCoreProjectController(keyValueStore, assetProvider, gson) }
+    /** Los logros tal como están guardados (la pantalla de Logros enseña lo que de verdad se ha ganado). */
+    val achievementsStore: AchievementsController by lazy { AndroidCoreAchievementsController(keyValueStore, assetProvider, gson) }
+    /** Los logros para el resto de la app: respetan los interruptores de administración (`AdminSwitches`). */
+    val achievementsController: AchievementsController by lazy { SwitchableAchievementsController(achievementsStore) }
+    val projectController: ProjectController by lazy {
+        SwitchableProjectController(AndroidCoreProjectController(keyValueStore, assetProvider, gson))
+    }
     val assetController: AssetController by lazy { AndroidCoreAssetController(assetProvider) }
     val zowiDataController: ZowiDataController by lazy { AndroidCoreZowiDataController(btConnectionController) }
     val kitonNetworkController: KitonNetworkController by lazy { AndroidCoreKitonNetworkController(gson) }

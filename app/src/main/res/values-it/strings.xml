@@ -491,4 +491,17 @@
     <string name="settings_exit_dialog_description">Vuoi chiudere Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">NON USCIRE</string>
     <string name="settings_exit_dialog_button_ok">ESCI</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Opzioni di amministrazione (fino alla chiusura dell\'app)</string>
+    <string name="admin_option_lock_content">I risultati bloccano ciò che non è stato ottenuto</string>
+    <string name="admin_option_achievements">Risultati attivati</string>
+    <string name="admin_option_quiz_wait">Attendere dopo un quiz non superato</string>
+    <string name="admin_options_taps_left">Mancano %1$d tocchi alle opzioni di amministrazione.</string>
+    <string name="achievements_lock_on">I risultati bloccano di nuovo le parti dell\'app non ancora ottenute.</string>
+    <string name="achievements_lock_off">I risultati non bloccano più nulla: è tutto disponibile.</string>
+    <string name="achievements_layer_on">I risultati sono attivati.</string>
+    <string name="achievements_layer_off">I risultati sono disattivati.</string>
+    <string name="quiz_block_on">Se non superi un quiz, dovrai aspettare un po\' per riprovarlo.</string>
+    <string name="quiz_block_off">I quiz non si bloccano più: puoi ripeterli quando vuoi.</string>
 </resources>

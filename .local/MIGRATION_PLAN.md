@@ -467,6 +467,8 @@ columna **Decisión** se rellena entonces.
 | Configuración por capas (sistema, entorno, usuario) | `app_config.properties` | `config.json` en capas | se estudia (D14) |
 | Proyectos de aprendizaje | `assets/projects/*.json` | `projects/` (11 proyectos) | los de Desktop (D10) |
 | Logros | `initial_list.json` | 28 logros con candados | los 28 de Desktop (D13) |
+| Atajos de administración (`Ctrl+Shift+L/A/Q`) | también 7 toques en la versión y ↑ ↑ ↓ ↓ ← → ← → con el mando; permitidos en las versiones de depuración o con `achievements_allow_shortcuts=true` en `app_config.properties` | solo teclado; los permite el fichero del sistema | hecho (2026-12-08, TN3). Cuando se decidan las capas (D14) el permiso saldrá de ahí. Falta el panel DEV (`Ctrl+D`, TN4) |
+| Truco de Logros (esquinas) | también ↓ ← ↑ → ↑ ← con el mando | solo esquinas | Android lo amplía por la TV (`achievements_easter_egg` en las dos) |
 
 ## Verificación
 
@@ -537,3 +539,4 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
 | 2026-12-08 | Submódulo subido a `dd7150c` (Desktop movió la orquestación a `ConnectionController`); 30 tests del núcleo pasan en el equipo y en la tableta; F1.5 pasa a tener un puente JNI pendiente en lugar de una reescritura |
 | 2026-12-08 | F1.5: puente JNI de `ConnectionController` con bucle nativo (`CoreLoop`), transporte con «peer» y conversión UTF-8; F1.2: errores de C++ contenidos (`ZOWI_GUARD`). 17 tests instrumentados en la tableta |
 | 2026-12-08 | F1.3: órdenes del robot desde el núcleo (`NativeWireEncoder`, costura `WireEncoder`); tabla de divergencias de las órdenes; aleteo a 12 en las dos apps; submódulo a `33d4758`; pregunta 5 resuelta; `message_parser` se retira con F1.5 |
+| 2026-12-08 | Divergencias: atajos de administración y truco de Logros con el mando (TODO TN3; panel DEV pendiente, TN4) |

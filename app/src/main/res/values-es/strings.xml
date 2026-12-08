@@ -492,4 +492,17 @@
     <string name="settings_exit_dialog_button_cancel">NO SALIR</string>
     <string name="settings_exit_dialog_button_ok">SALIR</string>
     <string name="welcome_know_more_unavailable">No hay navegador disponible en este dispositivo.</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Opciones de administración (hasta cerrar la app)</string>
+    <string name="admin_option_lock_content">Los logros bloquean lo que no se ha ganado</string>
+    <string name="admin_option_achievements">Logros activados</string>
+    <string name="admin_option_quiz_wait">Esperar tras suspender un cuestionario</string>
+    <string name="admin_options_taps_left">Te faltan %1$d toques para las opciones de administración.</string>
+    <string name="achievements_lock_on">Los logros vuelven a bloquear los elementos de la aplicación no logrados.</string>
+    <string name="achievements_lock_off">Los logros ya no bloquean nada: todo está disponible.</string>
+    <string name="achievements_layer_on">Los logros están activados.</string>
+    <string name="achievements_layer_off">Los logros están desactivados.</string>
+    <string name="quiz_block_on">Si fallas un cuestionario, tendrás que esperar un rato para repetirlo.</string>
+    <string name="quiz_block_off">Los cuestionarios ya no se bloquean: puedes repetirlos cuando quieras.</string>
 </resources>

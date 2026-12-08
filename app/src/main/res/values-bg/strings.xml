@@ -469,4 +469,17 @@
     <string name="settings_exit_dialog_button_cancel">НЕ ИЗЛИЗАЙ</string>
     <string name="settings_exit_dialog_button_ok">ИЗЛЕЗ</string>
     <string name="welcome_know_more_unavailable">На това устройство няма браузър.</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Администраторски настройки (до затваряне на приложението)</string>
+    <string name="admin_option_lock_content">Постиженията заключват неспеченото</string>
+    <string name="admin_option_achievements">Постиженията са включени</string>
+    <string name="admin_option_quiz_wait">Изчакване след неуспешен въпросник</string>
+    <string name="admin_options_taps_left">Остават %1$d докосвания до администраторските настройки.</string>
+    <string name="achievements_lock_on">Постиженията отново заключват елементите на приложението, които още не са спечелени.</string>
+    <string name="achievements_lock_off">Постиженията вече не заключват нищо: всичко е достъпно.</string>
+    <string name="achievements_layer_on">Постиженията са включени.</string>
+    <string name="achievements_layer_off">Постиженията са изключени.</string>
+    <string name="quiz_block_on">Ако сгрешиш тест, ще трябва да почакаш малко, преди да го повториш.</string>
+    <string name="quiz_block_off">Тестовете вече не се заключват: можеш да ги повтаряш, когато искаш.</string>
 </resources>

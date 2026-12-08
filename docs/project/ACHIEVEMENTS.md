@@ -1,5 +1,17 @@
 # Achievements System - Documentation
 
+## Table of contents
+
+- [Overview](#overview)
+- [Main Components](#main-components)
+- [Workflow](#workflow)
+- [Admin options and shortcuts](#admin-options-and-shortcuts)
+- [Data: Initial Achievements List](#data-initial-achievements-list)
+- [How to Modify Achievements](#how-to-modify-achievements)
+- [Technical Considerations](#technical-considerations)
+- [Debugging](#debugging)
+- [Unlock Conditions for Each Achievement](#unlock-conditions-for-each-achievement)
+
 ## Overview
 
 The achievements system in the Zowi app is a mechanism that allows users to unlock and track different achievements based on their actions. Achievements are organized into three categories: movements, animations, and games.
@@ -224,7 +236,7 @@ Location: [edu/millanet/zowi/wireframes/achievements/AchievementsWireframeImpl.j
 ### Flow 3: Easter egg (unlock all)
 
 ```
-1. User presses a special key combination
+1. User touches the three hidden corners (or ↓ ← ↑ → ↑ ← with the remote; see Admin options and shortcuts)
    ↓
 2. AchievementsPresenterImpl.easterEggCombinationPressed()
    ↓
@@ -240,6 +252,44 @@ Location: [edu/millanet/zowi/wireframes/achievements/AchievementsWireframeImpl.j
    ↓
 8. All unlocked achievements are displayed on screen
 ```
+
+---
+
+## Admin options and shortcuts
+
+The same switches as ZowiDesktop's keyboard shortcuts (`Ctrl+Shift+L/A/Q`, see its `ACHIEVEMENTS_HOWTO.md`),
+reachable on a tablet, a phone, a keyboard and a Smart TV. They last **until the app is closed** (nothing is
+saved) and announce the new state with a message.
+
+| Switch | Desktop key | Off means |
+|---|---|---|
+| Achievements lock what has not been earned | `Ctrl+Shift+L` | Everything locked by achievements is open (gamepad buttons, Timeline tiles, Mouths Editor). Achievements are still earned and announced. |
+| Achievements on | `Ctrl+Shift+A` | The whole layer is off: nothing is locked, nothing is earned, no notice, no robot celebration, and the Achievements button on Home is hidden. What was earned is kept and comes back. |
+| Wait after failing a quiz | `Ctrl+Shift+Q` | No quiz is blocked and none gets blocked. |
+
+**How to reach them**
+
+| Device | How |
+|---|---|
+| Keyboard (any screen) | `Ctrl+Shift+L`, `Ctrl+Shift+A`, `Ctrl+Shift+Q`, as in Desktop. |
+| Touch (any screen) | **7 taps** in a row on the version label (top left), like the "build number" of Android's developer options. From the 3rd tap it says how many are left. Opens a dialog with the three switches. |
+| TV remote or arrow keys (any screen) | **↑ ↑ ↓ ↓ ← → ← →** opens the same dialog, which works with the D-pad. |
+
+They exist only when allowed: always in **debug builds**; in other builds only if `assets/app_config.properties`
+sets `achievements_allow_shortcuts=true` (Desktop uses its system config file for this; Android has none yet,
+see D14 in `.local/MIGRATION_PLAN.md`).
+
+**Easter egg (unlock everything)** on the Achievements screen: touch the three hidden corner areas in order —
+**bottom-left, top-right, top-left** — or, with the remote or the arrow keys, **↓ ← ↑ → ↑ ←** (the same corners).
+`achievements_easter_egg=false` in `app_config.properties` turns it off.
+
+Implementation: `zowi-core` `admin/` (`AdminSwitches`, `SwitchableAchievementsController`,
+`SwitchableProjectController`, `KeySequenceDetector`, with tests) and `app` `utils/AdminShortcuts.java`, wired in
+`BaseActivity` (`dispatchKeyEvent`, `dispatchTouchEvent`). The Achievements screen gets the real store
+(`provideAchievementsStore()`), every other screen the switchable one. When Android touches the first arrow to
+leave touch mode it does not deliver it to the app, so each sequence is matched without its first key.
+
+Not done yet: Desktop's `Ctrl+D` DEV panel (see TN4 in `.local/TODO.md`).
 
 ---
 

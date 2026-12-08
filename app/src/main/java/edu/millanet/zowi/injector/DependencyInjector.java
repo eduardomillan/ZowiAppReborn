@@ -73,6 +73,9 @@ public abstract class DependencyInjector {
 
     public abstract AchievementsController provideAchievementsController();
 
+    /** Los logros guardados, sin los interruptores de administración (solo la pantalla de Logros). */
+    public abstract AchievementsController provideAchievementsStore();
+
     public abstract AppController provideAppController();
 
     public abstract ProjectController provideProjectController();
@@ -124,7 +127,7 @@ public abstract class DependencyInjector {
     }
 
     public AchievementsPresenter provideAchievementsPresenter() {
-        return new AchievementsPresenterImpl(provideSessionController(), provideBTConnectionController(), provideConnectToZowiInteractor(), provideMeasureZowiBatteryLevelInteractor(), provideCheckInstalledZowiAppInteractor(), provideSendAppToZowiInteractor(), provideSendCommandToZowiInteractor(), provideFactoryFirmwarePath(), provideUiScheduler(), provideAchievementsController());
+        return new AchievementsPresenterImpl(provideSessionController(), provideBTConnectionController(), provideConnectToZowiInteractor(), provideMeasureZowiBatteryLevelInteractor(), provideCheckInstalledZowiAppInteractor(), provideSendAppToZowiInteractor(), provideSendCommandToZowiInteractor(), provideFactoryFirmwarePath(), provideUiScheduler(), provideAchievementsStore());
     }
 
     public PadPresenter providePadPresenter() {

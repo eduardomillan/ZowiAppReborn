@@ -492,4 +492,17 @@
     <string name="settings_exit_dialog_button_cancel">NE PAS QUITTER</string>
     <string name="settings_exit_dialog_button_ok">QUITTER</string>
     <string name="welcome_know_more_unavailable">Aucun navigateur disponible sur cet appareil.</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Options d\'administration (jusqu\'à la fermeture de l\'application)</string>
+    <string name="admin_option_lock_content">Les récompenses bloquent ce qui n\'est pas gagné</string>
+    <string name="admin_option_achievements">Récompenses activées</string>
+    <string name="admin_option_quiz_wait">Attendre après un questionnaire raté</string>
+    <string name="admin_options_taps_left">Encore %1$d appuis pour les options d\'administration.</string>
+    <string name="achievements_lock_on">Les récompenses bloquent de nouveau les éléments de l\'application non gagnés.</string>
+    <string name="achievements_lock_off">Les récompenses ne bloquent plus rien : tout est disponible.</string>
+    <string name="achievements_layer_on">Les récompenses sont activées.</string>
+    <string name="achievements_layer_off">Les récompenses sont désactivées.</string>
+    <string name="quiz_block_on">Si tu rates un quiz, tu devras attendre un peu pour le refaire.</string>
+    <string name="quiz_block_off">Les quiz ne se bloquent plus : tu peux les refaire quand tu veux.</string>
 </resources>

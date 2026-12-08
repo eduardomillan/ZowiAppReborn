@@ -19,6 +19,8 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
     private static final String VERSION_BADGE_TAG = "app_version_badge";
     private T presenter;
     private boolean permissionsRequested = false;
+    /** Atajos de administración (teclado, 7 toques en la versión, flechas del mando). */
+    private edu.millanet.zowi.utils.AdminShortcuts adminShortcuts;
 
     protected abstract T resolvePresenter();
 
@@ -26,6 +28,21 @@ public abstract class BaseActivity<T extends BasePresenter<?, ?>> extends AppCom
     protected void onCreate(Bundle bundle) {
         super.onCreate(bundle);
         this.presenter = (T) resolvePresenter();
+        this.adminShortcuts = new edu.millanet.zowi.utils.AdminShortcuts(this);
+    }
+
+    @Override
+    public boolean dispatchKeyEvent(android.view.KeyEvent event) {
+        if (adminShortcuts != null && adminShortcuts.onKey(event)) return true;
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(android.view.MotionEvent event) {
+        if (adminShortcuts != null) {
+            adminShortcuts.onTouch(event, getWindow().getDecorView().findViewWithTag(VERSION_BADGE_TAG));
+        }
+        return super.dispatchTouchEvent(event);
     }
 
     @Override // androidx.appcompat.app.AppCompatActivity, android.app.Activity

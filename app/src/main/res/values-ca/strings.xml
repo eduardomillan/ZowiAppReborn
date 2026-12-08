@@ -469,4 +469,17 @@
     <string name="settings_exit_dialog_button_cancel">NO SORTIS</string>
     <string name="settings_exit_dialog_button_ok">SURT</string>
     <string name="welcome_know_more_unavailable">No hi ha cap navegador disponible en aquest dispositiu.</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Opcions d\'administració (fins a tancar l\'aplicació)</string>
+    <string name="admin_option_lock_content">Els assoliments bloquegen el que no s\'ha aconseguit</string>
+    <string name="admin_option_achievements">Assoliments activats</string>
+    <string name="admin_option_quiz_wait">Esperar després de suspendre un qüestionari</string>
+    <string name="admin_options_taps_left">Et falten %1$d tocs per a les opcions d\'administració.</string>
+    <string name="achievements_lock_on">Els assoliments tornen a bloquejar els elements de l\'aplicació no aconseguits.</string>
+    <string name="achievements_lock_off">Els assoliments ja no bloquegen res: tot està disponible.</string>
+    <string name="achievements_layer_on">Els assoliments estan activats.</string>
+    <string name="achievements_layer_off">Els assoliments estan desactivats.</string>
+    <string name="quiz_block_on">Si falles un qüestionari, hauràs d\'esperar una estona per repetir-lo.</string>
+    <string name="quiz_block_off">Els qüestionaris ja no es bloquegen: pots repetir-los quan vulgues.</string>
 </resources>

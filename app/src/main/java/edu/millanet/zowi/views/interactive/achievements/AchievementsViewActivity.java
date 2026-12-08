@@ -21,7 +21,7 @@ import edu.millanet.zowi.wireframes.achievements.AchievementsWireframe;
 import java.util.List;
 
 /* JADX INFO: loaded from: classes.dex */
-public class AchievementsViewActivity extends InteractiveBaseActivity<AchievementsPresenter> implements AchievementsView {
+public class AchievementsViewActivity extends InteractiveBaseActivity<AchievementsPresenter> implements AchievementsView, edu.millanet.zowi.utils.AdminShortcuts.SequenceListener {
     private RecyclerView animationsRecyclerView;
     private RecyclerView gamesRecyclerView;
     private Button homeButton;
@@ -61,12 +61,14 @@ public class AchievementsViewActivity extends InteractiveBaseActivity<Achievemen
                 ((AchievementsPresenter) AchievementsViewActivity.this.getPresenter()).homeButtonPressed();
             }
         });
+        // El truco de las esquinas se puede apagar (`achievements_easter_egg=false` en app_config.properties).
+        final boolean easterEgg = edu.millanet.zowi.utils.AdminShortcuts.easterEggEnabled(this);
         this.unlocker1 = (Button) findViewById(R.id.unlocker_button1);
         this.unlocker1.setOnTouchListener(new View.OnTouchListener() { // from class: edu.millanet.zowi.views.interactive.achievements.AchievementsViewActivity.2
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 Grove.d("EASTER EGG: unlock 1", new Object[0]);
-                AchievementsViewActivity.this.unlockerCondition1 = true;
+                AchievementsViewActivity.this.unlockerCondition1 = easterEgg;
                 return false;
             }
         });
@@ -86,10 +88,8 @@ public class AchievementsViewActivity extends InteractiveBaseActivity<Achievemen
             @Override // android.view.View.OnTouchListener
             public boolean onTouch(View view, MotionEvent motionEvent) {
                 Grove.d("EASTER EGG: unlock 3", new Object[0]);
-                if (AchievementsViewActivity.this.unlockerCondition1 && AchievementsViewActivity.this.unlockerCondition2 && !AchievementsViewActivity.this.achievementsUnlocked) {
-                    ((AchievementsPresenter) AchievementsViewActivity.this.getPresenter()).easterEggCombinationPressed();
-                    AchievementsViewActivity.this.achievementsUnlocked = true;
-                    Grove.d("EASTER EGG unlocked!!!", new Object[0]);
+                if (AchievementsViewActivity.this.unlockerCondition1 && AchievementsViewActivity.this.unlockerCondition2) {
+                    unlockEverything();
                 }
                 return false;
             }
@@ -176,5 +176,22 @@ public class AchievementsViewActivity extends InteractiveBaseActivity<Achievemen
         public void destroyItem(View container, int position, Object object) {
             ((ViewPager) container).removeView((View) object);
         }
+    }
+
+    /** El truco de las esquinas con las flechas del mando de la TV o del teclado: ↓ ← ↑ → ↑ ←. */
+    @Override
+    public void onKeySequence(String name) {
+        if (edu.millanet.zowi.utils.AdminShortcuts.SEQUENCE_CORNERS.equals(name)
+                && edu.millanet.zowi.utils.AdminShortcuts.easterEggEnabled(this)) {
+            unlockEverything();
+        }
+    }
+
+    /** Desbloquea todos los logros (una sola vez por pantalla). */
+    private void unlockEverything() {
+        if (this.achievementsUnlocked) return;
+        ((AchievementsPresenter) getPresenter()).easterEggCombinationPressed();
+        this.achievementsUnlocked = true;
+        Grove.d("EASTER EGG unlocked!!!", new Object[0]);
     }
 }

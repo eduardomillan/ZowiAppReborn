@@ -447,4 +447,17 @@
     <string name="settings_exit_dialog_button_cancel">DO NOT EXIT</string>
     <string name="settings_exit_dialog_button_ok">EXIT</string>
     <string name="welcome_know_more_unavailable">Web page not available on this device.</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Admin options (until the app is closed)</string>
+    <string name="admin_option_lock_content">Achievements lock what has not been earned</string>
+    <string name="admin_option_achievements">Achievements on</string>
+    <string name="admin_option_quiz_wait">Wait after failing a quiz</string>
+    <string name="admin_options_taps_left">%1$d more taps to the admin options.</string>
+    <string name="achievements_lock_on">Achievements lock the parts of the app you have not earned again.</string>
+    <string name="achievements_lock_off">Achievements no longer lock anything: everything is available.</string>
+    <string name="achievements_layer_on">Achievements are turned on.</string>
+    <string name="achievements_layer_off">Achievements are turned off.</string>
+    <string name="quiz_block_on">If you fail a quiz, you will have to wait a while to try again.</string>
+    <string name="quiz_block_off">Quizzes no longer lock: you can try them again whenever you want.</string>
 </resources>

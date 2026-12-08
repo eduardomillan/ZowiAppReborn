@@ -491,4 +491,17 @@
     <string name="settings_exit_dialog_description">Möchtest du Zowi App schließen?</string>
     <string name="settings_exit_dialog_button_cancel">NICHT BEENDEN</string>
     <string name="settings_exit_dialog_button_ok">BEENDEN</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Verwaltungsoptionen (bis die App geschlossen wird)</string>
+    <string name="admin_option_lock_content">Errungenschaften sperren, was noch nicht verdient ist</string>
+    <string name="admin_option_achievements">Errungenschaften eingeschaltet</string>
+    <string name="admin_option_quiz_wait">Nach einem nicht bestandenen Quiz warten</string>
+    <string name="admin_options_taps_left">Noch %1$d Mal tippen bis zu den Verwaltungsoptionen.</string>
+    <string name="achievements_lock_on">Errungenschaften sperren wieder die Teile der App, die du noch nicht verdient hast.</string>
+    <string name="achievements_lock_off">Errungenschaften sperren nichts mehr: alles ist verfügbar.</string>
+    <string name="achievements_layer_on">Errungenschaften sind eingeschaltet.</string>
+    <string name="achievements_layer_off">Errungenschaften sind ausgeschaltet.</string>
+    <string name="quiz_block_on">Wenn du ein Quiz nicht bestehst, musst du eine Weile warten, bevor du es wiederholen kannst.</string>
+    <string name="quiz_block_off">Quizze werden nicht mehr gesperrt: Du kannst sie wiederholen, wann du willst.</string>
 </resources>

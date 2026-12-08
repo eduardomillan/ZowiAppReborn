@@ -4,6 +4,18 @@ La app funciona en televisores con Android TV usando el mando a distancia (cruce
 y tablets no cambia nada: el modo TV solo se activa cuando `DeviceUtils.isTelevision()` es cierto
 (`UiModeManager` en modo televisión o característica `leanback`).
 
+## Contenido
+
+- [Instalación y lanzador](#instalación-y-lanzador)
+- [Qué cambia en modo TV](#qué-cambia-en-modo-tv)
+- [Detalles de implementación](#detalles-de-implementación)
+- [Resalte de foco](#resalte-de-foco)
+- [Dónde está el foco (`TvFocusManager`)](#dónde-está-el-foco-tvfocusmanager)
+- [Asistente (wizard) y bienvenida](#asistente-wizard-y-bienvenida)
+- [Cómo probarlo](#cómo-probarlo)
+- [Atajos de administración y truco de Logros](#atajos-de-administración-y-truco-de-logros)
+- [Pendiente](#pendiente)
+
 ## Instalación y lanzador
 
 - El manifiesto declara `LEANBACK_LAUNCHER` y `android:banner` (`tv_banner.png`, 640x360 en xhdpi y 960x540 en xxhdpi, con el logo y el nombre),
@@ -80,6 +92,19 @@ adb shell input keyevent KEYCODE_DPAD_RIGHT   # también DOWN, LEFT, UP, CENTER
 
 Para forzar el modo TV en un móvil o emulador, devuelve `true` al principio de
 `DeviceUtils.isTelevision()` mientras pruebas (no lo dejes confirmado).
+
+## Atajos de administración y truco de Logros
+
+Con el mando no se puede tocar la etiqueta de la versión ni las esquinas invisibles, así que hay secuencias de
+flechas (detalle en [`ACHIEVEMENTS.md`](ACHIEVEMENTS.md#admin-options-and-shortcuts)):
+
+- **↑ ↑ ↓ ↓ ← → ← →** en cualquier pantalla: opciones de administración (bloqueo por logros, capa de logros,
+  espera tras suspender un cuestionario). Solo en versiones de depuración o con
+  `achievements_allow_shortcuts=true`.
+- **↓ ← ↑ → ↑ ←** en la pantalla de Logros: el truco que lo desbloquea todo (las mismas esquinas).
+
+Probado en la tableta con `adb shell input keyevent 19 19 20 20 21 22 21 22`: el diálogo se abre y se maneja
+con la cruceta.
 
 ## Pendiente
 

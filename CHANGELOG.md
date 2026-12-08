@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+- Admin options, like Zowi Desktop's shortcuts: turn the achievements locking, the whole achievements layer or the wait after a failed quiz on or off until the app is closed. Ctrl+Shift+L/A/Q on a keyboard, 7 taps on the version label, or ↑ ↑ ↓ ↓ ← → ← → on a TV remote. Only in debug builds or when the app configuration allows it.
+- The Achievements easter egg also works with a TV remote: ↓ ← ↑ → ↑ ←.
+
 ### Changed
 - New app icon and Smart TV banner: Zowi with a graduation cap among the clouds. On Android 8 and later the icon adapts to the launcher's shape.
 - The app now needs Android 6.0 or newer (it was Android 5.0).

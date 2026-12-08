@@ -491,4 +491,17 @@
     <string name="settings_exit_dialog_description">Хочешь закрыть Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">НЕ ВЫХОДИТЬ</string>
     <string name="settings_exit_dialog_button_ok">ВЫЙТИ</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Настройки администратора (до закрытия приложения)</string>
+    <string name="admin_option_lock_content">Достижения блокируют то, что ещё не получено</string>
+    <string name="admin_option_achievements">Достижения включены</string>
+    <string name="admin_option_quiz_wait">Ждать после проваленного теста</string>
+    <string name="admin_options_taps_left">Осталось нажатий до настроек администратора: %1$d.</string>
+    <string name="achievements_lock_on">Достижения снова блокируют части приложения, которые ещё не получены.</string>
+    <string name="achievements_lock_off">Достижения больше ничего не блокируют: всё доступно.</string>
+    <string name="achievements_layer_on">Достижения включены.</string>
+    <string name="achievements_layer_off">Достижения выключены.</string>
+    <string name="quiz_block_on">Если не пройдёшь тест, придётся немного подождать, прежде чем повторить его.</string>
+    <string name="quiz_block_off">Тесты больше не блокируются: можно повторять их когда угодно.</string>
 </resources>

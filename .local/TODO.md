@@ -33,8 +33,9 @@ cambios de comportamiento.
    que probablemente ya no existe. Apuntarlos a la documentación de ZowiDesktop.
 4. **TM1** — Migración a un espejo de ZowiDesktop. Es el trabajo grande; se sigue en
    `MIGRATION_PLAN.md`. En curso: F1.3 (las órdenes del robot ya salen del núcleo); F1.2 y el puente de F1.5 hechos, falta probarlos con el robot real.
-6. **TM2** — Probar en un Smart TV real todo el trabajo de foco y de mando a distancia.
-7. **TM3** — Comprobar la fila de 9 banderas de la splash en móviles pequeños.
+5. **TM2** — Probar en un Smart TV real todo el trabajo de foco y de mando a distancia.
+6. **TM3** — Comprobar la fila de 9 banderas de la splash en móviles pequeños.
+7. **TN4** — Panel DEV (`Ctrl+D` de Desktop), cuando la app use `NativeConnection` (F1.5).
 8. **TC4** — Separar «Juegos» de Inicio y de Logros solo si se quiere un texto distinto en cada una.
 
 **Aplazados:** nada por ahora.
@@ -87,6 +88,16 @@ cambios de comportamiento.
   de la empresa original. Ver la sección «Derechos de autor» de
   `docs/project/PLAY_STORE_HOWTO.md`. Parte de este trabajo se reduce con la migración al núcleo de
   Desktop (`MIGRATION_PLAN.md`, riesgo de copyright). Borrado `com.bq.robotic.protocolSTK500v1` (9 ficheros de BQ sin uso; la app usa `Stk500Uploader`).
+
+- [X]  **TN3.** Opciones de administración como los atajos de ZowiDesktop (2026-12-08): los tres
+  interruptores de los logros (`Ctrl+Mayús+L/A/Q` con teclado), 7 toques en la etiqueta de la versión
+  (como el «número de compilación» de Android) o ↑ ↑ ↓ ↓ ← → ← → con el mando de la TV; y el truco de Logros
+  también con el mando (↓ ← ↑ → ↑ ←). Solo en versiones de depuración o con
+  `achievements_allow_shortcuts=true`. Probado en la tableta (toques, mando y diálogo). Ver
+  `docs/project/ACHIEVEMENTS.md`.
+- [ ]  **TN4.** Panel DEV de Desktop (`Ctrl+D`: conexión, batería, App ID, registro en vivo). Esperar a que
+  la app use `NativeConnection` (F1.5), que es de donde saldrían los datos; hacerlo antes sería sobre el
+  Bluetooth Kotlin que se va a retirar.
 
 - [X]  **TN2.** CI sin emulador, de dos formas: flujo manual de GitHub Actions (`.github/workflows/ci.yml`,
   `workflow_dispatch`, como los de ZowiDesktop) y el script `scripts/ci.sh`, que hace lo mismo en local

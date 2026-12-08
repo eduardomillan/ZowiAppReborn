@@ -206,6 +206,11 @@ public class HomeViewActivity extends InteractiveBaseActivity<HomePresenter> imp
     @Override // edu.millanet.zowi.views.interactive.InteractiveBaseActivity, edu.millanet.zowi.views.BaseActivity, androidx.fragment.app.FragmentActivity, android.app.Activity
     protected void onResume() {
         super.onResume();
+        // Con la capa de logros apagada (opciones de administración) no se enseña el botón de Logros, como en Desktop.
+        View achievementsButton = findResolvedView("activity_home_achievements_button", R.id.activity_home_achievements_button);
+        if (achievementsButton != null) {
+            achievementsButton.setVisibility(edu.millanet.zowi.admin.AdminSwitches.current.getLayerEnabled() ? View.VISIBLE : View.GONE);
+        }
     }
 
     /* JADX INFO: Access modifiers changed from: protected */

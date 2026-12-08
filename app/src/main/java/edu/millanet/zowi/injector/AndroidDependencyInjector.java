@@ -153,6 +153,11 @@ public class AndroidDependencyInjector extends DependencyInjector {
     }
 
     @Override
+    public AchievementsController provideAchievementsStore() {
+        return coreProvider.getAchievementsStore();
+    }
+
+    @Override
     public AppController provideAppController() {
         return coreProvider.getAppController();
     }

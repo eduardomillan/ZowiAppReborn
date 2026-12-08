@@ -491,4 +491,17 @@
     <string name="settings_exit_dialog_description">Queres fechar a Zowi App?</string>
     <string name="settings_exit_dialog_button_cancel">NÃO SAIR</string>
     <string name="settings_exit_dialog_button_ok">SAIR</string>
+
+    <!-- Opciones de administración (como los atajos de ZowiDesktop): ver docs/project/ACHIEVEMENTS.md -->
+    <string name="admin_options_title">Opções de administração (até fechar a app)</string>
+    <string name="admin_option_lock_content">As conquistas bloqueiam o que não foi ganho</string>
+    <string name="admin_option_achievements">Conquistas ativadas</string>
+    <string name="admin_option_quiz_wait">Esperar depois de falhar um questionário</string>
+    <string name="admin_options_taps_left">Faltam %1$d toques para as opções de administração.</string>
+    <string name="achievements_lock_on">As conquistas voltam a bloquear as partes da app que ainda não ganhaste.</string>
+    <string name="achievements_lock_off">As conquistas já não bloqueiam nada: está tudo disponível.</string>
+    <string name="achievements_layer_on">As conquistas estão ativadas.</string>
+    <string name="achievements_layer_off">As conquistas estão desativadas.</string>
+    <string name="quiz_block_on">Se falhares um questionário, terás de esperar um pouco para o repetir.</string>
+    <string name="quiz_block_off">Os questionários já não se bloqueiam: podes repeti-los quando quiseres.</string>
 </resources>
