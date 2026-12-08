@@ -136,7 +136,7 @@
     <string name="gamepad_label">Tableau de bord</string>
     <string name="games_achievement_unlock_text">Tu as débloqué :</string>
     <string name="games_achievement_unlock_title">Bravo !</string>
-    <string name="games_box_title">Jouer</string>
+    <string name="games_box_title">Jeux</string>
     <string name="games_continue_button">CONTINUER</string>
     <string name="games_play_button">JOUER</string>
     <string name="games_points_earned_disable_ranking_subtitle">Ce score ne te permet pas d’intégrer le palmarès...</string>

@@ -136,7 +136,7 @@
     <string name="gamepad_label">GamePad</string>
     <string name="games_achievement_unlock_text">Has desbloqueado:</string>
     <string name="games_achievement_unlock_title">¡Muy bien!</string>
-    <string name="games_box_title">Juega</string>
+    <string name="games_box_title">Juegos</string>
     <string name="games_continue_button">CONTINUAR</string>
     <string name="games_play_button">JUGAR</string>
     <string name="games_points_earned_disable_ranking_subtitle">Con esta puntuación aún no entras en el ranking…</string>

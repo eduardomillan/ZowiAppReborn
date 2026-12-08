@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gamepad_how_to_play_text">Mou %1$s amb les fletxes de l\'esquerra. O descobreix els seus moviments combinats prement els botons de la dreta.\nProva les animacions divertides i canvia els gestos de la seva boca.\nQuant més juguis, més coses podrà fer!</string>
+    <string name="projects_dialog_failure_wrong_answer_penalty">Has d\'esperar %1$s minuts abans de tornar-ho a provar.\nÉs un bon moment per tornar-ho a llegir...</string>
+    <string name="projects_reprogram_description">En reprogramar %1$s, les funcions dels seus botons canviaran.\nAixò passa perquè, per guardar alguna cosa nova a la memòria, %1$s ha d\'oblidar el que sabia fer abans.\nPerò no et preocupis! Quan surtis del projecte podràs restaurar les funcions originals.</string>
+    <string name="ranking_dialog_empty_list_description">Encara no has aconseguit entrar al rànquing. Quan aconsegueixis una puntuació especialment bona, podràs veure aquí el teu nom.\nPer què no ho proves ara?</string>
+    <string name="zowi_says_how_to_play_text">%1$s farà una seqüència de moviments. Recorda-la bé! Després l\'has de repetir prement els botons amb el dibuix de cada moviment.\n\nSi la repeteixes bé, %1$s afegirà un moviment més. Quants més n\'encertis, més punts guanyaràs per entrar al rànquing.</string>
+</resources>

@@ -56,7 +56,7 @@
     <string name="projects_reprogram_description">The functions of %1$s will change on reprogramming, so it will perform different actions when you press the buttons!\nBut don\'t worry, when you quit the project, you\'ll be able to restore the original functions.</string>
     <string name="achievements_movements">Movements</string>
     <string name="achievements_animations">Animations</string>
-    <string name="games_box_title">Play</string>
+    <string name="games_box_title">Games</string>
     <string name="games_play_button">PLAY</string>
     <string name="games_continue_button">CONTINUE</string>
     <string name="games_achievement_unlock_title">Excellent!</string>
