@@ -243,9 +243,8 @@ writes bytes; a daemon thread (`zowi-bt-reader`) parses incoming lines split on 
 Telemetry is parsed in `AndroidCoreZowiDataController` (tokens `N/U/B/D/I` → `BehaviorSubject`s).
 
 **Legacy path (present but effectively dead code):** `com/bq/robotic/droid2ino/BluetoothConnection.java`
-(thread/Handler-based `AcceptThread`/`ConnectThread`/`ConnectedThread`) and `protocolSTK500v1/*`
-(STK500v1 firmware programmer: `STK500v1`, `Hex`, `Reader`) are leftovers from the decompiled APK,
-no longer referenced by app code. They remain as the firmware-flash surface and regression baseline
+(thread/Handler-based `AcceptThread`/`ConnectThread`/`ConnectedThread`) is a leftover from the decompiled APK,
+no longer referenced by app code. It remains as a regression baseline
 (see `docs/project/bluetooth-regression-checklist.md`, `ZOWI_ROBOTICS.md`).
 
 ### 8.1 Bluetooth Architecture Diagram

@@ -89,33 +89,53 @@ implementaciones Android de esas interfaces (`AndroidCore*Controller`, `AndroidK
 `zowi-cli` es un CLI JVM. Ya existe `DesktopCommandConformanceTest`, que compara las órdenes del
 robot con las de Desktop.
 
-**ZowiDesktop hoy.** Núcleo C++20 sin Qt (`src/core`, 26 módulos `.cpp`), con su suite de tests
-(`src/core/tests`, 25 ficheros de test) y dependencia solo de `nlohmann_json`. Lo que depende de la
+**ZowiDesktop hoy.** Núcleo C++20 sin Qt (`src/core`, 27 módulos `.cpp`), con su suite de tests
+(`src/core/tests`, 26 ficheros de test) y dependencia solo de `nlohmann_json`. Lo que depende de la
 plataforma está detrás de dos interfaces que el anfitrión implementa: `zowi::BluetoothApi`
 (`bluetooth_api.h`) y `zowi::Scheduler` (`scheduler.h`). El flasheo (`src/firmware`, STK500v1)
 también es C++ estándar y pide un `BootloaderTransport`. `docs/project/ANDROID_VERSION.md` de
 Desktop ya describe esta ruta (NDK + JNI fino) y deja el puerto «sin empezar».
 
-**Correspondencia aproximada de módulos.** Es una primera lectura por nombres de fichero; la
-auditoría F1.1 la confirma o corrige.
+**Correspondencia de módulos (auditada el 2026-12-08).** Comparada contra el código de los dos
+lados, no solo por nombres. «Android hoy» es lo que se retirará en F1.7 cuando el módulo C++ pase
+los mismos casos.
 
-| Núcleo de Desktop (C++) | Equivalente actual en Android | Observación |
+| Núcleo de Desktop (C++) | Android hoy | Qué hay que saber |
 |---|---|---|
-| `protocol`, `robot_commands` | `models/commands/*`, `DesktopCommandConformanceTest` | Ya hay conformidad de órdenes |
-| `message_parser` | `protocol/MessageParser.kt` | |
-| `robot_state`, `robot_link` | `usecases/*` (batería, nombre, olvidar) | Desktop tiene más reglas (nombres `#` y `$`, longitud 10) |
-| `connection_rules`, `transport_manager` | `BTConnectionController`, `ConnectToZowiInteractor`, `FindZowisInteractor` | Desktop tiene máquina de situaciones; Android no |
-| `usb_probe` | — | Sin equivalente; USB en Android: decidido que sí (D12) |
-| `session_store`, `config_store` | `SessionController`, `KeyValueStore` | Formatos distintos: ver F1.4 |
+| `protocol.h`, `robot_commands` | `models/commands/*`, `DesktopCommandConformanceTest` | Ya hay conformidad de órdenes en Kotlin; por JNI ya se llama a `makeCommand` y `commandMouth` (F1.1) |
+| `message_parser` | `protocol/MessageParser.kt` | Port directo; comparten casos de test |
+| `robot_state`, `robot_link` | `usecases/MeasureZowiBatteryLevel`, `ChangeZowiName`, `ZowiDataController` | **`robot_link` ya funciona por JNI** (F1.2). Desktop tiene más reglas: nombres con `#` y `$`, longitud 10, batería baja avisada una sola vez |
+| `connection_rules`, `transport_manager` | `BTConnectionController`, `ConnectToZowiInteractor`, `FindZowisInteractor` | Desktop tiene la máquina de situaciones (7) y las reglas de transporte y de reconexión; Android no |
+| `usb_probe` | — | Sin equivalente; USB decidido que sí (D12) |
+| `session_store`, `config_store` | `SessionController`, `KeyValueStore` | Formatos distintos (F1.4). `config_store` trae las capas de configuración (D14) |
 | `translation_engine` | `strings.xml` (9 idiomas) | Ver [Preguntas abiertas](#preguntas-abiertas) |
-| `projects_store`, `projects_preferences_store`, `projects_progress` | `ProjectController`, `Project.kt`, `assets/projects/*.json` | Desktop: 11 proyectos en `projects/`, desbloqueo progresivo |
-| `achievements` | `AchievementsController`, `assets/achievements/initial_list.json` | Desktop: 28 logros y candados |
-| `ranking_store`, `ranking_online` | `RankingController` | |
+| `projects_store`, `projects_preferences_store`, `projects_progress` | `ProjectController`, `Project.kt`, `assets/projects/*.json` | Android: 11 proyectos (`01_…` a `11_…`). Desktop: 11 carpetas y un `index.json`, con desbloqueo progresivo |
+| `achievements` | `AchievementsController`, `assets/achievements/initial_list.json` | **Android: 17 logros; Desktop: 28 y candados** |
+| `ranking_store`, `ranking_online` | `RankingController` | Android solo guarda en local. El ranking mundial de Desktop es opcional y la lógica de red la pone el anfitrión: en Android habría que escribirla |
 | `zowi_dice`, `mouths_game` | `GameController` | |
-| `timeline_command`, `timeline_player`, `timeline_score` | `models/commands/TimelineCommand.kt` y presentadores | |
+| `timeline_command`, `timeline_player`, `timeline_score` | `models/commands/TimelineCommand.kt` y presentadores | La reproducción en Android vive en los presentadores (Java) |
 | `calibration_session` | `CalibrationCommand` y presentador | |
-| `movement_sequencer`, `key_map`, `app_logs`, `scheduler` | — | Sin equivalente directo |
-| `firmware_restore` + `src/firmware` | `protocol/Stk500Uploader.kt`, `IntelHex.kt`, `com.bq.robotic.protocolSTK500v1` | Dos implementaciones de STK500 en Android |
+| `movement_sequencer` | presentadores de pad y de juegos | Lógica de «mover N ciclos y parar» repartida en Java |
+| `key_map` | — | Solo teclado (CLI y escritorio). No se usa en Android |
+| `app_logs` | `Logger` (`zowi-core/api`) | Hay que enrutar el registro del núcleo al fichero de log de la app (F1.2) |
+| `diagnostics` | — | Es el `doctor` del CLI de Desktop. No se usa en Android salvo que se quiera una pantalla de diagnóstico |
+| `scheduler.h`, `bluetooth_api.h`, `device_info.h` | `AndroidBtAdapterController`, `Handler`/RxJava | Interfaces que el anfitrión implementa. En Android: `SppTransport` y `NativeRobotLink` (F1.2) |
+| `firmware_restore` + `src/firmware` (`stk500v1`, `firmware_installer`) | `protocol/Stk500Uploader.kt`, `IntelHex.kt` | **La app solo usa `Stk500Uploader`**. `com.bq.robotic.protocolSTK500v1` (9 ficheros, de BQ) **no lo llama nadie**: se puede borrar ya, sin esperar al núcleo (ayuda con el copyright, TN1) |
+
+**Sin equivalente en Desktop** (se decide caso por caso al llegar a su etapa):
+`KitonNetworkController` y `CheckInstalledZowiAppInteractor` (aviso de «sigo vivo» a un servidor de BQ y
+detección de la app antigua), y la capa Rx de `zowi-core` (`rx/RetryWithDelay`).
+
+**Hallazgos que cambian el plan:**
+
+1. `robot_link` y `transport_manager` no son una máquina completa: la que une todo es el
+   `RobotController` de la interfaz de Desktop (1131 líneas, con Qt). **Esa parte no está en el
+   núcleo.** En Android habrá que escribir el equivalente, y con la regla 2 (la fachada no decide)
+   esto es lo que más pesa de F1.5: o se mueve ese cableado a C++ dentro de ZowiDesktop (preferible: lo
+   aprovecharían los dos) o se reescribe en Kotlin con riesgo de que diverja.
+2. El núcleo cuenta 27 módulos, no 26; el plan lo corrige.
+3. La divergencia de logros (17 frente a 28) y de ranking mundial es de contenido, no de código:
+   ya está en [Divergencias](#divergencias-entre-las-dos-apps).
 
 ## Arquitectura objetivo
 
@@ -154,9 +174,8 @@ hardware. Esta fase **no cambia ninguna pantalla**.
 Objetivo: demostrar que el núcleo C++ compila, carga y habla con el robot desde Android antes de
 portar nada más.
 
-- [ ] Auditar la tabla de correspondencia: para cada módulo de Desktop, qué hace Android hoy, qué
-      falta y qué sobra. Resultado: tabla corregida en este documento. (Solo hecha la primera
-      lectura por nombres; falta la comparación real.)
+- [X] Auditar la tabla de correspondencia (2026-12-08): comparada módulo a módulo con el código; la
+      tabla corregida y los hallazgos están en [Punto de partida](#punto-de-partida).
 - [X] Submódulo `native/ZowiDesktop`, rama `main`, fijado al commit `517d168` (2026-12-08).
 - [X] `nlohmann_json` 3.11.3 como copia fija en `native/third_party/nlohmann_json` (la misma versión
       que Desktop descarga; sin red al compilar).
@@ -191,23 +210,23 @@ clon limpio compila en la CI; faltan las otras dos ABIs (`armeabi-v7a` y `x86_64
 
 Objetivo: decidir una vez cómo se cruza la frontera, para no improvisarlo en cada módulo.
 
-- [ ] **Estilo de la API JNI.** Propuesta: un identificador opaco (`long`) por objeto del núcleo,
+- [X] **Estilo de la API JNI.** Hecho en `NativeRobotLink` (ejemplo). Propuesta: un identificador opaco (`long`) por objeto del núcleo,
       clases Kotlin finas con `close()` explícito, y cadenas/JSON para los datos compuestos (el
       núcleo ya usa JSON en sus almacenes). Evitar generar decenas de clases espejo.
-- [ ] **Hilos.** Propuesta: todo el núcleo corre en **un solo hilo** (`HandlerThread`) y nunca se
+- [X] **Hilos.** Hecho: `CoreThread` (`HandlerThread`; `call` espera el resultado, `post` no; los avisos llegan por ese hilo). Propuesta: todo el núcleo corre en **un solo hilo** (`HandlerThread`) y nunca se
       llama desde otro. Los eventos vuelven al hilo principal por `Handler`. Así se evitan bloqueos
       y condiciones de carrera, y el núcleo (que no es multihilo) queda como está.
-- [ ] Implementar `Scheduler` con `Handler.postDelayed` y reloj monótono (`SystemClock.elapsedRealtime`).
-- [ ] Implementar `BluetoothApi` en Kotlin sobre `BluetoothSocket` (RFCOMM, UUID SPP
+- [X] `Scheduler` con `Handler.postDelayed` (`JniScheduler` + `NativeRobotLink.schedule/cancel`). El reloj es `steady_clock` de C++ (monótono, **no cuenta el tiempo con el móvil dormido**; no importa para sondeos de 1,2 s, pero hay que recordarlo para los tiempos de espera largos).
+- [~] `BluetoothApi` en Kotlin sobre `BluetoothSocket` (`SppTransport`, compila; **sin probar con un robot**; el descubrimiento y la reconexión están escritos, no verificados). Original: Implementar `BluetoothApi` en Kotlin sobre `BluetoothSocket` (RFCOMM, UUID SPP
       `00001101-0000-1000-8000-00805F9B34FB`), reutilizando lo que sirva de `BluetoothConnection`.
       Debe cubrir descubrimiento, conexión, envío, desconexión, reconexión automática y `unpair`.
-- [ ] Puente de callbacks nativo → Kotlin (`onDeviceFound`, `onDataReceived`, `onConnectionChanged`,
+- [X] Puente de callbacks nativo → Kotlin hecho para `RobotLink` (referencias globales con RAII, excepciones de Java registradas y limpiadas). Los eventos del transporte hacia el núcleo (`onDataReceived`…) los reenvía quien posee el transporte; en Desktop los cablea el `RobotController`, ver hallazgo 1. Original: Puente de callbacks nativo → Kotlin (`onDeviceFound`, `onDataReceived`, `onConnectionChanged`,
       `onError`, `onScanFinished`) con gestión correcta de referencias JNI globales.
-- [ ] Gestión de errores: ninguna excepción C++ cruza la frontera; se convierten en códigos o en
+- [~] Gestión de errores: las excepciones de Java no cruzan (se registran y se limpian); falta envolver las llamadas al núcleo en `try/catch` de C++. **Decisión:** los datos del cable (bytes del robot) viajan como Latin-1, un carácter por byte, para no alterarlos; los JSON de los almacenes irán en UTF-8. Original: Gestión de errores: ninguna excepción C++ cruza la frontera; se convierten en códigos o en
       excepciones Kotlin controladas. Los `std::string` se tratan como UTF-8 (cuidado con las
       cadenas modificadas de JNI).
 - [ ] Registrar el registro del núcleo (`app_logs`) en el fichero de log de la app.
-- [ ] Documentar el patrón con un ejemplo mínimo en este documento.
+- [X] Patrón documentado en el encabezado de `native/jni/robot_link_jni.cpp` y en `NativeRobotLink.kt`.
 
 **Criterio de salida:** un módulo de ejemplo con estado y temporizadores (propuesta: `robot_link`)
 funciona de extremo a extremo con el robot real, sin fugas de referencias ni bloqueos tras 50
@@ -288,8 +307,9 @@ superior.
 
 ### F1.6 Firmware
 
-- [ ] Auditar las dos implementaciones de STK500 que hay en Android y la de Desktop; elegir la del
-      núcleo.
+- [X] Auditar las dos implementaciones de STK500 de Android y la de Desktop: la app solo usa
+      `Stk500Uploader` (Kotlin); `com.bq.robotic.protocolSTK500v1` no la llama nadie. Se usará la de
+      Desktop (`src/firmware`). La de BQ se borró el 2026-12-08.
 - [ ] Implementar `BootloaderTransport` sobre el socket SPP, con el cambio de modo (comandos de
       Zowi a bootloader) que haga falta, y sobre USB (D12).
 - [ ] Portar `firmware_restore` (confirmación de batería, entrada al bootloader, subida,
@@ -481,3 +501,4 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
 | 2026-12-08 | Primera versión, con las decisiones D1 a D7 |
 | 2026-12-08 | Decisiones D8 a D14 (licencia, identificador, proyectos y logros de Desktop, 9 idiomas, USB, configuración en estudio); preguntas abiertas reducidas a cuatro |
 | 2026-12-08 | Decisiones D15 a D18 (`minSdk` 23, submódulo, CI doble, paquetes `edu.millanet.zowi`); F1.1 casi cerrada: núcleo C++ compilado con NDK 29 y 26/26 tests en la tableta, prueba de concepto JNI |
+| 2026-12-08 | Auditoría de la tabla de módulos (27 módulos, no 26; `app_logs`, `diagnostics`, `key_map`, `movement_sequencer` añadidos; logros 17 frente a 28; STK500 de BQ sin uso); F1.2: `CoreThread`, `NativeRobotLink` y `SppTransport`, con 6 tests en la tableta |

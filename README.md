@@ -18,7 +18,7 @@ All project documentation lives under [`docs/project/`](docs/project/).
 - [bluetooth-regression-checklist.md](docs/project/bluetooth-regression-checklist.md) — QA checklist for BT changes (Android 12+ permissions, pairing, regression).
 - [ACHIEVEMENTS.md](docs/project/ACHIEVEMENTS.md) — achievements system: model, categories, controllers.
 - [ZOWI_CLI_ANDROID_HOWTO.md](docs/project/ZOWI_CLI_ANDROID_HOWTO.md) — how to run the `zowi-cli` from the terminal.
-- [ZOWI_ROBOTICS.md](docs/project/ZOWI_ROBOTICS.md) — `com.bq.robotic` Bluetooth + firmware layers (`droid2ino`, `protocolSTK500v1`).
+- [ZOWI_ROBOTICS.md](docs/project/ZOWI_ROBOTICS.md) — `com.bq.robotic` Bluetooth + firmware layer (`droid2ino`; the old `protocolSTK500v1` was removed, firmware upload is `Stk500Uploader`).
 - [PLANNING.md](docs/project/PLANNING.md) — project plan/status.
 - [ADVRECYCLERVIEW.md](docs/project/ADVRECYCLERVIEW.md) — advanced RecyclerView background (timeline drag-and-drop).
 - [ANDROID_VERSIONS.md](docs/project/ANDROID_VERSIONS.md) — supported Android versions table.

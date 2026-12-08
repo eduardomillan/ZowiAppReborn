@@ -32,7 +32,7 @@ cambios de comportamiento.
 3. **TC5** — Los enlaces de los proyectos apuntan a `zowi.bq.com`, una web de la empresa original
    que probablemente ya no existe. Apuntarlos a la documentación de ZowiDesktop.
 4. **TM1** — Migración a un espejo de ZowiDesktop. Es el trabajo grande; se sigue en
-   `MIGRATION_PLAN.md`. En curso: F1.1 casi cerrada (el núcleo C++ ya corre en la tableta).
+   `MIGRATION_PLAN.md`. En curso: F1.1 cerrada salvo dos ABIs; F1.2 empezada (`RobotLink` ya funciona por JNI).
 6. **TM2** — Probar en un Smart TV real todo el trabajo de foco y de mando a distancia.
 7. **TM3** — Comprobar la fila de 9 banderas de la splash en móviles pequeños.
 8. **TC4** — Separar «Juegos» de Inicio y de Logros solo si se quiere un texto distinto en cada una.
@@ -86,7 +86,7 @@ cambios de comportamiento.
   README). Falta reescribir o limpiar lo descompilado, y revisar los recursos y textos que sigan siendo
   de la empresa original. Ver la sección «Derechos de autor» de
   `docs/project/PLAY_STORE_HOWTO.md`. Parte de este trabajo se reduce con la migración al núcleo de
-  Desktop (`MIGRATION_PLAN.md`, riesgo de copyright).
+  Desktop (`MIGRATION_PLAN.md`, riesgo de copyright). Borrado `com.bq.robotic.protocolSTK500v1` (9 ficheros de BQ sin uso; la app usa `Stk500Uploader`).
 
 - [X]  **TN2.** CI sin emulador, de dos formas: flujo manual de GitHub Actions (`.github/workflows/ci.yml`,
   `workflow_dispatch`, como los de ZowiDesktop) y el script `scripts/ci.sh`, que hace lo mismo en local
@@ -99,7 +99,7 @@ cambios de comportamiento.
 - [ ]  **TM1.** Migración a un espejo de ZowiDesktop: Fase 1 backend (núcleo C++ por NDK/JNI) y Fase
   2 frontend (mismas pantallas y flujos, interfaz Android nativa). El detalle, las etapas y el
   estado están en [`MIGRATION_PLAN.md`](MIGRATION_PLAN.md); aquí solo se marca como hecho cuando se
-  cierre la Fase 2. En curso: F1.1 casi cerrada.
+  cierre la Fase 2. En curso: F1.2.
 - [ ]  **TM2.** Probar en un Smart TV real el foco verde, `TvFocusManager`, el foco dentro de los
   diálogos y las páginas del asistente. Hasta ahora solo se ha probado en el emulador forzando el
   modo televisión (`DeviceUtils.isTelevision()`) y en una tableta.

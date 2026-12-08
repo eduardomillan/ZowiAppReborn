@@ -20,6 +20,7 @@ Android app that revives the original 2016 BQ Zowi robot experience. A Gradle mu
 - `native/ZowiDesktop` is a **git submodule** (ZowiDesktop, branch `main`, pinned to a commit). Clone with `--recurse-submodules` or run `git submodule update --init`. Never edit files inside it from here: fix them in ZowiDesktop and bump the pointer on purpose.
 - `native/CMakeLists.txt` builds only `src/core` and `src/firmware` plus our JNI library (`native/jni/`); `app/build.gradle` calls it through `externalNativeBuild`. Needs NDK `29.0.14206865` and CMake `3.22.1` (`sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"`). `nlohmann_json` is vendored in `native/third_party`.
 - No-emulator checks: `scripts/ci.sh` (also run by the manual `ci.yml` workflow). Core tests on a connected device: `scripts/native-tests-device.sh`. Details: [`docs/project/SCRIPTS.md`](docs/project/SCRIPTS.md).
+- JNI pattern (see `native/jni/robot_link_jni.cpp`, `nativecore/NativeRobotLink.kt`): one opaque `long` per core object, **every** core call goes through `CoreThread` (a single `HandlerThread`), timers are that thread's `Handler`, Java refs are global and RAII-managed. Never call the core from another thread.
 - Packages are `edu.millanet.zowi` (namespace and `applicationId`). The BQ packages `com.bq.robotic`, `com.bq.lib` and `com.bq.error_reporting` are still there.
 
 ## Build & verify commands
