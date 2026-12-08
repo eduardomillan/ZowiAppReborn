@@ -27,7 +27,9 @@ jobs:
       # El SDK de Android ya viene instalado en el runner (ANDROID_HOME); solo falta el NDK y CMake.
       - name: NDK y CMake de Android
         if: ${{ !inputs.skip_apk }}
-        run: sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"
+        run: |
+          SDKMANAGER="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)"
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1"
 
       - name: Comprobaciones (scripts/ci.sh)
         run: scripts/ci.sh ${{ inputs.skip_apk && '--skip-apk' || '' }}
