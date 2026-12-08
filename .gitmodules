@@ -1,0 +1,3 @@
+[submodule "native/ZowiDesktop"]
+	path = native/ZowiDesktop
+	url = https://github.com/eduardomillan/ZowiDesktop.git

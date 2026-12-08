@@ -1,0 +1,41 @@
+name: CI
+
+# Manual, como los flujos de ZowiDesktop: nunca se lanza solo al hacer push.
+# Lo mismo se puede ejecutar en local con scripts/ci.sh.
+on:
+  workflow_dispatch:
+    inputs:
+      skip_apk:
+        description: "No compilar el APK (omite el NDK)"
+        type: boolean
+        default: false
+
+jobs:
+  ci:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: android-actions/setup-android@v3
+
+      - name: NDK y CMake de Android
+        if: ${{ !inputs.skip_apk }}
+        run: sdkmanager "ndk;29.0.14206865" "cmake;3.22.1"
+
+      - name: Comprobaciones (scripts/ci.sh)
+        run: scripts/ci.sh ${{ inputs.skip_apk && '--skip-apk' || '' }}
+
+      - name: Guardar el APK
+        if: ${{ !inputs.skip_apk }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: zowiapp-debug
+          path: app/build/outputs/apk/debug/app-debug.apk
