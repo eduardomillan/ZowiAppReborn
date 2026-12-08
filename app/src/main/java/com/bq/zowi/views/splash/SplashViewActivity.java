@@ -24,10 +24,11 @@ import com.bq.zowi.wireframes.splash.SplashWireframe;
  * La versión clásica está guardada en docs/backup/splash_classic.
  */
 public class SplashViewActivity extends BaseActivity<SplashPresenter> implements SplashView {
-    private static final String[] LANGUAGES = {"es", "ca", "en", "fr", "bg"};
+    private static final String[] LANGUAGES = {"es", "ca", "en", "fr", "de", "it", "pt", "ru", "bg"};
     private static final int[] LANGUAGE_CHIPS = {
             R.id.splash_lang_es, R.id.splash_lang_ca, R.id.splash_lang_en,
-            R.id.splash_lang_fr, R.id.splash_lang_bg};
+            R.id.splash_lang_fr, R.id.splash_lang_de, R.id.splash_lang_it,
+            R.id.splash_lang_pt, R.id.splash_lang_ru, R.id.splash_lang_bg};
     private static final long DEFAULT_ANIMATION_DELAY_MS = 1000L;
     private static final long DEFAULT_ANIMATION_COOLDOWN_MS = 3000L;
 

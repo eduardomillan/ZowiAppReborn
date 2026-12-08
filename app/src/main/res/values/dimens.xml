@@ -261,6 +261,9 @@
     <dimen name="welcome_animation_size">180dp</dimen>
     <dimen name="zowi_says_progress_margin_vertical">5dp</dimen>
     <!-- Banderas redondas de la splash (splash_flag_size de ZowiDesktop: 60 sobre 600) -->
+    <!-- Aire entre el robot, el título y los botones de la splash -->
+    <dimen name="splash_title_margin_top">22dp</dimen>
+    <dimen name="splash_button_margin_top">20dp</dimen>
     <dimen name="splash_flag_size">48dp</dimen>
     <dimen name="splash_flag_slot">58dp</dimen>
     <dimen name="splash_flag_gap">4dp</dimen>

@@ -37,6 +37,7 @@
             android:id="@+id/splash_title"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/splash_title_margin_top"
             android:ellipsize="end"
             android:maxLines="1"
             android:text="@string/splash_title"
@@ -48,7 +49,7 @@
             android:id="@+id/splash_continue_button"
             android:layout_width="190dp"
             android:layout_height="46dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="@dimen/splash_button_margin_top"
             android:background="@drawable/splash_pill_filled"
             android:stateListAnimator="@null"
             android:text="@string/splash_continue_button"
@@ -96,8 +97,10 @@
             android:visibility="gone"/>
 
         <LinearLayout
+            android:id="@+id/splash_flags_row"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
             <FrameLayout
@@ -191,6 +194,98 @@
                     android:layout_gravity="center"
                     android:importantForAccessibility="no"
                     android:src="@drawable/flag_fr"/>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/splash_lang_de"
+                android:layout_width="@dimen/splash_flag_slot"
+                android:layout_height="@dimen/splash_flag_slot"
+                android:layout_marginLeft="@dimen/splash_flag_gap"
+                android:layout_marginRight="@dimen/splash_flag_gap"
+                android:clickable="true"
+                android:contentDescription="Deutsch"
+                android:focusable="true">
+                <View
+                    android:id="@+id/splash_lang_de_ring"
+                    android:layout_width="@dimen/splash_flag_size"
+                    android:layout_height="@dimen/splash_flag_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/splash_flag_bg"/>
+                <ImageView
+                    android:id="@+id/splash_lang_de_flag"
+                    android:layout_width="@dimen/splash_flag_icon_width"
+                    android:layout_height="@dimen/splash_flag_icon_height"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/flag_de"/>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/splash_lang_it"
+                android:layout_width="@dimen/splash_flag_slot"
+                android:layout_height="@dimen/splash_flag_slot"
+                android:layout_marginLeft="@dimen/splash_flag_gap"
+                android:layout_marginRight="@dimen/splash_flag_gap"
+                android:clickable="true"
+                android:contentDescription="Italiano"
+                android:focusable="true">
+                <View
+                    android:id="@+id/splash_lang_it_ring"
+                    android:layout_width="@dimen/splash_flag_size"
+                    android:layout_height="@dimen/splash_flag_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/splash_flag_bg"/>
+                <ImageView
+                    android:id="@+id/splash_lang_it_flag"
+                    android:layout_width="@dimen/splash_flag_icon_width"
+                    android:layout_height="@dimen/splash_flag_icon_height"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/flag_it"/>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/splash_lang_pt"
+                android:layout_width="@dimen/splash_flag_slot"
+                android:layout_height="@dimen/splash_flag_slot"
+                android:layout_marginLeft="@dimen/splash_flag_gap"
+                android:layout_marginRight="@dimen/splash_flag_gap"
+                android:clickable="true"
+                android:contentDescription="Português"
+                android:focusable="true">
+                <View
+                    android:id="@+id/splash_lang_pt_ring"
+                    android:layout_width="@dimen/splash_flag_size"
+                    android:layout_height="@dimen/splash_flag_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/splash_flag_bg"/>
+                <ImageView
+                    android:id="@+id/splash_lang_pt_flag"
+                    android:layout_width="@dimen/splash_flag_icon_width"
+                    android:layout_height="@dimen/splash_flag_icon_height"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/flag_pt"/>
+            </FrameLayout>
+            <FrameLayout
+                android:id="@+id/splash_lang_ru"
+                android:layout_width="@dimen/splash_flag_slot"
+                android:layout_height="@dimen/splash_flag_slot"
+                android:layout_marginLeft="@dimen/splash_flag_gap"
+                android:layout_marginRight="@dimen/splash_flag_gap"
+                android:clickable="true"
+                android:contentDescription="Русский"
+                android:focusable="true">
+                <View
+                    android:id="@+id/splash_lang_ru_ring"
+                    android:layout_width="@dimen/splash_flag_size"
+                    android:layout_height="@dimen/splash_flag_size"
+                    android:layout_gravity="center"
+                    android:background="@drawable/splash_flag_bg"/>
+                <ImageView
+                    android:id="@+id/splash_lang_ru_flag"
+                    android:layout_width="@dimen/splash_flag_icon_width"
+                    android:layout_height="@dimen/splash_flag_icon_height"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/flag_ru"/>
             </FrameLayout>
             <FrameLayout
                 android:id="@+id/splash_lang_bg"

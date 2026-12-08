@@ -436,4 +436,5 @@
     <string name="projects_box_label_adivinawi">Hellsehen mit Zowi</string>
     <string name="projects_box_label_helloworld">Bitbloq I: Hello World</string>
     <string name="projects_box_label_bitbloq2">Bitbloq II: Sensoren</string>
+    <string name="welcome_know_more_unavailable">Auf diesem Gerät ist kein Browser verfügbar.</string>
 </resources>

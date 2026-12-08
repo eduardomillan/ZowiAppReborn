@@ -436,4 +436,5 @@
     <string name="projects_box_label_adivinawi">Предсказатель</string>
     <string name="projects_box_label_helloworld">Bitbloq I. Hello world</string>
     <string name="projects_box_label_bitbloq2">Bitbloq II. Датчики.</string>
+    <string name="welcome_know_more_unavailable">На этом устройстве нет браузера.</string>
 </resources>
