@@ -18,6 +18,7 @@
 - [9. Responsiveness Summary](#9-responsiveness-summary)
   - [9.1 Screen → Resource Map](#91-screen-resource-map)
 - [10. Resource Organization Conventions](#10-resource-organization-conventions)
+- [11. Branding change: crimson to green](#11-branding-change-crimson-to-green)
 
 ## 1. Visual Identity at a Glance
 
@@ -25,7 +26,8 @@
 - **Theme family:** **AppCompat** — `Theme.AppCompat.Light.NoActionBar` (`AppTheme`), plus a
   secondary `Theme.IAPTheme` (in-app purchase) extending `Theme.AppCompat.Light`. No `themes.xml`
   and no night/theme-variant resources exist.
-- **Brand palette:** teal-green primary + orange-yellow accent (Material-AppCompat lineage).
+- **Brand palette:** teal-green primary + orange-yellow accent (Material-AppCompat lineage). Action
+  buttons and text links are **green** since 1.9.9 (they were crimson; see [section 11](#11-branding-change-crimson-to-green)).
 - **Iconography:** flat raster PNGs in 5 density buckets + XML state-list selectors; **no vector
   drawables, no icon font**.
 - **Typography:** stock system font (Roboto) via AppCompat — **no custom font** (`res/font/` absent,
@@ -55,6 +57,9 @@ graph TB
 | Accent dark | `yellow_dark` | `#ab6f00` |
 | Positive | `green` / `green_dark` | green / darker green |
 | Negative | `red` / `red_dark` | `#eb0028` / darker red |
+| Action button (PNG, not a color resource) | `action_button.png` | `#278f4c` (shadow `#1b6635`) |
+| Text link | `link_text_color` / `pressed_link_text_color` | `#1b6635` / `#801b6635` |
+| Smart TV focus | `tv_focus_green` | `#3366d17a` (light green, 20 % opacity) |
 | Brand purple | `purple` | `#702076` |
 | Neutrals | `gray_dark` / `gray_medium` / `gray_light` | `#4d4d4f` / `#a6a8ab` / `#cdcdc9` |
 | EduBar text | `edubar_text_color` | `#005e58` |
@@ -210,3 +215,55 @@ graph LR
 - Achievements/emotions: paired `*_badge` drawables for unlocked-state display.
 - Custom attributes in `res/values/attrs.xml`: `ZowiAppView`, `EduBar`, `GifView`, `MakerBoxDialog`.
 - Dialogs centralized in `component_notification` hosting all `MakerBoxDialog` variants.
+
+## 11. Branding change: crimson to green
+
+Since **1.9.9** the app no longer uses the crimson of the original BQ design for its buttons. The
+look is now teal and green, in line with the new splash and with ZowiDesktop. Two reasons: it is one
+more step away from the original app's identity (see the copyright section of
+[PLAY_STORE_HOWTO.md](PLAY_STORE_HOWTO.md)), and the Smart TV focus ring is green, which would clash
+with crimson.
+
+### What changed
+
+| Element | Before | Now |
+|---|---|---|
+| Action buttons (`maker_box_action_button_selector`: `action_button`, `pressed_action_button`) | crimson `#d60056`, shadow `#95003c` | green `#278f4c`, shadow `#1b6635` |
+| Round and icon buttons with the crimson fill (Settings options, gamepad moves and speeds, direction pad, timeline play/pause/stop, steps, close, plus/minus) | crimson | green, same shading |
+| Text links (`link_text_color`, `pressed_link_text_color`, used by `link_text_selector`) | `#b00060` | `#1b6635` |
+| Focus on Smart TV (rings, tint, pager arrows, timeline move buttons) | orange `#e67e22` (grey by default on buttons) | light green `#66d17a` at 20 % opacity (`tv_focus_green`) |
+
+The 340 images (68 per density, in `drawable-{mdpi,hdpi,xhdpi,xxhdpi,xxxhdpi}-v4`) keep their
+**names, sizes and transparency**: only the pixel colors changed, so no layout or selector was edited.
+
+### What was not changed
+
+- Crimson that is part of an illustration rather than a button: the "3, 2, 1 Action!" game icon,
+  the Zowi Says minigame pad (`zowi_says_pink #d60056`) and the answer check marks.
+- The checkbox (`checked_checkbox`) and the loading pattern (`preloader_pattern`).
+- The splash and wizard illustrations (the robot is teal, the banners are yellow).
+- The orange of the "no connection" notice on the splash (`splash_notice_border`) and the orange
+  accent `#f6a000`.
+
+### How the images were recolored
+
+A script went through each PNG pixel by pixel (alpha untouched) and moved the crimson range of hue
+(`h` above 0.88 or below 0.01, saturation above 0.5, brightness above 0.3) to hue 0.40, scaling
+saturation by 0.68 and brightness by 0.67. The two flat colors of the action button
+(`#d60056` and `#95003c`) were mapped directly to `#278f4c` and `#1b6635`. White icons and the
+black soft shadows are not affected. Running it again changes nothing, because green no longer
+falls inside the crimson range.
+
+### Going back
+
+The originals are saved in git, so nothing is lost:
+
+- Tag **`backup-original-buttons`**: the `backup/` folder holds the 363 files of `app/` as they were
+  in 1.9.8 (images, strings, layouts and the changed Java files), with their path under `app/`.
+  To restore one image: `cp backup/app/src/main/res/drawable-xhdpi-v4/action_button.png app/src/main/res/drawable-xhdpi-v4/`.
+- Tag **`green-buttons`**: the commit that only changes the images. To compare or return to the
+  crimson buttons, check out the commit before it (`green-buttons~1`) or revert it with
+  `git revert green-buttons`.
+
+When the green is no longer wanted, restore the images and `link_text_color`, and set `tv_focus_green`
+back to the color you prefer for the Smart TV focus.
