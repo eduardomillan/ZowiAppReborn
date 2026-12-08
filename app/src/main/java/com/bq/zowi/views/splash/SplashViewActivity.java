@@ -1,9 +1,5 @@
 package com.bq.zowi.views.splash;
 
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
-import android.animation.AnimatorSet;
-import android.animation.ObjectAnimator;
 import android.bluetooth.BluetoothAdapter;
 import android.os.Bundle;
 import android.os.Handler;
@@ -11,7 +7,6 @@ import android.view.KeyEvent;
 import android.graphics.Paint;
 import android.view.MotionEvent;
 import android.view.View;
-import android.view.animation.BounceInterpolator;
 import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
@@ -22,7 +17,6 @@ import com.bq.zowi.injector.AndroidDependencyInjector;
 import com.bq.zowi.presenters.splash.SplashPresenter;
 import com.bq.zowi.views.BaseActivity;
 import com.bq.zowi.wireframes.splash.SplashWireframe;
-import java.util.Random;
 
 /**
  * Pantalla inicial con el diseño de ZowiDesktop: imagen de Zowi, título, botones
@@ -34,19 +28,11 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
     private static final int[] LANGUAGE_CHIPS = {
             R.id.splash_lang_es, R.id.splash_lang_ca, R.id.splash_lang_en,
             R.id.splash_lang_fr, R.id.splash_lang_bg};
-    private static final long ANIMATION_DELAY_MS = 1000L;
-    private static final long ANIMATION_COOLDOWN_MS = 3000L;
+    private static final long DEFAULT_ANIMATION_DELAY_MS = 1000L;
+    private static final long DEFAULT_ANIMATION_COOLDOWN_MS = 3000L;
 
     private final Handler handler = new Handler();
-    private final Random random = new Random();
-    private View logo;
-    private boolean animationBusy;
-    private Runnable firstAnimation = new Runnable() {
-        @Override
-        public void run() {
-            playLogoAnimation();
-        }
-    };
+    private SplashLogoAnimator logoAnimator;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -109,18 +95,29 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
             findViewById(R.id.splash_notice).setVisibility(View.VISIBLE);
         }
 
-        logo = findViewById(R.id.splash_logo);
-        logo.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                playLogoAnimation();
-            }
-        });
-        handler.postDelayed(firstAnimation, ANIMATION_DELAY_MS);
+        // Las mismas quince animaciones y la misma lógica que ZowiDesktop (claves splash_anim_* de app_config).
+        View logo = findViewById(R.id.splash_logo);
+        logoAnimator = new SplashLogoAnimator(logo, handler,
+                !"false".equals(com.bq.zowi.utils.AppConfig.get(this, "splash_anim_enabled")),
+                configuredMillis("splash_anim_delay", DEFAULT_ANIMATION_DELAY_MS),
+                configuredMillis("splash_anim_cooldown", DEFAULT_ANIMATION_COOLDOWN_MS));
+        logoAnimator.start();
+    }
+
+    private long configuredMillis(String key, long fallback) {
+        try {
+            String value = com.bq.zowi.utils.AppConfig.get(this, key);
+            return value == null ? fallback : Math.max(0L, Long.parseLong(value));
+        } catch (NumberFormatException e) {
+            return fallback;
+        }
     }
 
     @Override
     public void onDestroy() {
+        if (logoAnimator != null) {
+            logoAnimator.stop();
+        }
         handler.removeCallbacksAndMessages(null);
         super.onDestroy();
     }
@@ -240,95 +237,6 @@ public class SplashViewActivity extends BaseActivity<SplashPresenter> implements
         }
         // Recrea la actividad con el nuevo idioma; AppCompat lo guarda para el resto de pantallas.
         AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(language));
-    }
-
-    /** Una animación corta al azar; los toques se ignoran durante el enfriamiento. */
-    private void playLogoAnimation() {
-        if (animationBusy || logo == null) {
-            return;
-        }
-        animationBusy = true;
-        logo.setPivotX(logo.getWidth() / 2f);
-        logo.setPivotY(logo.getHeight());
-        AnimatorSet set = buildAnimation(random.nextInt(6));
-        set.addListener(new AnimatorListenerAdapter() {
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                resetLogo();
-            }
-
-            @Override
-            public void onAnimationCancel(Animator animation) {
-                resetLogo();
-            }
-        });
-        set.start();
-        handler.postDelayed(new Runnable() {
-            @Override
-            public void run() {
-                animationBusy = false;
-            }
-        }, ANIMATION_COOLDOWN_MS);
-    }
-
-    private void resetLogo() {
-        logo.setRotation(0f);
-        logo.setScaleX(1f);
-        logo.setScaleY(1f);
-        logo.setTranslationX(0f);
-        logo.setTranslationY(0f);
-        logo.setAlpha(1f);
-    }
-
-    private AnimatorSet buildAnimation(int which) {
-        AnimatorSet set = new AnimatorSet();
-        float h = logo.getHeight();
-        switch (which) {
-            case 0: { // salto con rebote
-                ObjectAnimator up = ObjectAnimator.ofFloat(logo, View.TRANSLATION_Y, 0f, -h * 0.12f);
-                up.setDuration(160L);
-                ObjectAnimator down = ObjectAnimator.ofFloat(logo, View.TRANSLATION_Y, -h * 0.12f, 0f);
-                down.setDuration(380L);
-                down.setInterpolator(new BounceInterpolator());
-                set.playSequentially(up, down);
-                break;
-            }
-            case 1: { // balanceo
-                ObjectAnimator wobble = ObjectAnimator.ofFloat(logo, View.ROTATION, 0f, -8f, 8f, -6f, 6f, 0f);
-                wobble.setDuration(700L);
-                set.play(wobble);
-                break;
-            }
-            case 2: { // latido
-                ObjectAnimator sx = ObjectAnimator.ofFloat(logo, View.SCALE_X, 1f, 1.12f, 1f, 1.08f, 1f);
-                ObjectAnimator sy = ObjectAnimator.ofFloat(logo, View.SCALE_Y, 1f, 1.12f, 1f, 1.08f, 1f);
-                sx.setDuration(800L);
-                sy.setDuration(800L);
-                set.playTogether(sx, sy);
-                break;
-            }
-            case 3: { // giro completo
-                ObjectAnimator spin = ObjectAnimator.ofFloat(logo, View.ROTATION, 0f, 360f);
-                spin.setDuration(800L);
-                set.play(spin);
-                break;
-            }
-            case 4: { // baile de lado a lado
-                ObjectAnimator dance = ObjectAnimator.ofFloat(logo, View.TRANSLATION_X, 0f, -h * 0.1f, h * 0.1f, -h * 0.06f, h * 0.06f, 0f);
-                dance.setDuration(900L);
-                ObjectAnimator tilt = ObjectAnimator.ofFloat(logo, View.ROTATION, 0f, -5f, 5f, -3f, 3f, 0f);
-                tilt.setDuration(900L);
-                set.playTogether(dance, tilt);
-                break;
-            }
-            default: { // asiente
-                ObjectAnimator nod = ObjectAnimator.ofFloat(logo, View.SCALE_Y, 1f, 0.9f, 1f, 0.92f, 1f);
-                nod.setDuration(700L);
-                set.play(nod);
-                break;
-            }
-        }
-        return set;
     }
 
     @Override
