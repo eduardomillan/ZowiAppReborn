@@ -1,0 +1,96 @@
+# TODO LIST
+
+## Contenido
+
+- [Leyenda](#leyenda)
+- [Introducción](#introducción)
+- [Errores identificados](#errores-identificados) (TB)
+- [Cambios](#cambios) (TC)
+- [Funciones nuevas](#funciones-nuevas) (TN)
+- [Mejoras](#mejoras) (TM)
+
+## Leyenda
+
+Numeración de los elementos: **TB** = error, **TN** = función nueva, **TC** = cambio, **TM** =
+mejora. Cada serie empieza en 1 y los números no se reutilizan (los elementos terminados también
+cuentan). `[ ]` pendiente, `[X]` hecho, `[-]` descartado o aplazado (con el motivo).
+
+El seguimiento de la migración a ZowiDesktop **no se hace aquí**, sino en
+[`MIGRATION_PLAN.md`](MIGRATION_PLAN.md). Este fichero lleva el resto del trabajo; el elemento **TM1**
+solo apunta al plan.
+
+## Introducción
+
+Elementos pendientes (`[ ]`) y el orden recomendado para hacerlos, de más a menos prioridad. Hoy no
+hay errores que impidan usar la app; el orden va de lo necesario para publicar con seguridad, a los
+cambios de comportamiento.
+
+1. **TB1** — Bugsnag sigue activo con la clave de la empresa original. Los fallos de la app se
+   envían a una cuenta ajena; hay que retirarlo antes de cualquier publicación en Google Play.
+2. **TN1** — Derechos de autor: la licencia ya está (GPL v3); falta limpiar el código descompilado
+   (`PLAY_STORE_HOWTO.md`, sección 3). Es lo que más pesa para publicar.
+3. **TC5** — Los enlaces de los proyectos apuntan a `zowi.bq.com`, una web de la empresa original
+   que probablemente ya no existe. Apuntarlos a la documentación de ZowiDesktop.
+4. **TM1** — Migración a un espejo de ZowiDesktop. Es el trabajo grande; se sigue en
+   `MIGRATION_PLAN.md`. Empieza por F1.1.
+5. **TN2** — Flujo de CI manual en GitHub Actions. Propuesto, a la espera de visto bueno; encaja con
+   F1.1 (compilación con NDK).
+6. **TM2** — Probar en un Smart TV real todo el trabajo de foco y de mando a distancia.
+7. **TM3** — Comprobar la fila de 9 banderas de la splash en móviles pequeños.
+8. **TC4** — Separar «Juegos» de Inicio y de Logros solo si se quiere un texto distinto en cada una.
+
+**Aplazados:** nada por ahora.
+
+## Errores identificados
+
+- [ ]  **TB1.** Bugsnag está activo y usa la clave de la empresa original (`bugsnag_api_key` en
+  `values/strings.xml`). Los errores de los usuarios llegarían a una cuenta de terceros. Retirar la
+  dependencia y su inicialización (como ya se hizo con las analíticas de Adobe), o sustituir la clave
+  por una propia si se quiere conservar el informe de fallos. Documentarlo en `NO_ANALYTICS.md`.
+
+## Cambios
+
+- [X]  **TC1.** El identificador de la app pasa de `com.bq.zowi` (el de la empresa original, con otra
+  firma) a `edu.millanet.zowi` (2026-12-08). El `namespace` y los paquetes Java no cambian. Es una app
+  distinta: se instala al lado de la antigua, pide de nuevo los permisos de Bluetooth y no hereda sus
+  datos (robot registrado, logros). Actualizados `run_app.sh`, `.vscode/tasks.json` y la documentación.
+  Probado en la tableta: instala y arranca.
+- [X]  **TC2.** Catalán y búlgaro: revisadas todas las claves. Las 15 que «faltan» respecto al inglés
+  son nombres propios y direcciones web (`app_name`, `zowi_default_name`, `project_*_url`…) que no se
+  traducen y que Android toma del texto por defecto. Añadidas las variantes de tableta
+  (`values-ca-sw600dp-v13`, `values-bg-sw600dp-v13`) con los 5 textos largos.
+- [X]  **TC3.** Portugués y variantes de tableta: `values-pt-rBR` y `values-pt-rPT` solo traen textos de
+  los servicios de Google Play (no son textos de la app) y Android usa `values-pt` para el resto, así
+  que no hay nada que completar. Las variantes `-sw600dp-v13` de de, it, pt y ru están traducidas.
+- [ ]  **TC4.** El título de la caja de juegos de Inicio y de Logros es el mismo texto
+  (`games_box_title`, ahora «Juegos»). Si se quiere «Juega» en Logros, separar en dos claves.
+- [ ]  **TC5.** Los textos `project_*_url` apuntan a `zowi.bq.com/proyectos/...` (web de la empresa
+  original). Sustituirlos por la documentación de ZowiDesktop (`eduardomillan.github.io/ZowiDesktop/docs/projects/<proyecto>/<idioma>/`,
+  como ya hace `project_mouth_url`) en los 9 idiomas. Con la migración (proyectos de Desktop) puede
+  desaparecer; hacerlo antes solo si hace falta publicar antes.
+
+## Funciones nuevas
+
+- [ ]  **TN1.** Derechos de autor del código descompilado (más de 150 ficheros con marcas `JADX INFO`).
+  `LICENSE` ya está (GPL v3, la misma que ZowiDesktop; añadido el 2026-12-08, con una sección en el
+  README). Falta reescribir o limpiar lo descompilado, y revisar los recursos y textos que sigan siendo
+  de la empresa original. Ver la sección «Derechos de autor» de
+  `docs/project/PLAY_STORE_HOWTO.md`. Parte de este trabajo se reduce con la migración al núcleo de
+  Desktop (`MIGRATION_PLAN.md`, riesgo de copyright).
+
+- [ ]  **TN2.** CI manual en GitHub Actions (`workflow_dispatch`, como los de ZowiDesktop: nada se lanza
+  solo al hacer push). Dos trabajos: tests de `zowi-core` y, desde F1.1, compilación del APK con NDK más
+  los tests del núcleo C++ en el equipo anfitrión. Sin tests de instrumentación en emulador (lentos).
+  Pendiente de visto bueno del propietario.
+
+## Mejoras
+
+- [ ]  **TM1.** Migración a un espejo de ZowiDesktop: Fase 1 backend (núcleo C++ por NDK/JNI) y Fase
+  2 frontend (mismas pantallas y flujos, interfaz Android nativa). El detalle, las etapas y el
+  estado están en [`MIGRATION_PLAN.md`](MIGRATION_PLAN.md); aquí solo se marca como hecho cuando se
+  cierre la Fase 2.
+- [ ]  **TM2.** Probar en un Smart TV real el foco verde, `TvFocusManager`, el foco dentro de los
+  diálogos y las páginas del asistente. Hasta ahora solo se ha probado en el emulador forzando el
+  modo televisión (`DeviceUtils.isTelevision()`) y en una tableta.
+- [ ]  **TM3.** Comprobar en móviles pequeños la fila de 9 banderas de la splash y la nueva
+  separación del título; ajustar si no cabe. Revisar también las 15 animaciones del logo una a una.

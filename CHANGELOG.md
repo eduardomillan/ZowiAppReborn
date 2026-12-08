@@ -7,7 +7,11 @@
 - Action buttons (and the round settings, gamepad and timeline buttons) are green instead of crimson; text links are dark green. On focus, buttons get a perimeter ring like the tiles.
 - Welcome: "Letter to parents" is replaced by "Know more", which opens the page set in `know_more` (`app_config.properties`, default https://eduardomillan.github.io/ZowiDesktop). The letter dialog is gone.
 - Splash: the Zowi logo now has the same 15 animations as ZowiDesktop (shuffled bag, no repeat in a row, cooldown, "ready" flash with a halo). `splash_anim_enabled`, `splash_anim_delay` and `splash_anim_cooldown` in `app_config.properties`.
+- The app now has its own identifier, `edu.millanet.zowi`, and a GPL v3 licence. It installs next to the original BQ app and does not take over its data.
+- Catalan and Bulgarian get their own tablet texts for the gamepad, projects, ranking and "Zowi says" help screens.
+- The "Play" title of the games box (Home and Achievements) is now "Games": Juegos, Jeux, Giochi, Jogos, Игры (Jocs, Spiele and Игри were already right).
 - Splash: flags for all nine languages (es, ca, en, fr, de, it, pt, ru, bg; four new flags drawn as vectors) and more air between the robot, the title and the buttons.
+- German, Italian, Portuguese and Russian were missing 54 strings (Bluetooth messages, the "several Zowis" wizard page, the mouth project, language settings, Settings > Exit, pager and timeline labels, splash texts) and showed them in English. They are now complete.
 - The "no browser available" message of "Know more" is translated into the nine languages.
 - Wizard texts: "Search for Zowi again" is now "Search again" and "OK, I haven't got a Zowi" is "I haven't got a Zowi" (all locales). The "Pair with 1234" page has a smaller image so the button fits.
 

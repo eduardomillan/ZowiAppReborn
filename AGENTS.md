@@ -2,6 +2,13 @@
 
 Android app that revives the original 2016 BQ Zowi robot experience. A Gradle multi-module project, not a single module.
 
+## Direction of the project
+
+- **The project and its code development must follow what is set out in `.local/MIGRATION_PLAN.md` (migration to a mirror of ZowiDesktop, Phase 1 backend and Phase 2 frontend) and in `.local/TODO.md`** (planned features, priorities and decisions). Read both before planning or starting non-trivial work, and do not take the project in a direction that contradicts them. If a request seems to conflict with them, say so before acting.
+- **Any change to `.local/TODO.md` (adding, completing, discarding or editing items) must also update its `## Introducción`** (the list of pending items and their recommended implementation order, most to least priority) so it stays in sync. Edits to the Introduction itself do not trigger this.
+- Migration progress is tracked in `.local/MIGRATION_PLAN.md` (checkboxes and status columns), not in `TODO.md`. Tick a step only when its exit criterion is met, and add a line to the plan's change log when the plan itself changes.
+- Every `.md` file of the project has a table of contents.
+
 ## Modules (this is a 3-module repo, not one)
 
 - `app` — `com.android.application`, the Android UI (MVP). `minSdk 21`, `targetSdk 34`, Java/Kotlin 11. Depends on `:zowi-core`.
