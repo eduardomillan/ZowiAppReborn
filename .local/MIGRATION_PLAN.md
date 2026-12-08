@@ -178,13 +178,14 @@ portar nada más.
 - [X] Medida: el APK de debug pasa de 29,4 MB (1.9.10) a 31,2 MB (+1,8 MB con las tres ABIs). La
       primera compilación completa con NDK tardó unos 3,5 min.
 - [X] CI: `scripts/ci.sh` y `.github/workflows/ci.yml` (D17).
-- [ ] Hacer que `scripts/release.sh` y `run_app.sh` inicialicen el submódulo (hoy fallan en un clon
-      sin `git submodule update --init`) y documentarlo en `SCRIPTS.md`.
-- [ ] Probar el flujo de GitHub Actions: no se puede hasta subir el workflow al repositorio.
+- [X] `scripts/release.sh` y `run_app.sh` inicializan el submódulo; documentado en `SCRIPTS.md`.
+- [X] Flujo de GitHub Actions probado desde un clon limpio (submódulo, NDK, 26 tests, APK): pasa.
+      Hizo falta quitar `android-actions/setup-android` (falla con el SDK del runner) y localizar
+      `sdkmanager` en `$ANDROID_HOME`. La corrección ya está en `master`.
 
 **Criterio de salida:** la prueba de concepto pasa en las tres ABIs y la compilación completa del
-APK sigue funcionando desde cero con `./run_app.sh`. *Estado: cumplido en arm64 y con Gradle; faltan
-las otras dos ABIs y el clon limpio.*
+APK sigue funcionando desde cero con `./run_app.sh`. *Estado: cumplido en arm64 y con Gradle, y el
+clon limpio compila en la CI; faltan las otras dos ABIs (`armeabi-v7a` y `x86_64`) ejecutadas.*
 
 ### F1.2 Capa JNI y modelo de hilos
 
@@ -471,7 +472,7 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
    `com.bq.error_reporting` (Bugsnag). Desaparecerán con la migración (F1.6, F1.7) y con TB1; ¿se
    renombran antes?
 3. **Logo de la splash:** el icono y el banner ya son el logo E; la splash conserva el Zowi entero animado (`hello_image`). ¿Se quiere sustituir?
-4. **Hacer pública la CI:** el flujo de GitHub Actions no se ha ejecutado todavía.
+4. **CI en cada cambio:** el flujo es manual; ¿se quiere que corra también en los pull requests?
 
 ## Registro de cambios del plan
 

@@ -56,6 +56,7 @@ Compila la app (`:app:installDebug`), la instala en el dispositivo conectado y l
 - Si no hay ninguno, arranca un emulador con `run_emulator.sh` (el `NOMBRE_AVD` que le pases, o el
   primero que haya) y espera a que esté listo.
 - Compila con `./gradlew --no-daemon`, así que tarda algo más que una compilación desde el IDE.
+- Antes de compilar inicializa el submódulo `native/ZowiDesktop` (núcleo C++), así que funciona también en un clon recién hecho.
 - Lanza la pantalla de inicio (`SplashViewActivity`).
 
 Variables de entorno (opcionales):
@@ -96,7 +97,7 @@ scripts/release.sh --help
 
 1. **Comprueba**: formato de la versión, rama, árbol limpio, que la etiqueta no exista (ni en local
    ni en origin), la sección del `CHANGELOG` y `gh`.
-2. **Sube la versión** en `app/build.gradle` y `app/src/main/AndroidManifest.xml`. El `versionCode`
+2. **Inicializa el submódulo** `native/ZowiDesktop` (si falta) y **sube la versión** en `app/build.gradle` y `app/src/main/AndroidManifest.xml`. El `versionCode`
    sube 1 (no puede bajar nunca una vez publicado), salvo con `--keep-code` o si la versión no cambia.
 3. **Prueba y compila**: `./gradlew :zowi-core:test` y `./gradlew :app:assembleDebug`.
 4. **Confirma**: commit `Version <version>` y etiqueta anotada `v<version>`.

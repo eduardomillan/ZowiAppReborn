@@ -127,6 +127,8 @@ ensure_device "${AVD_NAME}"
 echo "Compilando e instalando la app..."
 (
   cd "${ROOT_DIR}"
+  # El núcleo C++ de ZowiDesktop es un submódulo: sin él no compila la parte nativa.
+  git submodule update --init native/ZowiDesktop
   "${GRADLEW_BIN}" --no-daemon "${GRADLE_TASK}"
 )
 

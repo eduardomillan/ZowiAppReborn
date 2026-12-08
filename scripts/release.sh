@@ -110,6 +110,9 @@ fi
 
 say "Versión: $CURRENT_NAME ($CURRENT_CODE) -> $VERSION ($NEW_CODE); etiqueta $TAG; rama $BRANCH"
 
+# El núcleo C++ de ZowiDesktop es un submódulo: sin él no compila la biblioteca nativa.
+run git submodule update --init native/ZowiDesktop
+
 # --- Notas de la release ----------------------------------------------------
 NOTES="$(mktemp)"
 trap 'rm -f "$NOTES"' EXIT

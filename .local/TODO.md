@@ -92,7 +92,7 @@ cambios de comportamiento.
   `workflow_dispatch`, como los de ZowiDesktop) y el script `scripts/ci.sh`, que hace lo mismo en local
   (tests de `zowi-core` y `zowi-cli`, tests del núcleo C++ en el equipo y APK con NDK). Además,
   `scripts/native-tests-device.sh` ejecuta los tests del núcleo en un dispositivo por adb. El script
-  está probado; el flujo de GitHub Actions todavía no se ha ejecutado.
+  está probado; el flujo de GitHub Actions se ejecutó con éxito desde un clon limpio.
 
 ## Mejoras
 
