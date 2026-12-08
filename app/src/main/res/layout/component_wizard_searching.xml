@@ -12,7 +12,7 @@
         android:paddingBottom="@dimen/wizard_makerbox_margin_vertical"
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-        <com.bq.zowi.components.makerboxdialogs.MakerBox
+        <edu.millanet.zowi.components.makerboxdialogs.MakerBox
             android:gravity="center_horizontal"
             android:orientation="vertical"
             android:descendantFocusability="blocksDescendants"
@@ -88,7 +88,7 @@
                         android:orientation="vertical"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
-                        <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                        <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                             android:enabled="true"
                             android:textSize="@dimen/maker_box_dialog_button_text_size"
                             android:textColor="@color/white"
@@ -114,6 +114,6 @@
                     </LinearLayout>
                 </LinearLayout>
             </RelativeLayout>
-        </com.bq.zowi.components.makerboxdialogs.MakerBox>
+        </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
     </LinearLayout>
 </RelativeLayout>

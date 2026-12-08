@@ -3,7 +3,7 @@
     android:orientation="vertical"
     android:layout_width="match_parent"
     android:layout_height="wrap_content">
-    <com.bq.zowi.components.timeline.CommandTileView
+    <edu.millanet.zowi.components.timeline.CommandTileView
         android:id="@+id/command_tile_view_item"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"/>

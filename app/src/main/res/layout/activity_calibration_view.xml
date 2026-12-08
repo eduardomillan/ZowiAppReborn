@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <com.bq.zowi.components.NonSwipeableViewPager
+    <edu.millanet.zowi.components.NonSwipeableViewPager
         android:id="@+id/activity_calibration_view_pager"
         android:clipChildren="false"
         android:clipToPadding="false"
@@ -12,6 +12,6 @@
         <include layout="@layout/component_calibration_legs"/>
         <include layout="@layout/component_calibration_feet"/>
         <include layout="@layout/component_calibration_check"/>
-    </com.bq.zowi.components.NonSwipeableViewPager>
+    </edu.millanet.zowi.components.NonSwipeableViewPager>
     <include layout="@layout/component_notification"/>
 </RelativeLayout>

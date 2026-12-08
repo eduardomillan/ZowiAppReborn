@@ -9,9 +9,9 @@ This repository is a single-module Android app built with the Gradle wrapper.
 - Run the full module build: `./gradlew :app:build`
 - Run Android lint: `./gradlew :app:lintDebug`
 - Run unit tests: `./gradlew :app:testDebugUnitTest`
-- Run one unit test class or method: `./gradlew :app:testDebugUnitTest --tests "com.bq.zowi.SomeTest"` or `./gradlew :app:testDebugUnitTest --tests "com.bq.zowi.SomeTest.someMethod"`
+- Run one unit test class or method: `./gradlew :app:testDebugUnitTest --tests "edu.millanet.zowi.SomeTest"` or `./gradlew :app:testDebugUnitTest --tests "edu.millanet.zowi.SomeTest.someMethod"`
 - Run instrumentation tests on a connected device: `./gradlew :app:connectedDebugAndroidTest`
-- Run one instrumentation test class or method: `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bq.zowi.SomeTest` or `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.bq.zowi.SomeTest#someMethod`
+- Run one instrumentation test class or method: `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=edu.millanet.zowi.SomeTest` or `./gradlew :app:connectedDebugAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=edu.millanet.zowi.SomeTest#someMethod`
 
 There are currently no committed test sources under `app/src/test` or `app/src/androidTest`, so the test tasks exist even if they have little or nothing to execute right now.
 

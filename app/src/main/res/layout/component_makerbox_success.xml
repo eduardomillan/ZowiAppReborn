@@ -58,7 +58,7 @@
                 android:paddingBottom="@dimen/maker_box_dialog_padding_top_bottom"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent">
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/makerbox_dialog_success_continue_button"

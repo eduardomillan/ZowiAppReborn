@@ -15,7 +15,7 @@
             android:layout_marginBottom="@dimen/vertical_margin"
             android:src="@drawable/hello_image"
             android:scaleType="fitCenter"/>
-        <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+        <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
             android:enabled="true"
             android:textSize="@dimen/maker_box_dialog_button_text_size"
             android:textColor="@color/white"

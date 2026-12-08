@@ -175,7 +175,7 @@
         </RelativeLayout>
     </RelativeLayout>
     <include layout="@layout/component_notification"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/gamepad_how_to_play_layout"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -208,8 +208,8 @@
                 android:layout_height="wrap_content"
                 android:src="@drawable/pad_button"/>
         </LinearLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogScrollable
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogScrollable
         android:id="@+id/gamepad_actions_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -220,5 +220,5 @@
             android:paddingRight="@dimen/home_maker_box_horizontal_padding"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialogScrollable>
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogScrollable>
 </RelativeLayout>

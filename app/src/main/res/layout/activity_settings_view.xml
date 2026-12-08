@@ -15,7 +15,7 @@
             android:paddingBottom="@dimen/sections_pager_vertical_margin_bottom"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
-            <com.bq.zowi.components.makerboxdialogs.MakerBox
+            <edu.millanet.zowi.components.makerboxdialogs.MakerBox
                 android:orientation="vertical"
                 android:paddingBottom="@dimen/makerbox_shadow_offset"
                 android:layout_width="match_parent"
@@ -316,7 +316,7 @@
                             android:text="@string/settings_hospital_description"/>
                     </LinearLayout>
                 </RelativeLayout>
-            </com.bq.zowi.components.makerboxdialogs.MakerBox>
+            </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
             <!-- Enlace discreto para salir de la aplicación (pide confirmación) -->
             <TextView
                 android:id="@+id/activity_settings_exit_link"
@@ -346,7 +346,7 @@
         android:layout_alignParentLeft="true"
         android:layout_alignParentTop="true"/>
     <include layout="@layout/component_notification"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/activity_settings_change_zowi_name_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -393,7 +393,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/vertical_margin"
                 android:layout_alignParentBottom="true">
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/activity_settings_change_zowi_name_dialog_button_ok"
@@ -404,8 +404,8 @@
                     android:text="@string/settings_change_zowi_name_dialog_button_rename"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/activity_settings_forget_playing_history_button_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -454,7 +454,7 @@
                     android:layout_height="match_parent"
                     android:text="@string/settings_forget_playing_history_dialog_button_cancel"
                     android:layout_weight="1"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/activity_settings_forget_playing_history_button_dialog_button_ok"
@@ -466,8 +466,8 @@
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/activity_settings_forget_zowi_button_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -516,7 +516,7 @@
                     android:layout_height="match_parent"
                     android:text="@string/settings_forget_zowi_dialog_button_cancel"
                     android:layout_weight="1"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/activity_settings_forget_zowi_button_dialog_button_ok"
@@ -528,8 +528,8 @@
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/activity_settings_exit_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -578,7 +578,7 @@
                     android:layout_height="match_parent"
                     android:text="@string/settings_exit_dialog_button_cancel"
                     android:layout_weight="1"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/activity_settings_exit_dialog_button_ok"
@@ -590,5 +590,5 @@
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
 </RelativeLayout>

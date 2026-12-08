@@ -64,7 +64,7 @@
                 </LinearLayout>
             </FrameLayout>
         </RelativeLayout>
-        <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+        <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
             android:textSize="@dimen/maker_box_dialog_button_text_size"
             android:textColor="@color/white"
             android:id="@+id/makerbox_dialog_achievement_continue_button"

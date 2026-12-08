@@ -37,7 +37,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:columnCount="@integer/home_pager_makerbox_columns">
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_mueve_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -45,7 +45,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_mueve_button_selector"
                         app:label="@string/projects_box_label_move"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_choreography_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -53,7 +53,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_choreography_button_selector"
                         app:label="@string/projects_box_label_choreography"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_reprogram_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_reprogram_button_selector"
                         app:label="@string/projects_box_label_reprogram"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_bio3_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -69,7 +69,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_bio3_button_selector"
                         app:label="@string/projects_box_label_bio3"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_form_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -77,7 +77,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_forma_button_selector"
                         app:label="@string/projects_box_label_form"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_bio1_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -85,7 +85,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_bio1_button_selector"
                         app:label="@string/projects_box_label_bio1"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_mouth_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -93,7 +93,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_mouth_button_selector"
                         app:label="@string/projects_box_label_mouth"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_gravity_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -101,7 +101,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_gravity_button_selector"
                         app:label="@string/projects_box_label_gravity"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_adivinawi_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -109,7 +109,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_adivinawi_button_selector"
                         app:label="@string/projects_box_label_adivinawi"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_helloworld_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -117,7 +117,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/project_helloworld_button_selector"
                         app:label="@string/projects_box_label_helloworld"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_project_bitbloq2_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

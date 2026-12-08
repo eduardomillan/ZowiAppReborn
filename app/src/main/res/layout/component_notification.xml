@@ -82,12 +82,12 @@
                 android:indeterminate="true"/>
         </LinearLayout>
     </LinearLayout>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogAchievement
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogAchievement
         android:id="@+id/minigame_achievement_layout"
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/notification_low_battery_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -136,7 +136,7 @@
                     android:layout_height="match_parent"
                     android:text="@string/calibration_warning_cancel_button"
                     android:layout_weight="1"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/notification_low_battery_dialog_button_ok"
@@ -148,8 +148,8 @@
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/notification_restore_firmware_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -200,7 +200,7 @@
                     android:layout_height="match_parent"
                     android:text="@string/settings_load_factory_firmware_dialog_button_cancel"
                     android:layout_weight="1"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/notification_install_factory_firmware_button"
@@ -212,8 +212,8 @@
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/notification_firmware_updating"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -274,8 +274,8 @@
                     android:layout_centerHorizontal="true"/>
             </RelativeLayout>
         </LinearLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/notification_firmware_installation_success"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -302,7 +302,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/vertical_margin"
                 android:layout_marginBottom="@dimen/vertical_margin"/>
-            <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+            <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                 android:textSize="@dimen/maker_box_dialog_button_text_size"
                 android:textColor="@color/white"
                 android:id="@+id/notification_firmware_installation_success_continue_button"
@@ -313,8 +313,8 @@
                 android:layout_marginBottom="@dimen/maker_box_dialog_padding_top_bottom"
                 android:layout_weight="1"/>
         </LinearLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/notification_firmware_installation_error"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -342,7 +342,7 @@
                 android:layout_marginTop="@dimen/vertical_margin"
                 android:layout_marginBottom="@dimen/vertical_margin"
                 android:text="@string/projects_loading_hex_error"/>
-            <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+            <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                 android:textSize="@dimen/maker_box_dialog_button_text_size"
                 android:textColor="@color/white"
                 android:id="@+id/notification_firmware_installation_error_retry_button"
@@ -353,8 +353,8 @@
                 android:layout_marginBottom="@dimen/maker_box_dialog_padding_top_bottom"
                 android:layout_weight="1"/>
         </LinearLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/notification_corrupted_firmware_detected_dialog"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -405,7 +405,7 @@
                     android:layout_height="match_parent"
                     android:text="@string/settings_load_factory_firmware_dialog_button_cancel"
                     android:layout_weight="1"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
                     android:id="@+id/notification_corrupted_dialog_install_factory_firmware_button"
@@ -417,8 +417,8 @@
                     android:layout_weight="1"/>
             </LinearLayout>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.EduBar
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.EduBar
         android:layout_gravity="bottom"
         android:id="@+id/notification_edubar"
         android:layout_width="match_parent"

@@ -19,19 +19,19 @@
         android:orientation="horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
-        <com.bq.zowi.components.MultipleStatesButton
+        <edu.millanet.zowi.components.MultipleStatesButton
             android:id="@+id/selected_command_row_view_direction_spinner"
             android:visibility="gone"
             android:layout_width="@dimen/selected_command_multisate_button_width"
             android:layout_height="@dimen/selected_command_multisate_button_height"
             android:layout_margin="@dimen/selected_command_multiple_states_button_margin"/>
-        <com.bq.zowi.components.MultipleStatesButton
+        <edu.millanet.zowi.components.MultipleStatesButton
             android:id="@+id/selected_command_row_view_duration_spinner"
             android:visibility="gone"
             android:layout_width="@dimen/selected_command_multisate_button_width"
             android:layout_height="@dimen/selected_command_multisate_button_height"
             android:layout_margin="@dimen/selected_command_multiple_states_button_margin"/>
-        <com.bq.zowi.components.MultipleStatesButton
+        <edu.millanet.zowi.components.MultipleStatesButton
             android:id="@+id/selected_command_row_view_repetitions_spinner"
             android:visibility="gone"
             android:layout_width="@dimen/selected_command_multisate_button_width"

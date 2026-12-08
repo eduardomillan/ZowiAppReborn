@@ -4,7 +4,7 @@
     android:paddingRight="@dimen/sections_pager_horizontal_margin"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
-    <com.bq.zowi.components.makerboxdialogs.MakerBox
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBox
         android:layout_gravity="center_horizontal"
         android:orientation="vertical"
         android:id="@+id/quiz_question_makerbox"
@@ -25,5 +25,5 @@
             android:paddingBottom="@dimen/makerbox_shadow_offset"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
-    </com.bq.zowi.components.makerboxdialogs.MakerBox>
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
 </FrameLayout>

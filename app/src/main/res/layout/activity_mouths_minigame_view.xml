@@ -28,7 +28,7 @@
         android:layout_marginRight="@dimen/corner_button_margin"
         android:layout_alignParentTop="true"
         android:layout_alignParentRight="true"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBox
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBox
         android:layout_width="match_parent"
         android:layout_height="@dimen/mouths_minigame_grid_container_height"
         android:layout_marginLeft="@dimen/mouths_minigame_box_horizontal_margin"
@@ -42,15 +42,15 @@
             android:layout_marginTop="@dimen/mouths_minigame_box_inner_vertical_margin"
             android:layout_marginRight="@dimen/mouths_minigame_box_inner_horizontal_margin"
             android:layout_marginBottom="@dimen/mouths_minigame_box_inner_vertical_margin">
-            <com.bq.zowi.components.games.MouthGridLayout
+            <edu.millanet.zowi.components.games.MouthGridLayout
                 android:id="@+id/minigame_mouths_grid"
                 android:background="@android:color/transparent"
                 android:layout_width="@dimen/mouths_minigame_grid_width"
                 android:layout_height="@dimen/mouths_minigame_grid_height"
                 android:layout_centerInParent="true"/>
         </RelativeLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBox>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
         android:textSize="@dimen/maker_box_dialog_button_text_size"
         android:textColor="@color/white"
         android:layout_gravity="center_horizontal"
@@ -96,7 +96,7 @@
             android:layout_centerHorizontal="true"/>
     </RelativeLayout>
     <include layout="@layout/component_notification"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialog
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog
         android:id="@+id/minigame_how_to_play_layout"
         android:visibility="gone"
         android:layout_width="match_parent"
@@ -129,18 +129,18 @@
                 android:layout_height="wrap_content"
                 android:src="@drawable/mouths_game_button"/>
         </LinearLayout>
-    </com.bq.zowi.components.makerboxdialogs.MakerBoxDialog>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogPointsEarnedEnableRanking
+    </edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialog>
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogPointsEarnedEnableRanking
         android:id="@+id/minigame_points_earned_enable_ranking_layout"
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogFailure
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogFailure
         android:id="@+id/minigame_points_earned_disable_ranking_layout"
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogRanking
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogRanking
         android:id="@+id/minigame_ranking_layout"
         android:visibility="gone"
         android:layout_width="match_parent"

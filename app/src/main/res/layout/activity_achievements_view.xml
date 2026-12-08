@@ -23,7 +23,7 @@
                     android:paddingBottom="@dimen/sections_pager_vertical_margin_bottom"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <com.bq.zowi.components.makerboxdialogs.MakerBox
+                    <edu.millanet.zowi.components.makerboxdialogs.MakerBox
                         android:orientation="vertical"
                         android:descendantFocusability="blocksDescendants"
                         android:layout_width="match_parent"
@@ -44,7 +44,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/makerbox_shadow_offset"/>
-                    </com.bq.zowi.components.makerboxdialogs.MakerBox>
+                    </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
                 </LinearLayout>
             </ScrollView>
         </RelativeLayout>
@@ -63,7 +63,7 @@
                     android:paddingBottom="@dimen/sections_pager_vertical_margin_bottom"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <com.bq.zowi.components.makerboxdialogs.MakerBox
+                    <edu.millanet.zowi.components.makerboxdialogs.MakerBox
                         android:orientation="vertical"
                         android:descendantFocusability="blocksDescendants"
                         android:layout_width="match_parent"
@@ -84,7 +84,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/makerbox_shadow_offset"/>
-                    </com.bq.zowi.components.makerboxdialogs.MakerBox>
+                    </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
                 </LinearLayout>
             </ScrollView>
         </RelativeLayout>
@@ -103,7 +103,7 @@
                     android:paddingBottom="@dimen/sections_pager_vertical_margin_bottom"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
-                    <com.bq.zowi.components.makerboxdialogs.MakerBox
+                    <edu.millanet.zowi.components.makerboxdialogs.MakerBox
                         android:orientation="vertical"
                         android:descendantFocusability="blocksDescendants"
                         android:layout_width="match_parent"
@@ -124,7 +124,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="@dimen/makerbox_shadow_offset"/>
-                    </com.bq.zowi.components.makerboxdialogs.MakerBox>
+                    </edu.millanet.zowi.components.makerboxdialogs.MakerBox>
                 </LinearLayout>
             </ScrollView>
         </RelativeLayout>

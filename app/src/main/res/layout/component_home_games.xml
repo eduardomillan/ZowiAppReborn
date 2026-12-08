@@ -37,7 +37,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:columnCount="@integer/home_pager_makerbox_columns">
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_gamepad_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -45,7 +45,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/pad_button_selector"
                         app:label="@string/gamepad_label"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_timeline_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -53,7 +53,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/timeline_button_selector"
                         app:label="@string/timeline_label"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_zowi_says_minigame_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -61,7 +61,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/simon_game_button_selector"
                         app:label="@string/zowi_says_label"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_mouths_minigame_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -69,7 +69,7 @@
                         app:layout_gravity="fill"
                         app:buttonBackground="@drawable/mouths_game_button_selector"
                         app:label="@string/mouths_label"/>
-                    <com.bq.zowi.components.home.ZowiAppView
+                    <edu.millanet.zowi.components.home.ZowiAppView
                         android:id="@+id/zowiapps_load_mouths_editor_button"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"

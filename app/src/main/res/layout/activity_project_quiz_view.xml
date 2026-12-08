@@ -20,7 +20,7 @@
         android:layout_marginRight="@dimen/corner_button_margin"
         android:layout_alignParentTop="true"
         android:layout_alignParentRight="true"/>
-    <com.bq.zowi.components.QuizView
+    <edu.millanet.zowi.components.QuizView
         android:id="@+id/activity_project_quiz_view_component"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -61,12 +61,12 @@
             android:layout_centerHorizontal="true"/>
     </RelativeLayout>
     <include layout="@layout/component_notification"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogSuccess
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogSuccess
         android:id="@+id/project_success_without_achievement_layout"
         android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="match_parent"/>
-    <com.bq.zowi.components.makerboxdialogs.MakerBoxDialogFailure
+    <edu.millanet.zowi.components.makerboxdialogs.MakerBoxDialogFailure
         android:id="@+id/project_failure_layout"
         android:visibility="gone"
         android:layout_width="match_parent"

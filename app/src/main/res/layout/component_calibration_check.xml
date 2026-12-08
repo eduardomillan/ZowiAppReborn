@@ -71,7 +71,7 @@
                 android:layout_width="@dimen/calibration_bottom_button_width"
                 android:layout_height="@dimen/makerbox_button_height"
                 android:text="@string/calibration_check_back_button"/>
-            <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+            <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                 android:enabled="true"
                 android:textSize="@dimen/maker_box_dialog_button_text_size"
                 android:textColor="@color/white"

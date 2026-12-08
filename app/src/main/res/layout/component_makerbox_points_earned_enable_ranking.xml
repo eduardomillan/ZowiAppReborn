@@ -63,7 +63,7 @@
                     android:hint="@string/games_points_earned_enter_name_text"
                     android:maxLength="@integer/name_max_length"
                     android:inputType="textCapWords"/>
-                <com.bq.zowi.components.makerboxdialogs.MakerBoxButton
+                <edu.millanet.zowi.components.makerboxdialogs.MakerBoxButton
                     android:enabled="false"
                     android:textSize="@dimen/maker_box_dialog_button_text_size"
                     android:textColor="@color/white"
