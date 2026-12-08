@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.9.9 - 2026-12-08
+## 1.9.10 - 2026-12-08
 
 ### Changed
 - Smart TV focus is now light green at 20 % opacity (was orange): the rings on tiles, mouth dots, Home icons, arrows and move buttons, and the tint on buttons and rows.

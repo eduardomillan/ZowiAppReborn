@@ -19,8 +19,8 @@ android {
         applicationId 'edu.millanet.zowi'
         minSdkVersion 21
         targetSdkVersion 34
-        versionCode 587
-        versionName "1.9.8"
+        versionCode 588
+        versionName "1.9.10"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
