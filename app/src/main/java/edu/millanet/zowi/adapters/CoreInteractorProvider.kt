@@ -1,5 +1,6 @@
 package edu.millanet.zowi.adapters
 
+import edu.millanet.zowi.nativecore.NativeWireEncoder
 import edu.millanet.zowi.usecases.*
 
 class CoreInteractorProvider(
@@ -7,7 +8,8 @@ class CoreInteractorProvider(
     private val factoryFirmwareVersion: Int
 ) {
     val sendCommandToZowiInteractor: SendCommandToZowiInteractor by lazy {
-        SendCommandToZowiInteractorImpl(coreProvider.btConnectionController)
+        // Las órdenes salen del núcleo de ZowiDesktop (F1.3): lo mismo que manda Desktop.
+        SendCommandToZowiInteractorImpl(coreProvider.btConnectionController, NativeWireEncoder())
     }
 
     val changeZowiNameInteractor: ChangeZowiNameInteractor by lazy {

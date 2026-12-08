@@ -2,7 +2,8 @@ package edu.millanet.zowi.models.commands
 
 class ToneCommand(frequency: Int, duration: Long) : MotionlessCommand() {
 
-    private val frequency: Int = frequency
+    /** Frecuencia en Hz (solo lectura; la usa el codificador del núcleo). */
+    val frequency: Int = frequency
 
     init {
         setAction(Command.Action.TONE)

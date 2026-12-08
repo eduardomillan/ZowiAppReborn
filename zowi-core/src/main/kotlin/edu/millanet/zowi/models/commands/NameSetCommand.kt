@@ -2,7 +2,8 @@ package edu.millanet.zowi.models.commands
 
 class NameSetCommand(name: String) : MotionlessCommand() {
 
-    private val name: String = name
+    /** Solo lectura: la usa el codificador del núcleo. */
+    val name: String = name
 
     init {
         setAction(Command.Action.SET_NAME)

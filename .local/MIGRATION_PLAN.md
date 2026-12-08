@@ -253,8 +253,8 @@ resultado es idéntico al Kotlin actual antes de retirarlo.
 
 | Módulo | Estado | Notas |
 |---|---|---|
-| `protocol`, `robot_commands` | pendiente | Reutilizar `DesktopCommandConformanceTest` |
-| `message_parser` | pendiente | Reutilizar `MessageParserTest` |
+| `protocol`, `robot_commands` | **en la app** (2026-12-08), falta robot real | `NativeWireEncoder` (costura `WireEncoder` en `zowi-core`; el CLI sigue con el Kotlin). `NativeWireEncoderTest` compara todas las órdenes del modelo con el Kotlin. Ver «Órdenes: divergencias» |
+| `message_parser` | **va con F1.5** | Lo usa solo `AndroidBtConnectionController`, que se sustituye entero por `NativeConnection` (su `RobotLink` ya lleva el parser). Puentearlo aparte sería trabajo para tirar |
 | `key_map` | pendiente | Solo se usa si hay teclado (Smart TV, teclado Bluetooth) |
 | `robot_state` | pendiente | |
 | `movement_sequencer` | pendiente | |
@@ -264,6 +264,19 @@ resultado es idéntico al Kotlin actual antes de retirarlo.
 
 **Criterio de salida:** los tests de cada módulo pasan sobre el núcleo C++ y el Kotlin equivalente
 queda sin usos.
+
+**Órdenes: divergencias con Desktop (2026-12-08, decisión D4 caso por caso):**
+
+| Orden | Android antes | Desktop | Decisión |
+|---|---|---|---|
+| Fin de línea | `\r\n` (y un espacio final si no hay tamaño) | `\r` | Se usa el de Desktop; el firmware lee hasta cualquiera de los dos |
+| UpDown, Swing, TipToe, Jitter, AscendingTurn | sin tamaño | tamaño 15 | El de Desktop. El firmware original usa 15 si falta (de memoria; **comprobar con el robot**) |
+| Aleteo (Flapping) | tamaño 10 | 30 | **12 en las dos apps**, elegido con el robot real (Desktop `f4d3a3d`, `kFlappingSize`; submódulo en `33d4758`) |
+| FALL (moonwalker derecha, tamaño 65) | sí | no | Se decidió añadirlo a Desktop, pero **ninguna pantalla de Android lo usa** (código muerto): pendiente de confirmar si se añade o se borra |
+| Bocas EMPTY, WALRUS, CONCENTRATED, BIG_OPEN, TEETH | sí | no | Se añaden a Desktop. Cuidado: las cuatro últimas solo las usa el minijuego de bocas de Android, que Desktop simplificó a 20 bocas; si Android adopta `mouths_game` y Desktop no las mete en sus niveles, quedan sin uso. EMPTY ya no se usa |
+| Nombres | Crusaito y Bend izquierda/derecha; Flapping adelante/atrás | adelante/atrás; izquierda/derecha | Solo nombres: mismo MoveID (comprobado en el test) |
+
+Mientras el núcleo no tenga una orden, `NativeWireEncoder.PENDING_IN_DESKTOP` la manda con el Kotlin.
 
 ### F1.4 Datos y persistencia
 
@@ -508,9 +521,10 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
    renombran antes?
 3. **Logo de la splash:** el icono y el banner ya son el logo E; la splash conserva el Zowi entero animado (`hello_image`). ¿Se quiere sustituir?
 4. **CI en cada cambio:** el flujo es manual; ¿se quiere que corra también en los pull requests?
-5. **Para ZowiDesktop:** `ConnectionController::stateJson()` usa `json::dump()` estricto, que lanza si un
-   nombre trae bytes que no son UTF-8 (el nombre llega del robot tal cual). En Android el puente lo captura
-   y devuelve `{}`; en Desktop convendría `dump(-1, ' ', false, error_handler_t::replace)`. ¿Se arregla allí?
+5. ~~**Para ZowiDesktop:** `json::dump()` estricto lanzaba con nombres que no son UTF-8.~~ **Resuelta**
+   en Desktop `5110349` (`stateJson()`, `diagnostics::toJson()` y `SessionStore` usan
+   `error_handler_t::replace`); el submódulo ya lo incluye (`33d4758`). El `ZOWI_GUARD` del puente se queda
+   como protección general de la frontera.
 
 ## Registro de cambios del plan
 
@@ -522,3 +536,4 @@ Ninguna bloquea el trabajo. Las decididas están en [Decisiones tomadas](#decisi
 | 2026-12-08 | Auditoría de la tabla de módulos (27 módulos, no 26; `app_logs`, `diagnostics`, `key_map`, `movement_sequencer` añadidos; logros 17 frente a 28; STK500 de BQ sin uso); F1.2: `CoreThread`, `NativeRobotLink` y `SppTransport`, con 6 tests en la tableta |
 | 2026-12-08 | Submódulo subido a `dd7150c` (Desktop movió la orquestación a `ConnectionController`); 30 tests del núcleo pasan en el equipo y en la tableta; F1.5 pasa a tener un puente JNI pendiente en lugar de una reescritura |
 | 2026-12-08 | F1.5: puente JNI de `ConnectionController` con bucle nativo (`CoreLoop`), transporte con «peer» y conversión UTF-8; F1.2: errores de C++ contenidos (`ZOWI_GUARD`). 17 tests instrumentados en la tableta |
+| 2026-12-08 | F1.3: órdenes del robot desde el núcleo (`NativeWireEncoder`, costura `WireEncoder`); tabla de divergencias de las órdenes; aleteo a 12 en las dos apps; submódulo a `33d4758`; pregunta 5 resuelta; `message_parser` se retira con F1.5 |

@@ -8,11 +8,12 @@ class CalibrationCommand(
     rightFootRR: Int
 ) : MotionlessCommand() {
 
-    private val type: String = type
-    private val leftLegYL: Int = leftLegYL
-    private val rightLegYR: Int = rightLegYR
-    private val leftFootRL: Int = leftFootRL
-    private val rightFootRR: Int = rightFootRR
+    // Solo lectura: los usa el codificador del núcleo.
+    val type: String = type
+    val leftLegYL: Int = leftLegYL
+    val rightLegYR: Int = rightLegYR
+    val leftFootRL: Int = leftFootRL
+    val rightFootRR: Int = rightFootRR
 
     init {
         when (type) {
