@@ -83,6 +83,20 @@ public class PadViewActivity extends InteractiveBaseActivity<PadPresenter> imple
                         ((PadPresenter) PadViewActivity.this.getPresenter()).jitterPressed();
                     } else if (PadViewActivity.this.arePressedAnyOfThisButtons(PadViewActivity.this.actionButtonsPressedList, PadViewActivity.this.swingButton.getId())) {
                         ((PadPresenter) PadViewActivity.this.getPresenter()).swingPressed();
+                    } else if (PadViewActivity.this.movementButtonsPressedList.isEmpty()) {
+                        // Como en ZowiDesktop, los botones morados y verdes también funcionan solos, en su
+                        // dirección por defecto (crusaito izquierda, aleteo adelante, flexión izquierda,
+                        // sacudir pierna izquierda). Con una flecha pulsada siguen dando la otra dirección.
+                        int id = view.getId();
+                        if (id == PadViewActivity.this.crusaitoButton.getId()) {
+                            ((PadPresenter) PadViewActivity.this.getPresenter()).crusaitoLeft();
+                        } else if (id == PadViewActivity.this.flappingButton.getId()) {
+                            ((PadPresenter) PadViewActivity.this.getPresenter()).flappingForward();
+                        } else if (id == PadViewActivity.this.bendButton.getId()) {
+                            ((PadPresenter) PadViewActivity.this.getPresenter()).bendLeft();
+                        } else if (id == PadViewActivity.this.shakelegButton.getId()) {
+                            ((PadPresenter) PadViewActivity.this.getPresenter()).shakeLegLeft();
+                        }
                     }
                 } else if (event.getAction() == 1) {
                     if (PadViewActivity.this.arePressedAnyOfThisButtons(PadViewActivity.this.actionButtonsPressedList, PadViewActivity.this.updownButton.getId(), PadViewActivity.this.jitterButton.getId(), PadViewActivity.this.swingButton.getId())) {

@@ -12,6 +12,7 @@
 - Internal: the code packages are now `edu.millanet.zowi`.
 - Internal: ZowiDesktop's C++ core is built into the app as a first step of the migration; nothing changes for the user yet.
 - The flapping move is a little wider and now matches Zowi Desktop; every command sent to the robot is now the same as Desktop's.
+- Gamepad: the crusaito, flapping, bend and shake-leg buttons now work on their own (left or forward), as in Zowi Desktop; with an arrow held they still give the other direction.
 
 ## 1.9.10 - 2026-12-08
 
